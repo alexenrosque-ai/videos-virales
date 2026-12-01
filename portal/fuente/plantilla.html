@@ -152,6 +152,12 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
 .escena .estado { font-size: 11px; }
 .dice { font-size: 13px; background: var(--oro-suave); color: var(--ink); border-radius: 10px; padding: 10px 12px; }
 .dice b { color: var(--oro); }
+/* Claude trabajando: una barra que se mueve */
+.trabaja { display: grid; gap: 6px; background: var(--rosa-suave); border-radius: 10px; padding: 10px 12px; }
+.trabaja span { font-size: 13px; font-weight: 600; color: var(--rosa); }
+.trabaja i { display: block; height: 6px; border-radius: 99px; background: linear-gradient(90deg, transparent 0%, var(--rosa) 50%, transparent 100%) 0 0 / 40% 100% no-repeat, var(--surface); animation: trabaja 1.4s linear infinite; }
+@keyframes trabaja { from { background-position: -40% 0, 0 0; } to { background-position: 140% 0, 0 0; } }
+@media (prefers-reduced-motion: reduce) { .trabaja i { animation: none; background: var(--rosa); opacity: .5; } }
 .vertical { display: grid; gap: 18px; padding: 22px 24px 26px; max-height: calc(100dvh - 24px); overflow: auto; }
 
 @media (max-width: 860px) {
@@ -480,6 +486,14 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     }
     return ["claude", p.dice ? "Claude: " + p.dice : "En cola para Claude"];
   }
+  // la barra de «Claude está trabajando», mientras le toca a Claude
+  function trabaja(p) {
+    const w = el("div", { class: "trabaja", role: "status" });
+    const txt = p.trabajando ? "Claude está trabajando" + (p.dice ? ": " + p.dice : "…") : "Claude recibió el aviso y empieza en un momento…";
+    w.append(el("span", {}, txt), el("i", { "aria-hidden": "true" }));
+    return w;
+  }
+  const leTocaAClaude = (p) => p.turno === "claude" && p.etapa !== "entregado" && p.etapa !== "cancelado";
   function pasos(p) {
     const w = el("div", { class: "pasos" }), i = ORDEN.indexOf(p.etapa);
     ORDEN.forEach((e, k) => w.append(el("span", { class: "paso", "data-p": k < i || p.etapa === "entregado" ? "hecho" : k === i ? "ahora" : "" }, ETAPAS[e])));
@@ -496,7 +510,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     for (const p of orden) {
       const [t, txt] = turnoTexto(p);
       const b = el("button", { class: "pedido", "data-turno": t });
-      b.append(el("span", { class: "tipo", "data-t": p.tipo === "dia" ? "Promo" : "" }, p.tipo === "dia" ? `Día ${p.dia} del calendario` : "Idea nueva"), el("h3", {}, p.titulo || "(sin título)"), pasos(p), el("span", { class: "turno", "data-t": t }, txt));
+      b.append(el("span", { class: "tipo", "data-t": p.tipo === "dia" ? "Promo" : "" }, p.tipo === "dia" ? `Día ${p.dia} del calendario` : "Idea nueva"), el("h3", {}, p.titulo || "(sin título)"), pasos(p), leTocaAClaude(p) ? trabaja(p) : el("span", { class: "turno", "data-t": t }, txt));
       b.onclick = () => abrirPedido(p.id);
       l.append(b);
     }
@@ -594,7 +608,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     const tit = el("div"); tit.append(el("div", { class: "tipo" }, p.tipo === "dia" ? `Día ${p.dia} del calendario` : "Idea nueva"), el("h2", { id: "p-titulo", style: "font-family:var(--display);font-weight:400;font-size:32px;line-height:1.05" }, p.titulo || ""));
     const x = el("button", { class: "cerrar", "aria-label": "Cerrar" }, "✕"); x.onclick = () => $("dlg-pedido").close();
     top.append(tit, x); c.append(top, pasos(p));
-    const [t, txt] = turnoTexto(p); c.append(el("span", { class: "turno", "data-t": t }, txt));
+    const [t, txt] = turnoTexto(p); c.append(leTocaAClaude(p) ? trabaja(p) : el("span", { class: "turno", "data-t": t }, txt));
     c.append(el("p", { class: "quien", id: "p-estado", "aria-live": "polite", style: "margin:0" }, mensajePedido));
     if (p.notas) { const n = el("div", { class: "dato" }); n.append(el("h3", {}, "Indicaciones del pedido"), el("p", {}, p.notas)); c.append(n); }
     if (p.tipo === "idea" && p.idea) { const n = el("div", { class: "dato" }); n.append(el("h3", {}, "La idea"), el("p", {}, p.idea)); c.append(n); }

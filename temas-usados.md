@@ -8,3 +8,4 @@ Los temas que ya tienen video, uno por línea (fecha · tema · carpeta en salid
 - El secreto de la tapa (día 4 del calendario de diciembre, pedido desde el Portal Innata) — 2026-11-30
 - En la discoteca: «¿tengo labial en los dientes?» (día 5 del calendario de diciembre, pedido desde el Portal Innata) — 2026-12-01
 - ¿Por qué los labios se resecan más que el resto de la cara? (día 6 del calendario de diciembre, pedido desde el Portal Innata) — 2026-12-01
+- ¿Cómo cabe una luz en la tapa de un gloss? (día 8 del calendario de diciembre, pedido desde el Portal Innata) — 2026-12-01

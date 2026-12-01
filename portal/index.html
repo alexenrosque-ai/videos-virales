@@ -55,7 +55,10 @@ button, select, textarea { font: inherit; color: inherit; }
 .mes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
 .dsem { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 0 4px; }
 .dia { position: relative; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 10px 12px; min-height: 150px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 6px; cursor: pointer; transition: transform .15s, box-shadow .15s; }
-.dia:hover { transform: translateY(-2px); box-shadow: var(--sombra); }
+@media (hover: hover) { .dia:hover { transform: translateY(-2px); box-shadow: var(--sombra); } .pedido:hover { box-shadow: var(--sombra); } }
+html:has(dialog[open]) { overflow: hidden; }
+dialog { overscroll-behavior: contain; }
+.vertical, .ficha .cuerpo { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .dia.vacio { background: transparent; border-style: dashed; cursor: default; min-height: 0; }
 .dia.vacio:hover { transform: none; box-shadow: none; }
 .dia.apagado { opacity: .35; }
@@ -123,7 +126,6 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
 .pedidos { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
 .lista { display: grid; gap: 10px; }
 .pedido { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 10px; text-align: left; cursor: pointer; }
-.pedido:hover { box-shadow: var(--sombra); }
 .pedido[data-turno="equipo"] { border-left: 4px solid var(--rosa); }
 .pedido h3 { font-size: 17px; }
 .pasos { display: flex; gap: 4px; flex-wrap: wrap; }
@@ -161,6 +163,10 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
 .vertical { display: grid; gap: 18px; padding: 22px 24px 26px; max-height: calc(100dvh - 24px); overflow: auto; }
 
 @media (max-width: 860px) {
+  select, textarea, input { font-size: 16px; }
+  dialog { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); }
+  .vertical { padding: 18px 16px 22px; max-height: calc(100dvh - 16px); }
+  .escenas { grid-template-columns: 1fr 1fr; }
   .pedidos { grid-template-columns: 1fr; }
   .nuevo { position: static; order: -1; }
   .cabeza { grid-template-columns: 1fr; }
@@ -637,11 +643,17 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     return w;
   }
 
+  let ultimaFirma = "";
   function pintaPedido() {
     const p = pedidos.find((x) => x.id === abiertoPedido), c = $("p-cuerpo");
     if (!p) { c.replaceChildren(el("p", {}, "Este pedido ya no existe.")); return; }
     const foco = document.activeElement?.tagName === "TEXTAREA" && c.contains(document.activeElement);
     if (foco) return; // no borrar lo que alguien está escribiendo
+    const firma = JSON.stringify([p, escenas, mensajePedido, puedeEscribir, !!db]);
+    if (firma === ultimaFirma && c.childElementCount) return; // nada cambió en este pedido: no se redibuja
+    ultimaFirma = firma;
+    const scroll = c.scrollTop, videos = new Map();
+    c.querySelectorAll("video").forEach((v) => videos.set(v.getAttribute("src"), v));
     c.replaceChildren();
     const top = el("div", { class: "top", style: "display:flex;justify-content:space-between;gap:12px" });
     const tit = el("div"); tit.append(el("div", { class: "tipo" }, p.tipo === "dia" ? `${calDe(p.cal).nombre} · día ${p.dia}` : "Idea nueva"), el("h2", { id: "p-titulo", style: "font-family:var(--display);font-weight:400;font-size:32px;line-height:1.05" }, p.titulo || ""));
@@ -677,7 +689,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
       for (const e of escenas) {
         const card = el("div", { class: "escena" });
         card.append(el("b", {}, `Escena ${e.n}${e.nombre ? ": " + e.nombre : ""}`));
-        if (media(e.video)) card.append(el("video", { src: media(e.video), controls: "", playsinline: "", preload: "metadata" }));
+        if (media(e.video)) card.append(videos.get(media(e.video)) || el("video", { src: media(e.video), controls: "", playsinline: "", preload: "metadata" }));
         const est = e.estado === "aprobada" ? ["listo", "Aprobada"] : e.estado === "cambios" ? ["produccion", "Cambios pedidos"] : ["por-hacer", "Por revisar"];
         card.append(el("span", { class: "estado", "data-e": est[0] }, est[1] + (e.version > 1 ? ` · v${e.version}` : "")));
         if (e.estado === "cambios" && e.cambios) card.append(el("span", { class: "quien" }, "«" + e.cambios + "»"));
@@ -694,7 +706,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
       if (!media(f.video)) sf.append(el("p", { class: "quien" }, "Claude está terminando el video entero, con sonido, su miniatura y sus descripciones."));
       else {
         const fila = el("div", { style: "display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px" });
-        fila.append(el("video", { src: media(f.video), controls: "", playsinline: "", preload: "metadata", style: "width:100%;aspect-ratio:9/16;border-radius:12px;background:#000" }));
+        fila.append(videos.get(media(f.video)) || el("video", { src: media(f.video), controls: "", playsinline: "", preload: "metadata", style: "width:100%;aspect-ratio:9/16;border-radius:12px;background:#000" }));
         if (media(f.flyer)) fila.append(el("img", { src: media(f.flyer), alt: "Miniatura", style: "width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px" }));
         sf.append(fila);
         if (f.desc?.length) {
@@ -722,9 +734,11 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
       };
       const w = el("div", { style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap" }); w.append(can, conf); c.append(w);
     }
+    c.scrollTop = scroll;
   }
+
   function abrirPedido(id) {
-    if (abiertoPedido !== id) mensajePedido = "";
+    if (abiertoPedido !== id) { mensajePedido = ""; ultimaFirma = ""; $("p-cuerpo").replaceChildren(); }
     abiertoPedido = id; escenas = [];
     if (sinEscenas) { sinEscenas(); sinEscenas = null; }
     if (db) sinEscenas = db.collection(`pedidos/${id}/escenas`).onSnapshot((snap) => {

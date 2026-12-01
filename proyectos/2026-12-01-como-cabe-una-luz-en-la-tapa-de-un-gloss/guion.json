@@ -1,0 +1,17 @@
+{
+  "titulo": "¿Cómo cabe una luz en la tapa de un gloss?",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "voz": { "id": "86V9x9hrQds83qf7zaGn" },
+  "frases": [
+    { "texto": "¿Cómo cabe una luz entera en la tapa de un lip gloss?", "clave": "tapa", "hook": true, "dicho": "¿Cómo cabe una luz entera en la tapa de un lip glos?" },
+    { "texto": "Un bombillo de los de siempre no cabría: es enorme y quema.", "clave": "quema", "hook": true },
+    { "texto": "Casi toda la energía que gasta se le va en calor, no en luz.", "clave": "calor" },
+    { "texto": "La tapa del lip gloss de Innata lleva un LED: un chip más pequeño que un grano de arroz.", "clave": "LED", "dicho": "La tapa del lip glos de Innata lleva un led: un chip más pequeño que un grano de arroz." },
+    { "texto": "Pasa la corriente, y el chip se enciende casi sin calentarse.", "clave": "enciende" },
+    { "texto": "Por eso cabe en la tapa: la abres, y te ilumina el aplicador y los labios.", "clave": "ilumina" },
+    { "texto": "Y a lo largo del envase, un espejo, para retocarte donde estés.", "clave": "espejo" },
+    { "texto": "El lip gloss de Innata: el brillo con el que naciste.", "clave": "naciste", "dicho": "El lip glos de Innata: el brillo con el que naciste." },
+    { "texto": "Envíaselo a tu amiga que siempre se maquilla a oscuras.", "clave": "amiga" }
+  ]
+}

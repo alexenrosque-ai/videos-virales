@@ -181,9 +181,9 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
 <div class="pagina">
   <header class="cabeza">
     <div>
-      <div class="marca">Innata · Lip gloss con luz y espejo</div>
-      <h1>Diciembre <em>2026</em></h1>
-      <p class="lema">Un video al día para el lip gloss de Innata. «El brillo con el que naciste».</p>
+      <div class="marca" id="c-marca"></div>
+      <h1 id="c-titulo"></h1>
+      <p class="lema" id="c-lema"></p>
     </div>
     <div class="avance">
       <div class="cifras" id="cifras"></div>
@@ -198,6 +198,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
   </nav>
 
   <div id="vista-calendario" style="display:grid;gap:28px">
+  <div class="filtros" id="cals" aria-label="Elegir el calendario"></div>
   <div class="filtros" id="filtros" aria-label="Filtrar el calendario"></div>
 
   <section class="mes" id="mes" aria-label="Calendario de diciembre"></section>
@@ -289,26 +290,40 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
 
   // el estado compartido: lo que dice el equipo (db) o, si no hay nada, lo del calendario
   const equipo = {};
-  const estadoDe = (d) => (equipo["d" + d.n]?.estado) || (d.video ? "listo" : "por-hacer");
+  // varios calendarios (uno por producto o combo); el de diciembre guarda sus días con las claves de siempre
+  const CALS = D.calendarios;
+  let cal = CALS[0];
+  try { const g = localStorage.getItem("portal-cal"); cal = CALS.find((c) => c.id === g) || CALS[0]; } catch {}
+  const calDe = (id) => CALS.find((c) => c.id === (id || CALS[0].id)) || CALS[0];
+  const clave = (c, n) => (c.id === CALS[0].id ? "d" + n : c.id + "-d" + n);
+  const estadoDe = (d, c = cal) => (equipo[clave(c, d.n)]?.estado) || (d.video ? "listo" : "por-hacer");
+  function cabeza() {
+    $("c-marca").textContent = "Innata · " + cal.producto;
+    $("c-titulo").replaceChildren(document.createTextNode(cal.mes + " "), el("em", {}, String(cal.anio)));
+    $("c-lema").textContent = cal.lema;
+    $("mes").setAttribute("aria-label", "Calendario de " + cal.mes.toLowerCase());
+    const w = $("cals"); w.replaceChildren(el("span", { class: "et" }, "Calendario"));
+    for (const c of CALS) { const b = el("button", { class: "chip", "aria-pressed": String(c.id === cal.id) }, c.nombre); b.onclick = () => { cal = c; try { localStorage.setItem("portal-cal", c.id); } catch {} filtroTipo = "Todos"; cabeza(); cabecera(); filtros(); mes(); otros(); }; w.append(b); }
+  }
   let filtroTipo = "Todos", filtroEstado = "Todos";
   let db = null, user = null, puedeEscribir = true, abierto = null;
 
   // ---- cabecera ----
   function cabecera() {
     const cuenta = { "por-hacer": 0, produccion: 0, listo: 0, publicado: 0 };
-    for (const d of D.dias) cuenta[estadoDe(d)]++;
+    for (const d of cal.dias) cuenta[estadoDe(d)]++;
     const c = $("cifras"); c.replaceChildren();
     for (const [k, txt, col] of [["publicado", "publicados", "--pub"], ["listo", "listos", "--ok"], ["produccion", "en producción", "--prod"], ["por-hacer", "por hacer", "--muted"]]) {
       const f = el("div", { class: "cifra" }); const b = el("b", {}, String(cuenta[k])); b.style.color = `var(${col})`; f.append(b, el("span", {}, txt)); c.append(f);
     }
     const bar = $("barra"); bar.replaceChildren();
-    for (const [k, col] of [["publicado", "--pub"], ["listo", "--ok"], ["produccion", "--prod"]]) { const i = el("i"); i.style.width = (cuenta[k] / D.dias.length * 100) + "%"; i.style.background = `var(${col})`; bar.append(i); }
+    for (const [k, col] of [["publicado", "--pub"], ["listo", "--ok"], ["produccion", "--prod"]]) { const i = el("i"); i.style.width = (cuenta[k] / cal.dias.length * 100) + "%"; i.style.background = `var(${col})`; bar.append(i); }
   }
 
   // ---- filtros ----
   function filtros() {
     const f = $("filtros"); f.replaceChildren();
-    const tipos = ["Todos", ...new Set(D.dias.map((d) => d.tipo.split(" · ")[0].replace(/ \d.*$/, "")))];
+    const tipos = ["Todos", ...new Set(cal.dias.map((d) => d.tipo.split(" · ")[0].replace(/ \d.*$/, "")))];
     f.append(el("span", { class: "et" }, "Tipo"));
     for (const t of tipos) { const b = el("button", { class: "chip", "aria-pressed": String(t === filtroTipo) }, t); b.onclick = () => { filtroTipo = t; filtros(); mes(); }; f.append(b); }
     f.append(el("span", { class: "et", style: "margin-left:12px" }, "Estado"));
@@ -320,18 +335,19 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
   function mes() {
     const m = $("mes"); m.replaceChildren();
     for (const s of ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"]) m.append(el("div", { class: "dsem" }, s));
-    m.append(el("div", { class: "dia vacio", "aria-hidden": "true" }));
-    for (const d of D.dias) {
+    const hueco = (new Date(cal.anio, cal.mesNum - 1, 1).getDay() + 6) % 7;
+    for (let i = 0; i < hueco; i++) m.append(el("div", { class: "dia vacio", "aria-hidden": "true" }));
+    for (const d of cal.dias) {
       const est = estadoDe(d), b = el("button", { class: "dia" + (pasa(d) ? "" : " apagado"), "aria-label": `Día ${d.n}: ${d.tema}` });
       const num = el("div", { class: "num" }); num.append(el("b", {}, String(d.n)), el("span", { class: "tipo", "data-t": d.tipo.split(" ")[0] }, d.tipo));
       b.append(num, el("span", { class: "estado", "data-e": est }, ESTADOS[est]));
       if (d.flyer) { const img = el("img", { class: "mini", src: d.flyer, alt: "" }); b.append(img); }
       else b.append(el("div", { class: "tema" }, d.tema));
-      if (equipo["d" + d.n]?.nota) b.append(el("span", { class: "nota-mark" }, "✎ Tiene nota"));
+      if (equipo[clave(cal, d.n)]?.nota) b.append(el("span", { class: "nota-mark" }, "✎ Tiene nota"));
       b.onclick = () => abrir({ dia: d });
       m.append(b);
     }
-    for (let i = D.dias.length + 1; i % 7 !== 0; i++) m.append(el("div", { class: "dia vacio", "aria-hidden": "true" }));
+    for (let i = hueco + cal.dias.length; i % 7 !== 0; i++) m.append(el("div", { class: "dia vacio", "aria-hidden": "true" }));
   }
 
   // ---- reserva y extras ----
@@ -343,7 +359,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
       b.onclick = () => abrir({ extra: x }); ex.append(b);
     }
     const rs = $("reserva"); rs.replaceChildren();
-    for (const r of D.reserva) { const c = el("div", { class: "tarjeta" }); c.append(el("span", { class: "tipo", "data-t": r.tipo }, r.tipo), el("b", {}, r.tema), el("span", { class: "gl" }, r.gloss)); rs.append(c); }
+    for (const r of cal.reserva) { const c = el("div", { class: "tarjeta" }); c.append(el("span", { class: "tipo", "data-t": r.tipo }, r.tipo), el("b", {}, r.tema), el("span", { class: "gl" }, r.gloss)); rs.append(c); }
   }
 
   // ---- copiar ----
@@ -375,7 +391,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
       md.append(el("div", { class: "pie" }, "Miniatura (flyer)"));
     } else {
       const p = el("div", { class: "pedir" }), msg = el("span", { class: "copiado" });
-      const ya = pedidos.find((x) => x.dia === d.n && x.etapa !== "cancelado");
+      const ya = pedidos.find((x) => x.dia === d.n && calDe(x.cal).id === cal.id && x.etapa !== "cancelado");
       p.append(el("b", {}, "Aún sin video"));
       if (ya) {
         p.append(el("span", {}, `Ya está pedido: ${ETAPAS[ya.etapa] || ya.etapa}.`));
@@ -384,7 +400,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
         p.append(el("span", {}, "Pídeselo a Claude: te enviará el guion aquí, en Pedidos, para que lo apruebes."));
         const b = el("button", { class: "boton" }, "Pedir este video");
         b.disabled = !db || !puedeEscribir;
-        b.onclick = async () => { b.disabled = true; const id = await crearPedido({ tipo: "dia", dia: d.n, notas: "" }, msg); if (id) { $("ficha").close(); location.hash = "pedidos"; abrirPedido(id); } else b.disabled = false; };
+        b.onclick = async () => { b.disabled = true; const id = await crearPedido({ tipo: "dia", dia: d.n, cal: cal.id, notas: "" }, msg); if (id) { $("ficha").close(); location.hash = "pedidos"; abrirPedido(id); } else b.disabled = false; };
         p.append(b);
       }
       p.append(msg);
@@ -409,7 +425,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
   }
   async function pintaControl() {
     const d = abierto?.dia; if (!d) return;
-    const doc = equipo["d" + d.n] || {};
+    const doc = equipo[clave(cal, d.n)] || {};
     $("f-estado").value = estadoDe(d);
     if (document.activeElement !== $("f-nota")) $("f-nota").value = doc.nota || "";
     $("f-estado").disabled = $("f-nota").disabled = $("f-guardar").disabled = !db || !puedeEscribir;
@@ -426,11 +442,11 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
   async function guarda(cambio) {
     const d = abierto?.dia; if (!d || !db) return;
     const id = user ? await user.id() : null;
-    const antes = equipo["d" + d.n] || {};
+    const antes = equipo[clave(cal, d.n)] || {};
     const cuerpo = { estado: estadoDe(d), nota: antes.nota || "", ...cambio, cuando: new Date().toISOString() };
     if (id) cuerpo.por = id;
     $("f-msg").textContent = "Guardando…";
-    try { await db.doc("dias/d" + d.n).set(cuerpo); $("f-msg").textContent = "Guardado"; }
+    try { await db.doc("dias/" + clave(cal, d.n)).set(cuerpo); $("f-msg").textContent = "Guardado"; }
     catch (e) {
       if (e?.code === "invalid_argument") { puedeEscribir = false; pintaControl(); $("f-msg").textContent = "No tienes permiso para cambiar el estado."; }
       else if (e?.code === "unavailable") { $("f-msg").textContent = "No se pudo guardar. Inténtalo de nuevo en unos segundos."; }
@@ -522,35 +538,40 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     for (const p of orden) {
       const [t, txt] = turnoTexto(p);
       const b = el("button", { class: "pedido", "data-turno": t });
-      b.append(el("span", { class: "tipo", "data-t": p.tipo === "dia" ? "Promo" : "" }, p.tipo === "dia" ? `Día ${p.dia} del calendario` : "Idea nueva"), el("h3", {}, p.titulo || "(sin título)"), pasos(p), leTocaAClaude(p) ? trabaja(p) : el("span", { class: "turno", "data-t": t }, txt));
+      b.append(el("span", { class: "tipo", "data-t": p.tipo === "dia" ? "Promo" : "" }, p.tipo === "dia" ? `${calDe(p.cal).nombre} · día ${p.dia}` : "Idea nueva"), el("h3", {}, p.titulo || "(sin título)"), pasos(p), leTocaAClaude(p) ? trabaja(p) : el("span", { class: "turno", "data-t": t }, txt));
       b.onclick = () => abrirPedido(p.id);
       l.append(b);
     }
   }
   function selectorDias() {
     const s = $("n-dia"); const v = s.value; s.replaceChildren();
-    for (const d of D.dias) {
-      if (d.video || pedidos.some((p) => p.dia === d.n && p.etapa !== "cancelado")) continue;
-      s.append(el("option", { value: String(d.n) }, `Día ${d.n} · ${d.fecha} · ${d.tema}`));
+    for (const c of CALS) {
+      const grupo = el("optgroup", { label: c.nombre + " · " + c.mes + " " + c.anio });
+      for (const d of c.dias) {
+        if (d.video || pedidos.some((p) => p.dia === d.n && calDe(p.cal).id === c.id && p.etapa !== "cancelado")) continue;
+        grupo.append(el("option", { value: c.id + "|" + d.n }, `Día ${d.n} · ${d.fecha} · ${d.tema}`));
+      }
+      if (grupo.children.length) s.append(grupo);
     }
     if (v) s.value = v;
   }
 
-  async function crearPedido({ tipo, dia, idea, notas }, msg) {
+  async function crearPedido({ tipo, dia, cal: calId, idea, notas }, msg) {
+    const c = calDe(calId);
     if (!db) return null;
-    const d = tipo === "dia" ? D.dias.find((x) => x.n === dia) : null;
+    const d = tipo === "dia" ? c.dias.find((x) => x.n === dia) : null;
     const id = user ? await user.id() : null;
     const ahora = new Date().toISOString();
-    const cuerpo = { titulo: d ? d.tema : (idea || "").slice(0, 140), tipo, dia: d ? d.n : null, idea: idea || "", notas: notas || "", creado: ahora, actualizado: ahora, etapa: "guion", turno: "claude", dice: "" };
+    const cuerpo = { titulo: d ? d.tema : (idea || "").slice(0, 140), tipo, dia: d ? d.n : null, cal: d ? c.id : null, idea: idea || "", notas: notas || "", creado: ahora, actualizado: ahora, etapa: "guion", turno: "claude", dice: "" };
     if (id) cuerpo.por = id;
     msg.textContent = "Enviando…";
     const boton = document.activeElement;
-    const resumenNuevo = `Nuevo pedido: ${d ? "día " + d.n + " del calendario («" + d.tema + "»)" : "idea nueva («" + (idea || "").slice(0, 300) + "»)"}${notas ? ". Indicaciones: " + notas.slice(0, 600) : ""}.`;
+    const resumenNuevo = `Nuevo pedido: ${d ? "día " + d.n + " del calendario «" + c.nombre + "» (" + c.id + ", «" + d.tema + "»)" : "idea nueva («" + (idea || "").slice(0, 300) + "»)"}${notas ? ". Indicaciones: " + notas.slice(0, 600) : ""}.`;
     const aviso = avisaClaude(boton, resumenNuevo);
     try {
-      const ref = db.collection("pedidos").doc(tipo === "dia" ? "dia-" + d.n + "-" + Date.now().toString(36) : "idea-" + Date.now().toString(36));
+      const ref = db.collection("pedidos").doc(tipo === "dia" ? (c.id === CALS[0].id ? "" : c.id + "-") + "dia-" + d.n + "-" + Date.now().toString(36) : "idea-" + Date.now().toString(36));
       await ref.set(cuerpo);
-      if (d) { const prev = equipo["d" + d.n] || {}; await db.doc("dias/d" + d.n).set({ ...prev, estado: "produccion", cuando: ahora, ...(id ? { por: id } : {}) }); }
+      if (d) { const prev = equipo[clave(c, d.n)] || {}; await db.doc("dias/" + clave(c, d.n)).set({ ...prev, estado: "produccion", cuando: ahora, ...(id ? { por: id } : {}) }); }
       const ok = await aviso;
       try { await ref.update({ aviso: ok ? "ok" : ultimoAviso, avisoTexto: ok ? "" : resumenNuevo }); } catch {}
       msg.textContent = "Pedido enviado: el guion llegará aquí." + avisoTexto(ok);
@@ -571,7 +592,8 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     if (modo === "idea" && $("n-idea").value.trim().length < 8) { msg.textContent = "Escribe la idea en una frase."; return; }
     if (modo === "dia" && !$("n-dia").value) { msg.textContent = "Elige un día."; return; }
     $("n-enviar").disabled = true;
-    const id = await crearPedido(modo === "dia" ? { tipo: "dia", dia: Number($("n-dia").value), notas } : { tipo: "idea", idea: $("n-idea").value.trim(), notas }, msg);
+    const [calSel, diaSel] = $("n-dia").value.split("|");
+    const id = await crearPedido(modo === "dia" ? { tipo: "dia", cal: calSel, dia: Number(diaSel), notas } : { tipo: "idea", idea: $("n-idea").value.trim(), notas }, msg);
     $("n-enviar").disabled = false;
     if (id) { $("n-idea").value = ""; $("n-notas").value = ""; abrirPedido(id); }
   });
@@ -622,7 +644,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     if (foco) return; // no borrar lo que alguien está escribiendo
     c.replaceChildren();
     const top = el("div", { class: "top", style: "display:flex;justify-content:space-between;gap:12px" });
-    const tit = el("div"); tit.append(el("div", { class: "tipo" }, p.tipo === "dia" ? `Día ${p.dia} del calendario` : "Idea nueva"), el("h2", { id: "p-titulo", style: "font-family:var(--display);font-weight:400;font-size:32px;line-height:1.05" }, p.titulo || ""));
+    const tit = el("div"); tit.append(el("div", { class: "tipo" }, p.tipo === "dia" ? `${calDe(p.cal).nombre} · día ${p.dia}` : "Idea nueva"), el("h2", { id: "p-titulo", style: "font-family:var(--display);font-weight:400;font-size:32px;line-height:1.05" }, p.titulo || ""));
     const x = el("button", { class: "cerrar", "aria-label": "Cerrar" }, "✕"); x.onclick = () => $("dlg-pedido").close();
     top.append(tit, x); c.append(top, pasos(p));
     const [t, txt] = turnoTexto(p); c.append(leTocaAClaude(p) ? trabaja(p) : el("span", { class: "turno", "data-t": t }, txt));
@@ -695,7 +717,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
       let armado = false;
       can.onclick = async () => {
         if (!armado) { armado = true; can.textContent = "Sí, cancelarlo"; conf.textContent = "Claude dejará de trabajar en él."; return; }
-        try { await db.doc("pedidos/" + p.id).update({ etapa: "cancelado", turno: "equipo", actualizado: new Date().toISOString() }); if (p.dia) { const prev = equipo["d" + p.dia] || {}; await db.doc("dias/d" + p.dia).set({ ...prev, estado: "por-hacer", cuando: new Date().toISOString() }); } $("dlg-pedido").close(); }
+        try { await db.doc("pedidos/" + p.id).update({ etapa: "cancelado", turno: "equipo", actualizado: new Date().toISOString() }); if (p.dia) { const k = clave(calDe(p.cal), p.dia), prev = equipo[k] || {}; await db.doc("dias/" + k).set({ ...prev, estado: "por-hacer", cuando: new Date().toISOString() }); } $("dlg-pedido").close(); }
         catch { conf.textContent = "No se pudo cancelar."; }
       };
       const w = el("div", { style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap" }); w.append(can, conf); c.append(w);
@@ -723,7 +745,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
   }
   window.addEventListener("hashchange", vista);
 
-  function todo() { cabecera(); filtros(); mes(); otros(); lista(); selectorDias(); vista(); }
+  function todo() { cabeza(); cabecera(); filtros(); mes(); otros(); lista(); selectorDias(); vista(); }
   todo();
 
   // ---- el estado del equipo, en vivo ----

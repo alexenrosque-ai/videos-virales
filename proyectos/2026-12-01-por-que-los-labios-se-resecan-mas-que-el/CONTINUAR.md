@@ -9,7 +9,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Aprobar la escena 2 en el portal (planos 03-agua y 04-saliva).
+- Aprobar la escena 3 en el portal (planos 05-gloss a 08-cierre).
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
@@ -19,8 +19,8 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 - [x] 4. El plan → plan.md, con sus escenas
 - [ ] 5. Escena por escena (cada una, su borrador aprobado):
   - [x] escena 1: los labios y las capas (frases 1-2, hasta 9,3 s), aprobada en el portal
-  - [ ] escena 2: el agua y la saliva (frases 3-4, hasta 20,4 s), v1 subida al portal
-  - [ ] escena 3: el gloss, la salida, la marca y el cierre (frases 5-9, hasta 41,6 s)
+  - [x] escena 2: el agua y la saliva (frases 3-4, hasta 20,4 s), aprobada en el portal
+  - [ ] escena 3: el gloss, la salida, la marca y el cierre (frases 5-9, hasta 41,6 s), v1 subida al portal
 - [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
 - [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,

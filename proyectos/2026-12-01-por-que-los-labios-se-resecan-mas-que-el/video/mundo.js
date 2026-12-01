@@ -107,3 +107,30 @@ export function labios(g, cx, cy, w, { seco = 0, gloss = 0, t = 0 } = {}) {
   g.restore();
   g.restore();
 }
+// el fondo de marca, dorado y crema, con motas de luz
+const azM = azar(31);
+const MOTAS = Array.from({ length: 60 }, () => ({ x: azM() * 1080, y: azM() * 1920, r: 2 + azM() * 6, f: azM() * 6, v: 10 + azM() * 30 }));
+export function fondoDorado(g, t, luz = 0) {
+  const bg = g.createLinearGradient(0, 0, 0, 1920);
+  bg.addColorStop(0, "#3a2016"); bg.addColorStop(0.45, "#a87a4c"); bg.addColorStop(0.75, "#e9cfa6"); bg.addColorStop(1, "#7a5232");
+  g.fillStyle = bg; g.fillRect(0, 0, 1080, 1920);
+  const rg = g.createRadialGradient(540, 1150, 50, 540, 1150, 900);
+  rg.addColorStop(0, `rgba(255,${Math.round(mez(236, 200, luz))},${Math.round(mez(200, 225, luz))},${0.55 + 0.25 * luz})`); rg.addColorStop(1, "rgba(255,230,200,0)");
+  g.fillStyle = rg; g.fillRect(0, 0, 1080, 1920);
+  g.save(); g.globalCompositeOperation = "lighter";
+  for (const m of MOTAS) { const y = ((m.y - t * m.v) % 1920 + 1920) % 1920; g.fillStyle = `rgba(255,214,140,${0.18 + 0.25 * Math.max(0, Math.sin(t * 2 + m.f))})`; g.beginPath(); g.arc(m.x, y, m.r, 0, Math.PI * 1.98); g.fill(); }
+  g.restore();
+  const vg = g.createRadialGradient(540, 1100, 500, 540, 1100, 1300); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(30,12,6,0.55)");
+  g.fillStyle = vg; g.fillRect(0, 0, 1080, 1920);
+}
+
+// la noche: oscuro con luces de la calle desenfocadas
+const azN = azar(44);
+const BOKEH = Array.from({ length: 22 }, () => ({ x: azN() * 1080, y: 300 + azN() * 1400, r: 40 + azN() * 90, c: ["255,170,80", "255,90,160", "120,160,255", "255,220,150"][Math.floor(azN() * 4)], f: azN() * 6 }));
+export function noche(g, t, al = 1, conFondo = true) {
+  if (conFondo) { const bg = g.createLinearGradient(0, 0, 0, 1920); bg.addColorStop(0, "#0b0610"); bg.addColorStop(1, "#05030a"); g.fillStyle = bg; g.fillRect(0, 0, 1080, 1920); }
+  g.save(); g.globalCompositeOperation = "lighter";
+  for (const b of BOKEH) { const x = b.x + Math.sin(t * 0.4 + b.f) * 20, a = (0.16 + 0.06 * Math.sin(t * 1.5 + b.f)) * al;
+    const rg = g.createRadialGradient(x, b.y, 0, x, b.y, b.r); rg.addColorStop(0, `rgba(${b.c},${a})`); rg.addColorStop(0.7, `rgba(${b.c},${a * 0.5})`); rg.addColorStop(1, `rgba(${b.c},0)`); g.fillStyle = rg; g.fillRect(x - b.r, b.y - b.r, 2 * b.r, 2 * b.r); }
+  g.restore();
+}

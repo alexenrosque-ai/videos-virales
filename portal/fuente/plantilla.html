@@ -489,7 +489,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
   // la barra de «Claude está trabajando», mientras le toca a Claude
   function trabaja(p) {
     const w = el("div", { class: "trabaja", role: "status" });
-    const txt = p.trabajando ? "Claude está trabajando" + (p.dice ? ": " + p.dice : "…") : "Claude recibió el aviso y empieza en un momento…";
+    const txt = p.trabajando ? "Claude está trabajando" + (p.dice ? ": " + p.dice : "…") : "En cola para Claude. Si en unos minutos no empieza, escríbele «revisa el portal» en su chat.";
     w.append(el("span", {}, txt), el("i", { "aria-hidden": "true" }));
     return w;
   }

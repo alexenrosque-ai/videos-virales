@@ -6,3 +6,4 @@ Los temas que ya tienen video, uno por línea (fecha · tema · carpeta en salid
 - ¿Por qué el gloss brilla y el labial mate no? (día 2 del calendario de diciembre, promo Innata) — 2026-11-28
 - En el taxi de noche (día 3 del calendario de diciembre, promo Innata) — 2026-11-29
 - El secreto de la tapa (día 4 del calendario de diciembre, pedido desde el Portal Innata) — 2026-11-30
+- En la discoteca: «¿tengo labial en los dientes?» (día 5 del calendario de diciembre, pedido desde el Portal Innata) — 2026-12-01

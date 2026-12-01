@@ -32,7 +32,7 @@ export function dibuja(g, t) {
   g.restore();
   haces(g, t, mez(0.7, 0.3, apagan));
   // el gloss en medio, encendido
-  const esc = mez(1.0, 1.45, acerca), luz = mez(0.55, 0.85, su(tr(t, Tbrillo - 0.1, Tbrillo + 0.4))) * mez(1, 0.45, cierra);
+  const esc = mez(1.0, 1.45, acerca), luz = mez(0.55, 0.85, su(tr(t, Tbrillo - 0.1, Tbrillo + 0.4))) * (1 - su(tr(t, Tllevas + 0.1, Tcontigo + 0.2)));
   const x = 540, y = 1180 + Math.sin(t * 1.5) * 10;
   g.save(); g.translate(x, y); g.rotate(0.05 * Math.sin(t * 1.2));
   gloss(g, 0, 0, esc, { nombre: "innata", cara: "marca", abierto: mez(0.55, 0, cierra), luz, t, colorTapa: "cromo" });

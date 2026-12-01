@@ -489,8 +489,20 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
   // la barra de «Claude está trabajando», mientras le toca a Claude
   function trabaja(p) {
     const w = el("div", { class: "trabaja", role: "status" });
-    const txt = p.trabajando ? "Claude está trabajando" + (p.dice ? ": " + p.dice : "…") : "En cola para Claude. Si en unos minutos no empieza, escríbele «revisa el portal» en su chat.";
-    w.append(el("span", {}, txt), el("i", { "aria-hidden": "true" }));
+    const fallo = !p.trabajando && p.aviso && p.aviso !== "ok";
+    const txt = p.trabajando ? "Claude está trabajando" + (p.dice ? ": " + p.dice : "…") : fallo ? `El aviso no le llegó a Claude (${POR_QUE[p.aviso] || "no se pudo avisar"}).` : "Claude recibió el aviso y empieza en un momento…";
+    w.append(el("span", {}, txt));
+    if (!fallo) { w.append(el("i", { "aria-hidden": "true" })); return w; }
+    const b = el("button", { class: "boton", style: "justify-self:start" }, "Avisar a Claude otra vez"), m = el("span", { class: "quien" });
+    b.disabled = !db || !puedeEscribir;
+    b.onclick = async (e) => {
+      e.stopPropagation(); b.disabled = true; m.textContent = "Avisando…";
+      const ok = await avisaClaude(b, p.avisoTexto || `«${(p.titulo || "").slice(0, 120)}» (pedido ${p.id}): le toca a Claude.`);
+      try { await db.doc("pedidos/" + p.id).update({ aviso: ok ? "ok" : ultimoAviso }); } catch {}
+      m.textContent = ok ? "Listo: Claude ya recibió el aviso." : `Tampoco llegó (${POR_QUE[ultimoAviso] || ultimoAviso}). Escríbele «revisa el portal» en su chat.`;
+      b.disabled = false;
+    };
+    const f = el("div", { style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap" }); f.append(b, m); w.append(f);
     return w;
   }
   const leTocaAClaude = (p) => p.turno === "claude" && p.etapa !== "entregado" && p.etapa !== "cancelado";
@@ -533,12 +545,15 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     if (id) cuerpo.por = id;
     msg.textContent = "Enviando…";
     const boton = document.activeElement;
-    const aviso = avisaClaude(boton, `Nuevo pedido: ${d ? "día " + d.n + " del calendario («" + d.tema + "»)" : "idea nueva («" + (idea || "").slice(0, 300) + "»)"}${notas ? ". Indicaciones: " + notas.slice(0, 600) : ""}.`);
+    const resumenNuevo = `Nuevo pedido: ${d ? "día " + d.n + " del calendario («" + d.tema + "»)" : "idea nueva («" + (idea || "").slice(0, 300) + "»)"}${notas ? ". Indicaciones: " + notas.slice(0, 600) : ""}.`;
+    const aviso = avisaClaude(boton, resumenNuevo);
     try {
       const ref = db.collection("pedidos").doc(tipo === "dia" ? "dia-" + d.n + "-" + Date.now().toString(36) : "idea-" + Date.now().toString(36));
       await ref.set(cuerpo);
       if (d) { const prev = equipo["d" + d.n] || {}; await db.doc("dias/d" + d.n).set({ ...prev, estado: "produccion", cuando: ahora, ...(id ? { por: id } : {}) }); }
-      msg.textContent = "Pedido enviado: el guion llegará aquí." + avisoTexto(await aviso);
+      const ok = await aviso;
+      try { await ref.update({ aviso: ok ? "ok" : ultimoAviso, avisoTexto: ok ? "" : resumenNuevo }); } catch {}
+      msg.textContent = "Pedido enviado: el guion llegará aquí." + avisoTexto(ok);
       return ref.id;
     } catch (e) {
       msg.textContent = e?.code === "invalid_argument" ? "No tienes permiso para hacer pedidos." : "No se pudo enviar. Inténtalo de nuevo.";
@@ -570,7 +585,8 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     const p = pedidos.find((x) => x.id === abiertoPedido); if (!p || !db) return;
     msg.textContent = "Guardando…";
     const aviso = avisaClaude(document.activeElement, resumenDecision(p, que, cambio));
-    try { await db.doc("pedidos/" + p.id).update({ ...cambio, turno: "claude", dice: "", actualizado: new Date().toISOString() }); msg.textContent = "Guardado." + avisoTexto(await aviso); }
+    const texto = resumenDecision(p, que, cambio);
+    try { await db.doc("pedidos/" + p.id).update({ ...cambio, turno: "claude", dice: "", actualizado: new Date().toISOString() }); const ok = await aviso; try { await db.doc("pedidos/" + p.id).update({ aviso: ok ? "ok" : ultimoAviso, avisoTexto: ok ? "" : texto }); } catch {} msg.textContent = "Guardado." + avisoTexto(ok); }
     catch (e) { msg.textContent = e?.code === "invalid_argument" ? "No tienes permiso para aprobar." : "No se pudo guardar. Inténtalo de nuevo."; }
   }
   async function decideEscena(esc, cambio, msg, que) {
@@ -580,7 +596,8 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     try {
       await db.doc(`pedidos/${p.id}/escenas/${esc.id}`).update(cambio);
       await db.doc("pedidos/" + p.id).update({ turno: "claude", dice: "", actualizado: new Date().toISOString() });
-      msg.textContent = "Guardado." + avisoTexto(await aviso);
+      const ok = await aviso; try { await db.doc("pedidos/" + p.id).update({ aviso: ok ? "ok" : ultimoAviso, avisoTexto: ok ? "" : resumenDecision(p, `escena ${esc.n} ${que}`, cambio) }); } catch {}
+      msg.textContent = "Guardado." + avisoTexto(ok);
     } catch (e) { msg.textContent = e?.code === "invalid_argument" ? "No tienes permiso para aprobar." : "No se pudo guardar. Inténtalo de nuevo."; }
   }
   // el mensaje de lo último que se hizo en el pedido: vive fuera del redibujo, para que no se pierda al guardarse

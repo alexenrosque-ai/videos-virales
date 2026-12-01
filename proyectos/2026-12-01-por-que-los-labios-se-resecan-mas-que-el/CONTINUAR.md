@@ -9,16 +9,18 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Aprobar el guion en el portal (9 frases, subido el 2026-12-01).
+- Aprobar la escena 1 en el portal (planos 01-hook y 02-capas).
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
 - [x] 1. La idea y los datos → idea.md
-- [ ] 2. El guion → guion.json, **aprobado por el creador**
-- [ ] 3. La voz (una sola vez, con el guion cerrado)
-- [ ] 4. El plan → plan.md, con sus escenas
+- [x] 2. El guion → guion.json (aprobado en el portal), **aprobado por el creador**
+- [x] 3. La voz (Marcela, 41,6 s) (una sola vez, con el guion cerrado)
+- [x] 4. El plan → plan.md, con sus escenas
 - [ ] 5. Escena por escena (cada una, su borrador aprobado):
-  - [ ] escena 1 (el hook)
+  - [ ] escena 1: los labios y las capas (frases 1-2, hasta 9,3 s), v1 subida al portal
+  - [ ] escena 2: el agua y la saliva (frases 3-4, hasta 20,4 s)
+  - [ ] escena 3: el gloss, la salida, la marca y el cierre (frases 5-9, hasta 41,6 s)
 - [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
 - [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,

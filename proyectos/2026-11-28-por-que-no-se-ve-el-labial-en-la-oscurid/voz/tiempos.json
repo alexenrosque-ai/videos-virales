@@ -1,0 +1,1142 @@
+{
+  "firma": "939e77ae53a3",
+  "duracion": 47.84,
+  "frases": [
+    {
+      "n": 1,
+      "texto": "¿Por qué en la fiesta no se ve el color de tu labial?",
+      "clave": "color",
+      "inicio": 0,
+      "fin": 2.72
+    },
+    {
+      "n": 2,
+      "texto": "Te lo pusiste rojo, perfecto… y en la pista se ve casi negro.",
+      "clave": "negro",
+      "inicio": 2.8,
+      "fin": 7.28
+    },
+    {
+      "n": 3,
+      "texto": "La culpa no es del labial: en la oscuridad tus ojos dejan de ver los colores, y el rojo es el primero en desaparecer.",
+      "clave": "ojos",
+      "inicio": 7.76,
+      "fin": 14.88
+    },
+    {
+      "n": 4,
+      "texto": "Así que a tu labial no le falta color: le falta brillo.",
+      "clave": "brillo",
+      "inicio": 15.28,
+      "fin": 18.56
+    },
+    {
+      "n": 5,
+      "texto": "Y ese brillo te lo da el lip gloss de Innata, que además trae una luz en la tapa y un espejo en el envase.",
+      "clave": "espejo",
+      "inicio": 18.88,
+      "fin": 24.64
+    },
+    {
+      "n": 6,
+      "texto": "Lo abres, se enciende, te miras… y tus labios brillan.",
+      "clave": "enciende",
+      "inicio": 24.96,
+      "fin": 29.56
+    },
+    {
+      "n": 7,
+      "texto": "Hidrata, dura, le da volumen… y con su brillo, tus labios se ven hasta en la oscuridad.",
+      "clave": "hidrata",
+      "inicio": 29.76,
+      "fin": 35.68
+    },
+    {
+      "n": 8,
+      "texto": "Porque el brillo con el que naciste no se pierde en la oscuridad: solo hay que resaltarlo.",
+      "clave": "naciste",
+      "inicio": 35.76,
+      "fin": 40.64
+    },
+    {
+      "n": 9,
+      "texto": "El lip gloss de Innata: el brillo con el que naciste.",
+      "clave": "Innata",
+      "inicio": 40.68,
+      "fin": 43.92
+    },
+    {
+      "n": 10,
+      "texto": "Envíaselo a tu amiga que siempre se retoca a oscuras.",
+      "clave": "amiga",
+      "inicio": 44.04,
+      "fin": 47.04
+    }
+  ],
+  "palabras": [
+    {
+      "texto": "¿Por",
+      "inicio": 0,
+      "fin": 0.16,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "qué",
+      "inicio": 0.24,
+      "fin": 0.32,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 0.36,
+      "fin": 0.4,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 0.48,
+      "fin": 0.56,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "fiesta",
+      "inicio": 0.64,
+      "fin": 0.96,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "no",
+      "inicio": 1,
+      "fin": 1.04,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 1.12,
+      "fin": 1.2,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "ve",
+      "inicio": 1.24,
+      "fin": 1.28,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 1.32,
+      "fin": 1.36,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "color",
+      "inicio": 1.44,
+      "fin": 1.68,
+      "frase": 1,
+      "clave": true
+    },
+    {
+      "texto": "de",
+      "inicio": 1.72,
+      "fin": 1.76,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "tu",
+      "inicio": 1.84,
+      "fin": 1.92,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "labial?",
+      "inicio": 2.04,
+      "fin": 2.72,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "Te",
+      "inicio": 2.8,
+      "fin": 2.88,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "lo",
+      "inicio": 2.92,
+      "fin": 2.96,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "pusiste",
+      "inicio": 3.04,
+      "fin": 3.44,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "rojo,",
+      "inicio": 3.52,
+      "fin": 4.16,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "perfecto…",
+      "inicio": 4.48,
+      "fin": 5.28,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 5.32,
+      "fin": 5.36,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 5.4,
+      "fin": 5.44,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 5.52,
+      "fin": 5.6,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "pista",
+      "inicio": 5.68,
+      "fin": 6,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 6.08,
+      "fin": 6.16,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "ve",
+      "inicio": 6.2,
+      "fin": 6.24,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "casi",
+      "inicio": 6.4,
+      "fin": 6.72,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "negro.",
+      "inicio": 6.8,
+      "fin": 7.28,
+      "frase": 2,
+      "clave": true
+    },
+    {
+      "texto": "La",
+      "inicio": 7.76,
+      "fin": 7.84,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "culpa",
+      "inicio": 7.92,
+      "fin": 8.24,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "no",
+      "inicio": 8.32,
+      "fin": 8.48,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "es",
+      "inicio": 8.56,
+      "fin": 8.64,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "del",
+      "inicio": 8.72,
+      "fin": 8.8,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "labial:",
+      "inicio": 8.88,
+      "fin": 9.52,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 9.6,
+      "fin": 9.68,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 9.72,
+      "fin": 9.76,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "oscuridad",
+      "inicio": 9.84,
+      "fin": 10.32,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "tus",
+      "inicio": 10.4,
+      "fin": 10.56,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "ojos",
+      "inicio": 10.64,
+      "fin": 10.88,
+      "frase": 3,
+      "clave": true
+    },
+    {
+      "texto": "dejan",
+      "inicio": 10.96,
+      "fin": 11.2,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 11.24,
+      "fin": 11.28,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "ver",
+      "inicio": 11.36,
+      "fin": 11.44,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "los",
+      "inicio": 11.52,
+      "fin": 11.6,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "colores,",
+      "inicio": 11.68,
+      "fin": 12.4,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 12.44,
+      "fin": 12.48,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 12.56,
+      "fin": 12.64,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "rojo",
+      "inicio": 12.72,
+      "fin": 13.04,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "es",
+      "inicio": 13.2,
+      "fin": 13.28,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 13.36,
+      "fin": 13.52,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "primero",
+      "inicio": 13.68,
+      "fin": 14,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 14.04,
+      "fin": 14.08,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "desaparecer.",
+      "inicio": 14.16,
+      "fin": 14.88,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "Así",
+      "inicio": 15.28,
+      "fin": 15.44,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 15.48,
+      "fin": 15.52,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "a",
+      "inicio": 15.56,
+      "fin": 15.6,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "tu",
+      "inicio": 15.64,
+      "fin": 15.68,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "labial",
+      "inicio": 15.76,
+      "fin": 16.08,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "no",
+      "inicio": 16.16,
+      "fin": 16.24,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "le",
+      "inicio": 16.28,
+      "fin": 16.32,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "falta",
+      "inicio": 16.48,
+      "fin": 16.72,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "color:",
+      "inicio": 16.8,
+      "fin": 17.44,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "le",
+      "inicio": 17.48,
+      "fin": 17.52,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "falta",
+      "inicio": 17.68,
+      "fin": 18,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "brillo.",
+      "inicio": 18.08,
+      "fin": 18.56,
+      "frase": 4,
+      "clave": true
+    },
+    {
+      "texto": "Y",
+      "inicio": 18.88,
+      "fin": 18.92,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "ese",
+      "inicio": 18.96,
+      "fin": 19.12,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "brillo",
+      "inicio": 19.2,
+      "fin": 19.52,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "te",
+      "inicio": 19.6,
+      "fin": 19.68,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "lo",
+      "inicio": 19.72,
+      "fin": 19.76,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "da",
+      "inicio": 19.84,
+      "fin": 19.92,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 19.96,
+      "fin": 20,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "lip",
+      "inicio": 20.12,
+      "fin": 20.24,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "gloss",
+      "inicio": 20.28,
+      "fin": 20.48,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 20.52,
+      "fin": 20.56,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "Innata,",
+      "inicio": 20.64,
+      "fin": 21.28,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 21.32,
+      "fin": 21.36,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "además",
+      "inicio": 21.44,
+      "fin": 21.84,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "trae",
+      "inicio": 21.92,
+      "fin": 22.16,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "una",
+      "inicio": 22.24,
+      "fin": 22.32,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "luz",
+      "inicio": 22.4,
+      "fin": 22.64,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 22.68,
+      "fin": 22.72,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 22.76,
+      "fin": 22.8,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "tapa",
+      "inicio": 22.88,
+      "fin": 23.2,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 23.28,
+      "fin": 23.36,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "un",
+      "inicio": 23.4,
+      "fin": 23.44,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "espejo",
+      "inicio": 23.52,
+      "fin": 23.92,
+      "frase": 5,
+      "clave": true
+    },
+    {
+      "texto": "en",
+      "inicio": 23.96,
+      "fin": 24,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 24.08,
+      "fin": 24.16,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "envase.",
+      "inicio": 24.24,
+      "fin": 24.64,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "Lo",
+      "inicio": 24.96,
+      "fin": 25.04,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "abres,",
+      "inicio": 25.12,
+      "fin": 25.84,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 25.88,
+      "fin": 25.92,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "enciende,",
+      "inicio": 26,
+      "fin": 26.96,
+      "frase": 6,
+      "clave": true
+    },
+    {
+      "texto": "te",
+      "inicio": 27,
+      "fin": 27.04,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "miras…",
+      "inicio": 27.2,
+      "fin": 27.92,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 27.96,
+      "fin": 28,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "tus",
+      "inicio": 28.08,
+      "fin": 28.24,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "labios",
+      "inicio": 28.32,
+      "fin": 28.8,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "brillan.",
+      "inicio": 28.88,
+      "fin": 29.56,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "Hidrata,",
+      "inicio": 29.76,
+      "fin": 30.64,
+      "frase": 7,
+      "clave": true
+    },
+    {
+      "texto": "dura,",
+      "inicio": 30.68,
+      "fin": 31.2,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "le",
+      "inicio": 31.28,
+      "fin": 31.36,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "da",
+      "inicio": 31.44,
+      "fin": 31.52,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "volumen…",
+      "inicio": 31.56,
+      "fin": 32.4,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 32.44,
+      "fin": 32.48,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "con",
+      "inicio": 32.56,
+      "fin": 32.64,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "su",
+      "inicio": 32.72,
+      "fin": 32.8,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "brillo,",
+      "inicio": 32.88,
+      "fin": 33.28,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "tus",
+      "inicio": 33.32,
+      "fin": 33.44,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "labios",
+      "inicio": 33.52,
+      "fin": 33.76,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 33.84,
+      "fin": 33.92,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "ven",
+      "inicio": 34.04,
+      "fin": 34.16,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "hasta",
+      "inicio": 34.24,
+      "fin": 34.56,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 34.6,
+      "fin": 34.64,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 34.68,
+      "fin": 34.72,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "oscuridad.",
+      "inicio": 34.8,
+      "fin": 35.68,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "Porque",
+      "inicio": 35.76,
+      "fin": 35.92,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 35.96,
+      "fin": 36,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "brillo",
+      "inicio": 36.04,
+      "fin": 36.24,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "con",
+      "inicio": 36.32,
+      "fin": 36.4,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 36.48,
+      "fin": 36.56,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 36.6,
+      "fin": 36.64,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "naciste",
+      "inicio": 36.72,
+      "fin": 37.28,
+      "frase": 8,
+      "clave": true
+    },
+    {
+      "texto": "no",
+      "inicio": 37.36,
+      "fin": 37.44,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 37.52,
+      "fin": 37.68,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "pierde",
+      "inicio": 37.76,
+      "fin": 38,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 38.04,
+      "fin": 38.08,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 38.12,
+      "fin": 38.16,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "oscuridad:",
+      "inicio": 38.24,
+      "fin": 39.04,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "solo",
+      "inicio": 39.12,
+      "fin": 39.36,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "hay",
+      "inicio": 39.44,
+      "fin": 39.52,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 39.6,
+      "fin": 39.68,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "resaltarlo.",
+      "inicio": 39.76,
+      "fin": 40.64,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "El",
+      "inicio": 40.68,
+      "fin": 40.72,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "lip",
+      "inicio": 40.8,
+      "fin": 41.04,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "gloss",
+      "inicio": 41.08,
+      "fin": 41.28,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 41.32,
+      "fin": 41.36,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "Innata:",
+      "inicio": 41.44,
+      "fin": 42.08,
+      "frase": 9,
+      "clave": true
+    },
+    {
+      "texto": "el",
+      "inicio": 42.16,
+      "fin": 42.24,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "brillo",
+      "inicio": 42.32,
+      "fin": 42.64,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "con",
+      "inicio": 42.72,
+      "fin": 42.8,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 42.84,
+      "fin": 42.88,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 42.96,
+      "fin": 43.04,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "naciste.",
+      "inicio": 43.08,
+      "fin": 43.92,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "Envíaselo",
+      "inicio": 44.04,
+      "fin": 44.48,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "a",
+      "inicio": 44.52,
+      "fin": 44.56,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "tu",
+      "inicio": 44.6,
+      "fin": 44.64,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "amiga",
+      "inicio": 44.72,
+      "fin": 44.96,
+      "frase": 10,
+      "clave": true
+    },
+    {
+      "texto": "que",
+      "inicio": 45.04,
+      "fin": 45.28,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "siempre",
+      "inicio": 45.36,
+      "fin": 45.68,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 45.76,
+      "fin": 45.84,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "retoca",
+      "inicio": 45.92,
+      "fin": 46.24,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "a",
+      "inicio": 46.267,
+      "fin": 46.293,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "oscuras.",
+      "inicio": 46.32,
+      "fin": 47.04,
+      "frase": 10,
+      "clave": false
+    }
+  ]
+}

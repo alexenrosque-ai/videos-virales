@@ -1,0 +1,19 @@
+{
+  "titulo": "¿Por qué el gloss brilla y el labial mate no?",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "voz": { "id": "86V9x9hrQds83qf7zaGn" },
+  "frases": [
+    { "texto": "¿Por qué el gloss brilla y el labial mate no?", "clave": "brilla", "hook": true, "dicho": "¿Por qué el glos brilla y el labial mate no?" },
+    { "texto": "Mismo color, misma luz… y uno parece mojado y el otro no.", "clave": "mojado", "hook": true },
+    { "texto": "Es por la superficie: el gloss es tan liso que devuelve la luz entera, como un espejo.", "clave": "espejo", "dicho": "Es por la superficie: el glos es tan liso que devuelve la luz entera, como un espejo." },
+    { "texto": "El mate está lleno de relieves diminutos que la rompen en todas direcciones.", "clave": "rompen" },
+    { "texto": "Por eso el gloss tiene ese punto de luz que hace ver tus labios más llenos.", "clave": "punto", "dicho": "Por eso el glos tiene ese punto de luz que hace ver tus labios más llenos." },
+    { "texto": "Y el lip gloss de Innata va más allá: trae su propia luz en la tapa y un espejo en el envase.", "clave": "luz", "dicho": "Y el lip glos de Innata va más allá: trae su propia luz en la tapa y un espejo en el envase." },
+    { "texto": "Lo abres, se enciende, te miras… y el brillo aparece.", "clave": "enciende" },
+    { "texto": "Y además hidrata, dura y le da volumen a tus labios.", "clave": "hidrata" },
+    { "texto": "Porque ese brillo no es un truco: es el tuyo, y el gloss solo lo resalta.", "clave": "tuyo", "dicho": "Porque ese brillo no es un truco: es el tuyo, y el glos solo lo resalta." },
+    { "texto": "El lip gloss de Innata: el brillo con el que naciste.", "clave": "Innata", "dicho": "El lip glos de Innata: el brillo con el que naciste." },
+    { "texto": "Envíaselo a tu amiga que todavía no suelta el mate.", "clave": "amiga" }
+  ]
+}

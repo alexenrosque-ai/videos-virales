@@ -1,0 +1,21 @@
+{
+  "titulo": "En el taxi de noche",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "voz": { "id": "86V9x9hrQds83qf7zaGn" },
+  "frases": [
+    { "texto": "¿Cómo te retocas el labial en un taxi, de noche, sin luz y sin espejo?", "clave": "taxi", "hook": true },
+    { "texto": "Prendes la linterna del celular… y te encandilas.", "clave": "encandilas", "hook": true },
+    { "texto": "El espejo retrovisor es del taxista.", "clave": "taxista" },
+    { "texto": "Y la cámara frontal… mejor ni hablemos.", "clave": "cámara" },
+    { "texto": "Pero ella no se preocupa: saca su lip gloss de Innata.", "clave": "Innata", "dicho": "Pero ella no se preocupa: saca su lip glos de Innata." },
+    { "texto": "Lo abre, y la tapa se enciende y le ilumina los labios.", "clave": "enciende" },
+    { "texto": "Y en el envase, su espejo.", "clave": "espejo" },
+    { "texto": "Una pasada, dos… y en segundos está lista.", "clave": "lista" },
+    { "texto": "Y además hidrata, dura y le da volumen a sus labios.", "clave": "volumen" },
+    { "texto": "Llega a la fiesta, y la primera foto ya es suya.", "clave": "foto" },
+    { "texto": "Porque tu brillo no se apaga cuando se apaga la luz: lo llevas contigo.", "clave": "contigo" },
+    { "texto": "El lip gloss de Innata: el brillo con el que naciste.", "clave": "naciste", "dicho": "El lip glos de Innata: el brillo con el que naciste." },
+    { "texto": "Envíaselo a tu amiga que siempre se maquilla en el taxi.", "clave": "amiga" }
+  ]
+}

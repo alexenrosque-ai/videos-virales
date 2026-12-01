@@ -1,0 +1,20 @@
+{
+  "titulo": "El secreto de la tapa",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "voz": { "id": "86V9x9hrQds83qf7zaGn" },
+  "frases": [
+    { "texto": "Este lip gloss esconde un secreto en la tapa.", "clave": "secreto", "hook": true, "dicho": "Este lip glos esconde un secreto en la tapa." },
+    { "texto": "Lo abres… y se enciende.", "clave": "enciende", "hook": true },
+    { "texto": "Una luz que te ilumina los labios, para que veas cada detalle aunque estés a oscuras.", "clave": "luz" },
+    { "texto": "Y si lo giras: a lo largo del envase, un espejo.", "clave": "espejo" },
+    { "texto": "Luz y espejo en la palma de tu mano, para retocarte en el carro, en la fiesta o en el cine.", "clave": "mano" },
+    { "texto": "Pero lo mejor pasa en tus labios.", "clave": "labios" },
+    { "texto": "Los hidrata, para que no se resequen.", "clave": "hidrata" },
+    { "texto": "Dura, para que no tengas que retocarte a cada rato.", "clave": "dura" },
+    { "texto": "Y les da volumen: se ven más llenos.", "clave": "volumen" },
+    { "texto": "No te da un brillo nuevo: resalta el tuyo.", "clave": "tuyo" },
+    { "texto": "El lip gloss de Innata: el brillo con el que naciste.", "clave": "naciste", "dicho": "El lip glos de Innata: el brillo con el que naciste." },
+    { "texto": "Envíaselo a tu amiga que siempre te pide prestado el labial.", "clave": "amiga" }
+  ]
+}

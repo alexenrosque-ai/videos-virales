@@ -1,0 +1,14 @@
+# Claves: nunca se suben
+PEGA-AQUI-TU-CLAVE-ELEVENLABS.txt
+.env.local
+.env*
+
+# Lo que se reinstala o se rehace
+node_modules/
+proyectos/*/revisar/
+*.log
+
+# Videos pesados: los finales quedan en la computadora del creador; el portal guarda sus copias ligeras
+salida/**/*.mp4
+ejemplo/**/*.mp4
+portal/media/*.mp4

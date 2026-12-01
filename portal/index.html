@@ -1,0 +1,722 @@
+<title>Portal Innata</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* Calendario de pared: el mes en una rejilla lun–dom; cada día abre su ficha (video, miniatura, textos, estado). */
+:root {
+  --bg: #fbf3f0; --surface: #ffffff; --sunk: #f4e6e2; --ink: #2b1621; --muted: #7b6470; --line: #ead7d2;
+  --rosa: #b8406b; --rosa-suave: #f7dde6; --oro: #9a7424; --oro-suave: #f6ebcf;
+  --ok: #2f7d55; --ok-suave: #dcefe3; --prod: #a4610f; --prod-suave: #f8e6cc; --pub: #3b5bb5; --pub-suave: #e0e7f8;
+  --sombra: 0 10px 30px rgba(80, 30, 50, .10);
+  --display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --texto: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #170d13; --surface: #22141c; --sunk: #1c1117; --ink: #f6e8ee; --muted: #b59aa7; --line: #3a2530;
+  --rosa: #f082a6; --rosa-suave: #3d1a29; --oro: #e2bd5f; --oro-suave: #3a2e14;
+  --ok: #7fd3a4; --ok-suave: #173326; --prod: #f0b25e; --prod-suave: #3a2812; --pub: #9fb5f5; --pub-suave: #1c2440;
+  --sombra: 0 10px 30px rgba(0, 0, 0, .45); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #170d13; --surface: #22141c; --sunk: #1c1117; --ink: #f6e8ee; --muted: #b59aa7; --line: #3a2530;
+  --rosa: #f082a6; --rosa-suave: #3d1a29; --oro: #e2bd5f; --oro-suave: #3a2e14;
+  --ok: #7fd3a4; --ok-suave: #173326; --prod: #f0b25e; --prod-suave: #3a2812; --pub: #9fb5f5; --pub-suave: #1c2440;
+  --sombra: 0 10px 30px rgba(0, 0, 0, .45); color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--texto); font-size: 15px; line-height: 1.5; }
+.pagina { max-width: 1180px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 28px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+button, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--rosa); outline-offset: 2px; }
+
+/* cabecera */
+.cabeza { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: end; }
+.marca { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--oro); font-weight: 700; }
+.cabeza h1 { font-family: var(--display); font-weight: 400; font-size: clamp(40px, 6vw, 64px); line-height: 1; letter-spacing: -.01em; }
+.cabeza h1 em { color: var(--rosa); }
+.lema { color: var(--muted); margin-top: 8px; }
+.avance { min-width: 260px; display: grid; gap: 8px; }
+.avance .cifras { display: flex; gap: 18px; font-variant-numeric: tabular-nums; }
+.avance .cifra b { display: block; font-size: 26px; line-height: 1; font-weight: 800; }
+.avance .cifra span { font-size: 12px; color: var(--muted); }
+.barra { height: 8px; background: var(--sunk); border-radius: 99px; overflow: hidden; display: flex; }
+.barra i { display: block; height: 100%; }
+.aviso { font-size: 13px; color: var(--muted); }
+.aviso[data-tono="mal"] { color: var(--prod); }
+
+/* filtros */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.filtros .et { font-size: 12px; color: var(--muted); margin-right: 4px; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 5px 12px; font-size: 13px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+/* el mes */
+.mes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.dsem { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 0 4px; }
+.dia { position: relative; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 10px 12px; min-height: 150px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 6px; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.dia:hover { transform: translateY(-2px); box-shadow: var(--sombra); }
+.dia.vacio { background: transparent; border-style: dashed; cursor: default; min-height: 0; }
+.dia.vacio:hover { transform: none; box-shadow: none; }
+.dia.apagado { opacity: .35; }
+.dia .num { display: flex; justify-content: space-between; align-items: baseline; }
+.dia .num b { font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+.dia .tema { font-size: 13px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.dia .mini { width: 100%; aspect-ratio: 9 / 16; max-height: 120px; object-fit: cover; object-position: top; border-radius: 8px; }
+.tipo { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--rosa); }
+.tipo[data-t="Promo"] { color: var(--oro); }
+.estado { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; border-radius: 99px; padding: 2px 9px; width: max-content; }
+.estado::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.estado[data-e="por-hacer"] { color: var(--muted); background: var(--sunk); }
+.estado[data-e="produccion"] { color: var(--prod); background: var(--prod-suave); }
+.estado[data-e="listo"] { color: var(--ok); background: var(--ok-suave); }
+.estado[data-e="publicado"] { color: var(--pub); background: var(--pub-suave); }
+.nota-mark { font-size: 11px; color: var(--muted); }
+
+/* reserva y extras */
+.franja { display: grid; gap: 12px; }
+.franja h2 { font-family: var(--display); font-weight: 400; font-size: 30px; }
+.franja p.sub { margin: 0; color: var(--muted); }
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.tarjeta { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 6px; text-align: left; }
+button.tarjeta { cursor: pointer; }
+.tarjeta .gl { font-size: 13px; color: var(--muted); }
+
+/* la ficha */
+dialog { border: 0; padding: 0; background: var(--surface); color: var(--ink); border-radius: 18px; width: min(980px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); box-shadow: var(--sombra); }
+dialog::backdrop { background: rgba(20, 8, 14, .55); }
+.ficha { display: grid; grid-template-columns: 300px minmax(0, 1fr); }
+.ficha .medios { background: var(--sunk); padding: 18px; display: grid; gap: 12px; align-content: start; border-radius: 18px 0 0 18px; }
+.ficha video, .ficha .medios img { width: 100%; max-width: 100%; aspect-ratio: 9 / 16; border-radius: 12px; background: #000; display: block; object-fit: cover; }
+.ficha .medios .pie { font-size: 12px; color: var(--muted); }
+.pedir { border: 1px dashed var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 10px; background: var(--surface); }
+.pedir q { font-weight: 700; quotes: "«" "»"; }
+.ficha .cuerpo { padding: 22px 24px 26px; display: grid; gap: 18px; align-content: start; min-width: 0; overflow: auto; max-height: calc(100dvh - 24px); }
+.ficha .top { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+.ficha h2 { font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1.05; }
+.cerrar { border: 1px solid var(--line); background: var(--surface); border-radius: 99px; width: 36px; height: 36px; cursor: pointer; flex: none; }
+.dato h3 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+.dato p { margin: 0; }
+.fuentes { display: flex; flex-wrap: wrap; gap: 8px; }
+.fuentes a { color: var(--rosa); font-size: 13px; }
+.control { display: grid; gap: 10px; background: var(--sunk); border-radius: 12px; padding: 14px; }
+.control .fila { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.control select, .control textarea { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.control textarea { width: 100%; min-height: 64px; resize: vertical; }
+.boton { border: 0; background: var(--rosa); color: #fff; border-radius: 99px; padding: 7px 16px; font-weight: 700; cursor: pointer; }
+.boton.claro { background: var(--surface); color: var(--ink); border: 1px solid var(--line); font-weight: 600; }
+.boton:disabled { opacity: .5; cursor: default; }
+.quien { font-size: 12px; color: var(--muted); }
+.redes { display: grid; gap: 10px; }
+.pestanas { display: flex; flex-wrap: wrap; gap: 6px; }
+.texto-red { white-space: pre-wrap; background: var(--sunk); border-radius: 12px; padding: 14px; font-size: 14px; margin: 0; overflow-wrap: anywhere; }
+.copiado { font-size: 12px; color: var(--ok); }
+
+/* pestañas */
+.nav { display: flex; gap: 6px; border-bottom: 1px solid var(--line); }
+.nav a { padding: 10px 14px; text-decoration: none; color: var(--muted); font-weight: 600; border-bottom: 2px solid transparent; margin-bottom: -1px; display: inline-flex; gap: 8px; align-items: center; }
+.nav a[aria-current="page"] { color: var(--ink); border-color: var(--rosa); }
+.globo { background: var(--rosa); color: #fff; border-radius: 99px; font-size: 11px; padding: 1px 7px; font-weight: 800; }
+.globo:empty { display: none; }
+
+/* pedidos */
+.pedidos { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+.lista { display: grid; gap: 10px; }
+.pedido { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 10px; text-align: left; cursor: pointer; }
+.pedido:hover { box-shadow: var(--sombra); }
+.pedido[data-turno="equipo"] { border-left: 4px solid var(--rosa); }
+.pedido h3 { font-size: 17px; }
+.pasos { display: flex; gap: 4px; flex-wrap: wrap; }
+.paso { font-size: 11px; font-weight: 700; letter-spacing: .03em; padding: 3px 9px; border-radius: 99px; background: var(--sunk); color: var(--muted); }
+.paso[data-p="hecho"] { background: var(--ok-suave); color: var(--ok); }
+.paso[data-p="ahora"] { background: var(--rosa-suave); color: var(--rosa); }
+.turno { font-size: 13px; font-weight: 600; }
+.turno[data-t="equipo"] { color: var(--rosa); }
+.turno[data-t="claude"] { color: var(--muted); }
+.nuevo { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 12px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); }
+.nuevo h2 { font-family: var(--display); font-weight: 400; font-size: 28px; }
+.nuevo label { font-size: 13px; font-weight: 600; }
+.nuevo select, .nuevo textarea, .cambios textarea { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.nuevo textarea { min-height: 80px; resize: vertical; }
+.opciones { display: flex; gap: 6px; }
+.vacio-lista { border: 1px dashed var(--line); border-radius: 14px; padding: 26px; color: var(--muted); text-align: center; }
+.guion { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+.guion b { color: var(--rosa); }
+.revisa { background: var(--sunk); border-radius: 12px; padding: 14px; display: grid; gap: 10px; }
+.revisa h3 { font-size: 15px; }
+.cambios { display: grid; gap: 8px; }
+.cambios textarea { min-height: 70px; resize: vertical; background: var(--surface); }
+.escenas { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.escena { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: grid; gap: 8px; align-content: start; }
+.escena video { width: 100%; aspect-ratio: 9 / 16; border-radius: 8px; background: #000; }
+.escena .estado { font-size: 11px; }
+.dice { font-size: 13px; background: var(--oro-suave); color: var(--ink); border-radius: 10px; padding: 10px 12px; }
+.dice b { color: var(--oro); }
+.vertical { display: grid; gap: 18px; padding: 22px 24px 26px; max-height: calc(100dvh - 24px); overflow: auto; }
+
+@media (max-width: 860px) {
+  .pedidos { grid-template-columns: 1fr; }
+  .nuevo { position: static; order: -1; }
+  .cabeza { grid-template-columns: 1fr; }
+  .mes { grid-template-columns: 1fr; }
+  .dsem, .dia.vacio { display: none; }
+  .dia { min-height: 0; grid-template-columns: 70px 1fr; grid-template-rows: auto; align-items: start; }
+  .dia .num { grid-column: 1; grid-row: 1 / span 3; flex-direction: column; gap: 4px; }
+  .dia > :not(.num) { grid-column: 2; }
+  .dia .mini { display: none; }
+  .ficha { grid-template-columns: 1fr; }
+  .ficha .medios { border-radius: 18px 18px 0 0; }
+  .ficha video, .ficha .medios img { max-height: 60vh; width: auto; margin: 0 auto; }
+  .ficha .cuerpo { max-height: none; }
+}
+@media (prefers-reduced-motion: reduce) { .dia { transition: none; } .dia:hover { transform: none; } }
+</style>
+
+<div class="pagina">
+  <header class="cabeza">
+    <div>
+      <div class="marca">Innata · Lip gloss con luz y espejo</div>
+      <h1>Diciembre <em>2026</em></h1>
+      <p class="lema">Un video al día para el lip gloss de Innata. «El brillo con el que naciste».</p>
+    </div>
+    <div class="avance">
+      <div class="cifras" id="cifras"></div>
+      <div class="barra" id="barra" aria-hidden="true"></div>
+      <div class="aviso" id="aviso">Cargando el estado del equipo…</div>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Secciones">
+    <a href="#calendario" id="tab-calendario">Calendario</a>
+    <a href="#pedidos" id="tab-pedidos">Pedidos y revisiones <span class="globo" id="globo"></span></a>
+  </nav>
+
+  <div id="vista-calendario" style="display:grid;gap:28px">
+  <div class="filtros" id="filtros" aria-label="Filtrar el calendario"></div>
+
+  <section class="mes" id="mes" aria-label="Calendario de diciembre"></section>
+
+  <section class="franja">
+    <h2>Otros videos</h2>
+    <p class="sub">Hechos fuera del calendario.</p>
+    <div class="tarjetas" id="extras"></div>
+  </section>
+
+  <section class="franja">
+    <h2>Temas de reserva</h2>
+    <p class="sub">Por si algún día del calendario no convence.</p>
+    <div class="tarjetas" id="reserva"></div>
+  </section>
+  </div>
+
+  <div id="vista-pedidos" hidden>
+    <div class="pedidos">
+      <section class="lista" id="lista" aria-label="Pedidos"></section>
+      <form class="nuevo" id="nuevo">
+        <h2>Pedir un video</h2>
+        <div class="opciones" role="radiogroup" aria-label="Qué video">
+          <button type="button" class="chip" id="op-dia" aria-pressed="true">Del calendario</button>
+          <button type="button" class="chip" id="op-idea" aria-pressed="false">Idea nueva</button>
+        </div>
+        <div id="campo-dia" style="display:grid;gap:6px">
+          <label for="n-dia">Día</label>
+          <select id="n-dia"></select>
+        </div>
+        <div id="campo-idea" style="display:grid;gap:6px" hidden>
+          <label for="n-idea">La idea</label>
+          <textarea id="n-idea" placeholder="Por ejemplo: ¿por qué los labios se agrietan con el frío?"></textarea>
+        </div>
+        <label for="n-notas">Indicaciones (opcional)</label>
+        <textarea id="n-notas" placeholder="Por ejemplo: que salga la tapa negra, más corto, para publicar el viernes"></textarea>
+        <button class="boton" id="n-enviar" type="submit">Enviar pedido</button>
+        <span class="quien" id="n-msg"></span>
+      </form>
+    </div>
+  </div>
+</div>
+
+<dialog id="dlg-pedido" aria-labelledby="p-titulo">
+  <div class="vertical" id="p-cuerpo"></div>
+</dialog>
+
+<dialog id="ficha" aria-labelledby="f-titulo">
+  <div class="ficha">
+    <div class="medios" id="f-medios"></div>
+    <div class="cuerpo">
+      <div class="top">
+        <div>
+          <div class="tipo" id="f-tipo"></div>
+          <h2 id="f-titulo"></h2>
+        </div>
+        <button class="cerrar" id="f-cerrar" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="control" id="f-control">
+        <div class="fila">
+          <label for="f-estado"><b>Estado</b></label>
+          <select id="f-estado">
+            <option value="por-hacer">Por hacer</option>
+            <option value="produccion">En producción</option>
+            <option value="listo">Listo para publicar</option>
+            <option value="publicado">Publicado</option>
+          </select>
+          <span class="quien" id="f-quien"></span>
+        </div>
+        <label for="f-nota" class="quien">Nota para el equipo</label>
+        <textarea id="f-nota" placeholder="Por ejemplo: publicar a las 7 p. m. o cambiar la portada"></textarea>
+        <div class="fila"><button class="boton" id="f-guardar">Guardar nota</button><span class="quien" id="f-msg"></span></div>
+      </div>
+      <div class="dato"><h3>El tema</h3><p id="f-tema"></p></div>
+      <div class="dato"><h3>Cómo llega al gloss</h3><p id="f-gloss"></p></div>
+      <div class="dato" id="f-fuentes-box"><h3>Fuentes</h3><div class="fuentes" id="f-fuentes"></div></div>
+      <div class="redes" id="f-redes"></div>
+    </div>
+  </div>
+</dialog>
+
+<script type="application/json" id="datos">{"dias":[{"n":1,"hecho":true,"fecha":"mar 1","tipo":"Pregunta","tema":"¿Por qué en la oscuridad de la fiesta no se ve el color de tu labial?","gloss":"Con poca luz el ojo usa los bastones, que no ven colores: el rojo se vuelve gris. Hace falta luz: la del gloss.","fuentes":[{"t":"Visión escotópica","u":"https://en.wikipedia.org/wiki/Scotopic_vision"},{"t":"NIH","u":"https://ncbi.nlm.nih.gov/books/NBK10850"}],"titulo":"¿Por qué no se ve tu labial en la oscuridad?","dur":"43 s","video":"media/dia-1.mp4","flyer":"media/flyer-1.jpg","desc":[{"red":"Instagram Reels","texto":"¿Por qué en la fiesta no se ve el color de tu labial? 💄\r\nNo es culpa del labial: en la oscuridad tus ojos dejan de ver los colores, y el rojo es el primero en desaparecer. A tu labial le falta brillo.\r\nY ese brillo te lo da el lip gloss de Innata, que además trae luz en la tapa y espejo en el envase. Hidrata, dura y da volumen.\r\n\r\nEnvíaselo a tu amiga que siempre se retoca a oscuras.\r\n¿Tu labial también desaparece en la fiesta? 👇\r\nInnata, el brillo con el que naciste ✨ @somosinnata\r\n\r\n#lipgloss #labiales #maquillaje #glossconluz #makeupcolombia"},{"red":"TikTok","texto":"¿Por qué no se ve tu labial en la fiesta? En la oscuridad tus ojos no ven el rojo 👀 Le falta brillo, y el lip gloss de Innata se lo da (con luz y espejo) ✨\r\n\r\n#lipgloss #labiales #maquillaje #glossconluz #makeuptok\r\n\r\nComentario fijado: Con poca luz el ojo usa los bastones, que no ven colores: por eso el rojo se ve casi negro. ¿Te ha pasado en una fiesta?"},{"red":"YouTube Shorts","texto":"Título: ¿Por qué tu labial no se ve en la oscuridad? Le falta brillo\r\n\r\nDescripción: En la oscuridad tus ojos dejan de ver los colores, y el rojo es el primero en desaparecer: a tu labial no le falta color, le falta brillo. Ese brillo te lo da el lip gloss de Innata, que además trae luz en la tapa y espejo en el envase; hidrata, dura y da volumen. Innata, el brillo con el que naciste: @somosinnata.\r\n\r\n#Shorts #lipgloss #labiales #maquillaje\r\n\r\nComentario fijado: ¿Qué color de labial se te «pierde» más en la fiesta? 👇"},{"red":"Facebook Reels","texto":"¿Por qué en la fiesta no se ve tu labial? 💄 En la oscuridad tus ojos no ven los colores: a tu labial le falta brillo. El lip gloss de Innata se lo da, trae luz y espejo, y además hidrata, dura y da volumen. Envíaselo a tu amiga que siempre se retoca a oscuras. Innata, el brillo con el que naciste ✨ @somosinnata\r\n\r\n#lipgloss #maquillaje"}]},{"n":2,"hecho":true,"fecha":"mié 2","tipo":"Pregunta","tema":"¿Por qué el gloss brilla y el labial mate no?","gloss":"Lo liso devuelve la luz como un espejo; lo mate la rompe. Por eso el gloss se ve mojado.","fuentes":[{"t":"Gloss (óptica)","u":"https://en.wikipedia.org/wiki/Gloss_(optics"}],"titulo":"¿Por qué el gloss brilla y el labial mate no?","dur":"48 s","video":"media/dia-2.mp4","flyer":"media/flyer-2.jpg","desc":[{"red":"Instagram Reels","texto":"¿Por qué el gloss brilla y el labial mate no? ✨\nMismo color, misma luz… y no es por el color: es la superficie. El gloss es tan liso que devuelve la luz como un espejo; el mate la rompe en mil direcciones.\nY el lip gloss de Innata trae su propia luz en la tapa y un espejo en el envase. El brillo con el que naciste.\n\nEnvíaselo a tu amiga que todavía no suelta el mate.\n¿Tú eres team gloss o team mate? Cuéntanos en los comentarios.\n\n#lipgloss #gloss #maquillaje #labios #innata"},{"red":"TikTok","texto":"¿Por qué el gloss brilla y el labial mate no? No es el color: es la superficie ✨ ¿Team gloss o team mate?\n\n#lipgloss #gloss #maquillaje #labios #innata"},{"red":"YouTube Shorts","texto":"Título: ¿Por qué el gloss brilla y el labial mate no?\n\nDescripción: ¿Por qué el gloss brilla y el labial mate no, si son del mismo color? Es la superficie: el gloss es liso y devuelve la luz como un espejo; el mate tiene relieves diminutos que la reparten. El lip gloss de Innata, además, trae luz en la tapa y espejo en el envase. Envíaselo a tu amiga que todavía no suelta el mate.\n\n#Shorts #lipgloss #maquillaje #labios #innata"},{"red":"Facebook Reels","texto":"¿Por qué el gloss brilla y el labial mate no? No es el color: es lo liso que es. El lip gloss de Innata, además, trae su propia luz y un espejo para retocarte donde estés. Envíaselo a tu amiga que todavía no suelta el mate. #lipgloss #maquillaje"},{"red":"Comentario fijado","texto":"Ese punto de luz en el centro del labio es lo que hace que se vean más llenos 💋 ¿Con cuál te quedas: gloss o mate?"}]},{"n":3,"hecho":true,"fecha":"jue 3","tipo":"Promo","tema":"En el taxi de noche: sin luz y sin espejo… ella abre su gloss","gloss":"Historia: retocarse en el taxi a oscuras con la luz y el espejo de la tapa.","fuentes":[],"titulo":"En el taxi de noche","dur":"44 s","video":"media/dia-3.mp4","flyer":"media/flyer-3.jpg","desc":[{"red":"Instagram Reels","texto":"¿Cómo te retocas el labial en un taxi de noche, sin luz y sin espejo? 🚕\nLa linterna te encandila, el retrovisor es del taxista… y la cámara frontal, mejor ni hablemos. Ella abre su lip gloss de Innata: la tapa se enciende y el envase trae su espejo. En segundos, lista.\nEl brillo con el que naciste.\n\nEnvíaselo a tu amiga que siempre se maquilla en el taxi.\n¿Dónde es el lugar más raro en el que te has retocado? Cuéntanos.\n\n#lipgloss #maquillaje #retoque #labios #innata"},{"red":"TikTok","texto":"¿Cómo te retocas el labial en un taxi de noche, sin luz y sin espejo? Ella tiene un truco 🚕✨ ¿Dónde te has retocado tú?\n\n#lipgloss #maquillaje #retoque #labios #innata"},{"red":"YouTube Shorts","texto":"Título: Retocarte el labial en un taxi de noche, sin luz ni espejo\n\nDescripción: ¿Cómo te retocas el labial en un taxi de noche, sin luz y sin espejo? El lip gloss de Innata trae una luz en la tapa y un espejo en el envase: lo abres, se enciende y en segundos estás lista. Además hidrata, dura y le da volumen a tus labios. Envíaselo a tu amiga que siempre se maquilla en el taxi.\n\n#Shorts #lipgloss #maquillaje #labios #innata"},{"red":"Facebook Reels","texto":"Retocarte el labial en un taxi de noche, sin luz y sin espejo, ya no es problema: el lip gloss de Innata trae su propia luz y su espejo. Envíaselo a tu amiga que siempre se maquilla en el taxi. #lipgloss #maquillaje"},{"red":"Comentario fijado","texto":"La luz de la tapa te ilumina los labios y el espejo va en el envase: retoque en segundos, donde estés 💋 ¿En qué lugar te has retocado tú?"}]},{"n":4,"hecho":true,"fecha":"vie 4","tipo":"Promo","tema":"El secreto de la tapa: este lip gloss se enciende al abrirlo (cambiado por el creador: el del espejo «al revés» no tenía que ver con el gloss)","gloss":"Luz en la tapa, espejo en el envase; hidrata, dura y da volumen.","fuentes":[],"titulo":"El secreto de la tapa","dur":"41 s","video":"media/dia-4.mp4","flyer":"media/flyer-4.jpg","desc":[{"red":"Instagram Reels","texto":"Este lip gloss esconde un secreto en la tapa ✨\nLo abres y se enciende: una luz para ver tus labios aunque estés a oscuras, y un espejo a lo largo del envase. Retoque en el carro, en la fiesta o en el cine.\nY en tus labios: hidrata, dura y les da volumen. No te da un brillo nuevo: resalta el tuyo.\n\nEnvíaselo a tu amiga que siempre te pide prestado el labial.\n¿Dónde te retocarías tú con la luz de la tapa? Cuéntanos.\n\n#lipgloss #maquillaje #labios #glossconluz #innata"},{"red":"TikTok","texto":"Este lip gloss esconde un secreto en la tapa: lo abres y se enciende ✨ Luz, espejo, hidrata, dura y da volumen. ¿Dónde lo usarías?\n\n#lipgloss #maquillaje #labios #glossconluz #innata"},{"red":"YouTube Shorts","texto":"Título: El lip gloss con luz en la tapa y espejo en el envase\n\nDescripción: Este lip gloss esconde un secreto en la tapa: al abrirlo se enciende una luz que te ilumina los labios, y a lo largo del envase trae un espejo, para retocarte donde estés. Además hidrata, dura y les da volumen a tus labios. Envíaselo a tu amiga que siempre te pide prestado el labial.\n\n#Shorts #lipgloss #maquillaje #labios #innata"},{"red":"Facebook Reels","texto":"Este lip gloss trae una luz en la tapa y un espejo en el envase, para retocarte donde estés. Y además hidrata, dura y da volumen. Envíaselo a tu amiga que siempre te pide prestado el labial. #lipgloss #maquillaje"},{"red":"Comentario fijado","texto":"La luz de la tapa ilumina el aplicador y tus labios, y el espejo va a lo largo del envase 💋 ¿Lo usarías en el carro, en la fiesta o en el cine?"}]},{"n":5,"hecho":false,"fecha":"sáb 5","tipo":"Promo","tema":"En la discoteca: «¿tengo labial en los dientes?»","gloss":"Historia: la amiga que siempre pregunta; ella lo comprueba en el espejo del gloss, con su luz.","fuentes":[]},{"n":6,"hecho":false,"fecha":"dom 6","tipo":"Pregunta","tema":"¿Por qué los labios se resecan más que el resto de la cara?","gloss":"3-5 capas de piel (la cara, hasta 16) y ninguna glándula de grasa: se ven secos al rato. El gloss de Innata hidrata, y trae luz y espejo para retocarte donde estés.","fuentes":[{"t":"LiveScience","u":"https://www.livescience.com/health/anatomy/why-do-lips-get-so-chapped-in-winter"},{"t":"IPM","u":"https://indianapublicmedia.org/amomentofscience/why-lips-go-dry/"}]},{"n":7,"hecho":false,"fecha":"lun 7","tipo":"Promo · Velitas","tema":"Noche de velitas: a la luz de las velas todo se ve amarillo, menos ella","gloss":"Las velas dan luz de ~1.900 K, que vuelve todo naranja; la luz del gloss deja ver el color de verdad.","fuentes":[{"t":"Temperatura de color","u":"https://en.wikipedia.org/wiki/Color_temperature"},{"t":"El Tiempo","u":"https://www.eltiempo.com/cultura/gente/dia-de-las-velitas-cual-es-la-mejor-hora-para-prenderlas-y-cuantas-poner-para-deseos-832134"}]},{"n":8,"hecho":false,"fecha":"mar 8","tipo":"Pregunta","tema":"¿Cómo cabe una luz en la tapa de un gloss?","gloss":"El LED: una luz diminuta que casi no calienta. Se ve por dentro, hasta que se enciende en la tapa.","fuentes":[{"t":"LED","u":"https://en.wikipedia.org/wiki/Light-emitting_diode"}]},{"n":9,"hecho":false,"fecha":"mié 9","tipo":"Mito","tema":"Te mintieron: lamerte los labios no los hidrata, los reseca más","gloss":"La saliva trae enzimas de digerir y al evaporarse se lleva el agua. En vez de lamerte, un gloss que hidrata, con espejo para ver dónde.","fuentes":[{"t":"Healthline","u":"https://www.healthline.com/health/licking-lips"},{"t":"Cleveland Clinic","u":"https://health.clevelandclinic.org/how-to-get-rid-of-chapped-lips/"}]},{"n":10,"hecho":false,"fecha":"jue 10","tipo":"Historia","tema":"¿Cómo se inventó el espejo?","gloss":"Plata pegada detrás de un vidrio (Liebig, hacia 1835); antes, mercurio. Hoy cabe en la tapa de un gloss.","fuentes":[{"t":"Live Science","u":"https://www.livescience.com/34466-who-invented-mirror.html"},{"t":"Silvering","u":"https://en.wikipedia.org/wiki/Silvering"}]},{"n":11,"hecho":false,"fecha":"vie 11","tipo":"Promo","tema":"En el cine, a oscuras, justo antes de que prendan las luces","gloss":"Historia: se retoca sin salir de la sala; la luz de la tapa solo la alumbra a ella.","fuentes":[]},{"n":12,"hecho":false,"fecha":"sáb 12","tipo":"Pregunta","tema":"¿Por qué el flash «borra» el labial mate pero hace brillar el gloss?","gloss":"El flash rebota en lo liso y se pierde en lo mate. Cuidado: es óptica general.","fuentes":[{"t":"Gloss (óptica)","u":"https://en.wikipedia.org/wiki/Gloss_(optics"}]},{"n":13,"hecho":false,"fecha":"dom 13","tipo":"Pregunta","tema":"¿Por qué los espejos de camerino tienen bombillos alrededor?","gloss":"La luz de arriba hace sombras bajo ojos, nariz y boca; la de frente las borra. Como la luz del gloss, que da de frente.","fuentes":[{"t":"Lighting Research Center","u":"https://www.lrc.rpi.edu/programs/lightHealth/AARP/senior/helpingOlderAdults/lightingMirrors.asp"},{"t":"Livingetc","u":"https://www.livingetc.com/advice/lighting-a-bathroom-mirror-for-makeup"}]},{"n":14,"hecho":false,"fecha":"lun 14","tipo":"Serie 1/3","tema":"Luz, espejo y gloss, parte 1: sin luz no hay color (y sin luz no se ve el brillo con el que naciste)","gloss":"En la oscuridad los colores no existen para el ojo. La primera pieza del gloss: su luz.","fuentes":[{"t":"Visión escotópica","u":"https://en.wikipedia.org/wiki/Scotopic_vision"}]},{"n":15,"hecho":false,"fecha":"mar 15","tipo":"Serie 2/3","tema":"Parte 2: ¿por qué un espejo lo refleja todo?","gloss":"Una capa finísima de metal detrás del vidrio devuelve la luz entera. La segunda pieza: su espejo.","fuentes":[{"t":"McGill OSS","u":"https://www.mcgill.ca/oss/article/you-asked/how-are-mirrors-made"}]},{"n":16,"hecho":false,"fecha":"mié 16","tipo":"Serie 3/3","tema":"Parte 3: la luz, el espejo y el brillo, juntos en una tapa","gloss":"Lo liso del gloss devuelve la luz que trae su tapa. Empieza la novena.","fuentes":[{"t":"Gloss (óptica)","u":"https://en.wikipedia.org/wiki/Gloss_(optics"}]},{"n":17,"hecho":false,"fecha":"jue 17","tipo":"Promo","tema":"En el concierto: miles de personas a oscuras, y ella se retoca sin perderse la canción","gloss":"Historia: retoque en plena multitud con luz y espejo.","fuentes":[]},{"n":18,"hecho":false,"fecha":"vie 18","tipo":"Pregunta","tema":"¿Por qué los labios son rojos si el resto de la piel no?","gloss":"La piel es tan fina que deja ver la sangre. El brillo del gloss encima, con luz, se nota más.","fuentes":[{"t":"LiveScience","u":"https://livescience.com/32193-why-are-lips-red.html"}]},{"n":19,"hecho":false,"fecha":"sáb 19","tipo":"Promo","tema":"La cita a media luz: antes de que él vuelva a la mesa","gloss":"Historia: restaurante con velas; ella se mira en el espejo del gloss y se retoca en segundos.","fuentes":[]},{"n":20,"hecho":false,"fecha":"dom 20","tipo":"Pregunta","tema":"¿Por qué se te borra el labial al comer?","gloss":"La grasa de la comida disuelve la cera y el aceite del labial. Un gloss que dura más, y si hace falta, retoque en la mesa con su espejo, sin ir al baño.","fuentes":[{"t":"Lab Muffin","u":"https://labmuffin.com/whats-in-a-lipstick/"},{"t":"WebMD","u":"https://www.webmd.com/beauty/features/anatomy-lipstick"}]},{"n":21,"hecho":false,"fecha":"lun 21","tipo":"Promo · Novena","tema":"La foto de la novena: todas salen opacas, menos ella","gloss":"La foto de grupo frente al pesebre: todas corren al baño a mirarse; ella usa el espejo de su gloss, y en la foto el brillo devuelve el flash.","fuentes":[{"t":"Novena (Portafolio)","u":"https://www.portafolio.co/tendencias/sociales/la-novena-de-aguinaldos-es-una-tradicion-colombiana-esta-es-su-historia-de-origen-620048"}]},{"n":22,"hecho":false,"fecha":"mar 22","tipo":"Pregunta","tema":"¿Por qué con las luces de Navidad tu labial se ve de otro color?","gloss":"La luz cálida tiñe todo de amarillo y naranja; la luz blanca deja ver el color real.","fuentes":[{"t":"Temperatura de color","u":"https://en.wikipedia.org/wiki/Color_temperature"}]},{"n":23,"hecho":false,"fecha":"mié 23","tipo":"Pregunta","tema":"¿Por qué tu gloss se vence antes que tu labial?","gloss":"El gloss, de 6 a 12 meses; el labial, 1-2 años. El dibujito del frasco abierto dice cuánto.","fuentes":[{"t":"FDA","u":"https://www.fda.gov/cosmetics/consumers/cosmetics-safety-qa-shelf-life"}]},{"n":24,"hecho":false,"fecha":"jue 24","tipo":"Promo · Nochebuena","tema":"Nochebuena: el regalo que alumbra el brillo con el que naciste","gloss":"El último día de novena y la noche de los regalos: el gloss con luz y espejo, envuelto.","fuentes":[{"t":"Novena (Wikipedia)","u":"https://en.wikipedia.org/wiki/Novena_of_aguinaldos"}]},{"n":25,"hecho":false,"fecha":"vie 25","tipo":"Promo · Navidad","tema":"El amigo secreto: todas esperaban otra cosa… hasta que se encendió","gloss":"Historia: abre el regalo en la sala a oscuras y la tapa se enciende.","fuentes":[]},{"n":26,"hecho":false,"fecha":"sáb 26","tipo":"Pregunta","tema":"¿Por qué el brillo hace ver los labios más carnosos?","gloss":"El punto de luz en el centro del labio hace que el ojo lea volumen (la tendencia «glass lips»); el gloss de Innata, además, da volumen.","fuentes":[{"t":"¡Hola!","u":"https://www.hola.com/belleza/20260714912752/glass-lips-tecnica-maquillaje-labios-mas-volumen/"}]},{"n":27,"hecho":false,"fecha":"dom 27","tipo":"Promo","tema":"En el bus de regreso, de noche: el retoque antes de llegar","gloss":"Historia: sin luz en el bus, la luz y el espejo de la tapa.","fuentes":[]},{"n":28,"hecho":false,"fecha":"lun 28","tipo":"Promo · Inocentes","tema":"Inocentada: le apagaron la luz del baño… y ella ni se enteró","gloss":"Día de los Inocentes: la broma no funciona porque su gloss trae la luz.","fuentes":[{"t":"El Tiempo","u":"https://www.eltiempo.com/cultura/gente/dia-de-los-inocentes-por-que-se-hacen-bromas-le-explicamos-728967"}]},{"n":29,"hecho":false,"fecha":"mar 29","tipo":"Pregunta","tema":"¿Cuál es la luz perfecta para maquillarte?","gloss":"Blanca y de frente, no amarilla ni desde arriba. La de la tapa va justo así: de frente, al labio.","fuentes":[{"t":"Temperatura de color","u":"https://en.wikipedia.org/wiki/Color_temperature"},{"t":"Lighting Research Center","u":"https://www.lrc.rpi.edu/programs/lightHealth/AARP/senior/helpingOlderAdults/lightingMirrors.asp"}]},{"n":30,"hecho":false,"fecha":"mié 30","tipo":"Promo · Fin de año","tema":"El retoque de medianoche: a las 12, ella no busca espejo","gloss":"Fin de año: en plena fiesta, luz y espejo en la tapa, para las fotos del abrazo.","fuentes":[]}],"reserva":[{"tipo":"Promo","tema":"En el carro, en el semáforo en rojo","gloss":"Historia: retoque en 10 segundos con luz y espejo."},{"tipo":"Pregunta","tema":"¿Por qué un labial rojo hace ver los dientes más blancos?","gloss":"Contraste de color; con el espejo del gloss lo compruebas."},{"tipo":"Pregunta","tema":"¿Por qué el rojo de muchos labiales sale de un insecto?","gloss":"El carmín de la cochinilla. Cuidado: decir de qué está hecho el gloss de Innata solo si la marca lo confirma."}],"extra":[{"id":"fila","titulo":"La fila del baño","fecha":"28 nov","tipo":"Promo","dur":"45 s","video":"media/dia-fila.mp4","flyer":"media/flyer-fila.jpg","desc":[{"red":"Instagram Reels","texto":"¿Por qué en las fiestas siempre hay fila para el baño? 💄\nCasi ninguna va a usarlo: van a buscar luz para retocarse el labial. Ella no hace fila: su gloss trae la luz.\n\nEnvíaselo a tu amiga de la fila del baño.\n¿Tú también te retocas en el baño de la fiesta? Cuéntame 👇\nLo encuentras en @somosinnata\n\n#lipgloss #maquillaje #labiales #glossconluz #makeupcolombia"},{"red":"TikTok","texto":"¿Por qué hay fila en el baño de la fiesta? 💄 Ella no la hace: su lip gloss trae la luz. Envíaselo a tu amiga 👇\n\n#lipgloss #maquillaje #labiales #glossconluz #makeuptok\n\nComentario fijado: El gloss de Innata tiene una luz en la tapa que ilumina el aplicador, para retocarte en plena pista. ¿Lo usarías en la fiesta?"},{"red":"YouTube Shorts","texto":"Título: Lip gloss con luz: adiós a la fila del baño en la fiesta\n\nDescripción: Este lip gloss trae la luz: tiene un LED en la tapa que ilumina el aplicador, para que te retoques el labial en plena pista, sin buscar el espejo del baño. Envíaselo a tu amiga de la fila del baño y suscríbete para más. Lo encuentras en @somosinnata.\n\n#Shorts #lipgloss #maquillaje #labiales\n\nComentario fijado: ¿Cuánto tiempo has hecho fila en un baño solo para retocarte? 👇"},{"red":"Facebook Reels","texto":"En la fiesta todas hacen fila en el baño para retocarse el labial con luz. Ella no: su lip gloss trae la luz 💄 Envíaselo a tu amiga de la fila del baño. Lo encuentras en @somosinnata\n\n#lipgloss #maquillaje"}]}]}</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById("datos").textContent);
+  const ESTADOS = { "por-hacer": "Por hacer", "produccion": "En producción", "listo": "Listo", "publicado": "Publicado" };
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, attrs = {}, text) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text != null) e.textContent = text; return e; };
+
+  // el estado compartido: lo que dice el equipo (db) o, si no hay nada, lo del calendario
+  const equipo = {};
+  const estadoDe = (d) => (equipo["d" + d.n]?.estado) || (d.video ? "listo" : "por-hacer");
+  let filtroTipo = "Todos", filtroEstado = "Todos";
+  let db = null, user = null, puedeEscribir = true, abierto = null;
+
+  // ---- cabecera ----
+  function cabecera() {
+    const cuenta = { "por-hacer": 0, produccion: 0, listo: 0, publicado: 0 };
+    for (const d of D.dias) cuenta[estadoDe(d)]++;
+    const c = $("cifras"); c.replaceChildren();
+    for (const [k, txt, col] of [["publicado", "publicados", "--pub"], ["listo", "listos", "--ok"], ["produccion", "en producción", "--prod"], ["por-hacer", "por hacer", "--muted"]]) {
+      const f = el("div", { class: "cifra" }); const b = el("b", {}, String(cuenta[k])); b.style.color = `var(${col})`; f.append(b, el("span", {}, txt)); c.append(f);
+    }
+    const bar = $("barra"); bar.replaceChildren();
+    for (const [k, col] of [["publicado", "--pub"], ["listo", "--ok"], ["produccion", "--prod"]]) { const i = el("i"); i.style.width = (cuenta[k] / D.dias.length * 100) + "%"; i.style.background = `var(${col})`; bar.append(i); }
+  }
+
+  // ---- filtros ----
+  function filtros() {
+    const f = $("filtros"); f.replaceChildren();
+    const tipos = ["Todos", ...new Set(D.dias.map((d) => d.tipo.split(" · ")[0].replace(/ \d.*$/, "")))];
+    f.append(el("span", { class: "et" }, "Tipo"));
+    for (const t of tipos) { const b = el("button", { class: "chip", "aria-pressed": String(t === filtroTipo) }, t); b.onclick = () => { filtroTipo = t; filtros(); mes(); }; f.append(b); }
+    f.append(el("span", { class: "et", style: "margin-left:12px" }, "Estado"));
+    for (const [k, t] of [["Todos", "Todos"], ...Object.entries(ESTADOS)]) { const b = el("button", { class: "chip", "aria-pressed": String(k === filtroEstado) }, t); b.onclick = () => { filtroEstado = k; filtros(); mes(); }; f.append(b); }
+  }
+  const pasa = (d) => (filtroTipo === "Todos" || d.tipo.startsWith(filtroTipo)) && (filtroEstado === "Todos" || estadoDe(d) === filtroEstado);
+
+  // ---- el mes (1 de diciembre de 2026: martes) ----
+  function mes() {
+    const m = $("mes"); m.replaceChildren();
+    for (const s of ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"]) m.append(el("div", { class: "dsem" }, s));
+    m.append(el("div", { class: "dia vacio", "aria-hidden": "true" }));
+    for (const d of D.dias) {
+      const est = estadoDe(d), b = el("button", { class: "dia" + (pasa(d) ? "" : " apagado"), "aria-label": `Día ${d.n}: ${d.tema}` });
+      const num = el("div", { class: "num" }); num.append(el("b", {}, String(d.n)), el("span", { class: "tipo", "data-t": d.tipo.split(" ")[0] }, d.tipo));
+      b.append(num, el("span", { class: "estado", "data-e": est }, ESTADOS[est]));
+      if (d.flyer) { const img = el("img", { class: "mini", src: d.flyer, alt: "" }); b.append(img); }
+      else b.append(el("div", { class: "tema" }, d.tema));
+      if (equipo["d" + d.n]?.nota) b.append(el("span", { class: "nota-mark" }, "✎ Tiene nota"));
+      b.onclick = () => abrir({ dia: d });
+      m.append(b);
+    }
+    for (let i = D.dias.length + 1; i % 7 !== 0; i++) m.append(el("div", { class: "dia vacio", "aria-hidden": "true" }));
+  }
+
+  // ---- reserva y extras ----
+  function otros() {
+    const ex = $("extras"); ex.replaceChildren();
+    for (const x of D.extra) {
+      const b = el("button", { class: "tarjeta" });
+      b.append(el("span", { class: "tipo", "data-t": "Promo" }, `${x.tipo} · ${x.fecha}`), el("b", {}, x.titulo), el("img", { class: "mini", src: x.flyer, alt: "", style: "width:120px;border-radius:8px" }));
+      b.onclick = () => abrir({ extra: x }); ex.append(b);
+    }
+    const rs = $("reserva"); rs.replaceChildren();
+    for (const r of D.reserva) { const c = el("div", { class: "tarjeta" }); c.append(el("span", { class: "tipo", "data-t": r.tipo }, r.tipo), el("b", {}, r.tema), el("span", { class: "gl" }, r.gloss)); rs.append(c); }
+  }
+
+  // ---- copiar ----
+  async function copiar(texto, msg) {
+    try { await navigator.clipboard.writeText(texto); msg.textContent = "Copiado"; }
+    catch { msg.textContent = "Selecciona el texto y cópialo"; }
+    setTimeout(() => { msg.textContent = ""; }, 2500);
+  }
+
+  // ---- la ficha ----
+  function abrir(o) {
+    abierto = o;
+    const d = o.dia, x = o.extra, item = d || x;
+    $("f-tipo").textContent = d ? `Día ${d.n} · ${d.fecha} · ${d.tipo}` : `${x.tipo} · ${x.fecha}`;
+    $("f-titulo").textContent = item.titulo || d.tema;
+    $("f-tema").textContent = d ? d.tema : x.titulo;
+    $("f-gloss").textContent = d ? d.gloss : "Historia de marca: la fila del baño y el gloss que trae su propia luz.";
+    $("f-gloss").parentElement.hidden = false;
+    const fu = $("f-fuentes"); fu.replaceChildren();
+    const fuentes = d ? d.fuentes : [];
+    for (const f of fuentes) if (/^https:\/\//.test(f.u)) { const a = el("a", { href: f.u, target: "_blank", rel: "noopener" }, f.t); fu.append(a); }
+    $("f-fuentes-box").hidden = !fuentes.length;
+    // video y miniatura, o cómo pedirlo
+    const md = $("f-medios"); md.replaceChildren();
+    if (item.video) {
+      md.append(el("video", { src: item.video, controls: "", playsinline: "", preload: "metadata", poster: item.flyer }));
+      md.append(el("div", { class: "pie" }, `Vista previa${item.dur ? " · " + item.dur : ""}. El archivo en alta calidad está en la carpeta salida.`));
+      md.append(el("img", { src: item.flyer, alt: "Miniatura del video" }));
+      md.append(el("div", { class: "pie" }, "Miniatura (flyer)"));
+    } else {
+      const p = el("div", { class: "pedir" }), msg = el("span", { class: "copiado" });
+      const ya = pedidos.find((x) => x.dia === d.n && x.etapa !== "cancelado");
+      p.append(el("b", {}, "Aún sin video"));
+      if (ya) {
+        p.append(el("span", {}, `Ya está pedido: ${ETAPAS[ya.etapa] || ya.etapa}.`));
+        const b = el("button", { class: "boton claro" }, "Ver el pedido"); b.onclick = () => { $("ficha").close(); location.hash = "pedidos"; abrirPedido(ya.id); }; p.append(b);
+      } else {
+        p.append(el("span", {}, "Pídeselo a Claude: te enviará el guion aquí, en Pedidos, para que lo apruebes."));
+        const b = el("button", { class: "boton" }, "Pedir este video");
+        b.disabled = !db || !puedeEscribir;
+        b.onclick = async () => { b.disabled = true; const id = await crearPedido({ tipo: "dia", dia: d.n, notas: "" }, msg); if (id) { $("ficha").close(); location.hash = "pedidos"; abrirPedido(id); } else b.disabled = false; };
+        p.append(b);
+      }
+      p.append(msg);
+      md.append(p);
+    }
+    // descripciones por red
+    const rd = $("f-redes"); rd.replaceChildren();
+    if (item.desc?.length) {
+      rd.append(el("h3", { class: "dato", style: "font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)" }, "Descripciones para copiar"));
+      const tabs = el("div", { class: "pestanas", role: "tablist" }), pre = el("pre", { class: "texto-red" }), fila = el("div", { class: "fila", style: "display:flex;gap:10px;align-items:center" });
+      const btn = el("button", { class: "boton" }, "Copiar"), msg = el("span", { class: "copiado" });
+      let actual = 0;
+      const pinta = () => { tabs.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", String(i === actual))); pre.textContent = item.desc[actual].texto; };
+      item.desc.forEach((s, i) => { const b = el("button", { class: "chip", role: "tab" }, s.red); b.onclick = () => { actual = i; pinta(); }; tabs.append(b); });
+      btn.onclick = () => copiar(item.desc[actual].texto, msg);
+      fila.append(btn, msg); rd.append(tabs, pre, fila); pinta();
+    }
+    // estado y nota (solo los días del calendario)
+    $("f-control").hidden = !d;
+    if (d) pintaControl();
+    const dlg = $("ficha"); if (!dlg.open) dlg.showModal();
+  }
+  async function pintaControl() {
+    const d = abierto?.dia; if (!d) return;
+    const doc = equipo["d" + d.n] || {};
+    $("f-estado").value = estadoDe(d);
+    if (document.activeElement !== $("f-nota")) $("f-nota").value = doc.nota || "";
+    $("f-estado").disabled = $("f-nota").disabled = $("f-guardar").disabled = !db || !puedeEscribir;
+    const q = $("f-quien"); q.textContent = "";
+    if (!db) q.textContent = "Sin conexión con el estado del equipo: los cambios no se guardan.";
+    else if (!puedeEscribir) q.textContent = "Solo lectura.";
+    if (doc.por && user) {
+      const ps = await user.profiles([doc.por]);
+      const nombre = ps[doc.por]?.name || "Alguien";
+      const cuando = doc.cuando ? new Date(doc.cuando).toLocaleDateString("es-CO", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : "";
+      q.textContent = `Último cambio: ${nombre}${cuando ? ", " + cuando : ""}`;
+    }
+  }
+  async function guarda(cambio) {
+    const d = abierto?.dia; if (!d || !db) return;
+    const id = user ? await user.id() : null;
+    const antes = equipo["d" + d.n] || {};
+    const cuerpo = { estado: estadoDe(d), nota: antes.nota || "", ...cambio, cuando: new Date().toISOString() };
+    if (id) cuerpo.por = id;
+    $("f-msg").textContent = "Guardando…";
+    try { await db.doc("dias/d" + d.n).set(cuerpo); $("f-msg").textContent = "Guardado"; }
+    catch (e) {
+      if (e?.code === "invalid_argument") { puedeEscribir = false; pintaControl(); $("f-msg").textContent = "No tienes permiso para cambiar el estado."; }
+      else if (e?.code === "unavailable") { $("f-msg").textContent = "No se pudo guardar. Inténtalo de nuevo en unos segundos."; }
+      else $("f-msg").textContent = "No se pudo guardar.";
+    }
+    setTimeout(() => { $("f-msg").textContent = ""; }, 3000);
+  }
+  $("f-estado").onchange = () => guarda({ estado: $("f-estado").value });
+  $("f-guardar").onclick = () => guarda({ nota: $("f-nota").value.trim() });
+  $("f-cerrar").onclick = () => $("ficha").close();
+  $("ficha").addEventListener("close", () => { $("ficha").querySelectorAll("video").forEach((v) => v.pause()); abierto = null; });
+  $("ficha").addEventListener("click", (e) => { if (e.target === $("ficha")) $("ficha").close(); });
+
+  // ======== pedidos y revisiones ========
+  // pedidos/<id>: { titulo, tipo: "dia"|"idea", dia, idea, notas, por, creado, actualizado,
+  //   etapa: "guion"|"escenas"|"final"|"entregado"|"cancelado", turno: "claude"|"equipo", dice (lo que escribe Claude),
+  //   guion: { frases:[{texto, clave}], primerSegundo, estado: "pendiente"|"aprobado"|"cambios", cambios },
+  //   final: { video, flyer, desc:[{red, texto}], estado, cambios } }
+  // pedidos/<id>/escenas/<n>: { n, nombre, hasta, video, version, estado: "pendiente"|"aprobada"|"cambios", cambios }
+  const ETAPAS = { guion: "Guion", escenas: "Escenas", final: "Video final", entregado: "Entregado", cancelado: "Cancelado" };
+  const ORDEN = ["guion", "escenas", "final", "entregado"];
+  let pedidos = [], abiertoPedido = null, escenas = [], sinEscenas = null, conectado = false;
+
+  // el aviso a Claude: cada pedido o decisión del equipo le llega a Claude al instante como un comentario
+  // («Enviar a Claude»), si quien lo hace es editor del portal y la sesión de Claude está abierta. Si no, lo hace la
+  // revisión programada.
+  let comentarios = null;
+  (async () => { try { comentarios = await window.claude?.use?.("comments"); } catch { comentarios = null; } })();
+  // se ancla a la pestaña «Pedidos y revisiones», que nunca se redibuja (el botón pulsado sí, al guardarse el cambio)
+  let ultimoAviso = "";
+  async function avisaClaude(_boton, texto) {
+    const c = comentarios;
+    if (!c) { ultimoAviso = "sin-comentarios"; return false; }
+    try {
+      const anchor = await c.anchorFor($("tab-pedidos"));
+      const puede = await c.canSendToClaude();
+      if (puede !== "available") { ultimoAviso = puede; return false; }
+      await c.sendToClaude({ anchor, text: "[Portal Innata] " + texto + " Revisa el portal (portal/PORTAL.md) y haz el paso que toque." });
+      ultimoAviso = "ok"; return true;
+    } catch (e) { ultimoAviso = e?.code || "error"; return false; }
+  }
+  const POR_QUE = { writers_only: "solo llega al instante si eres Editor del portal", no_session: "la conversación de Claude no está abierta", off: "el aviso instantáneo no está disponible aquí", consent_required: "falta tu permiso para comentar", "sin-comentarios": "el aviso instantáneo no está disponible aquí" };
+  const avisoTexto = (ok) => ok ? " Claude ya recibió el aviso." : ` Claude lo verá en la próxima revisión (${POR_QUE[ultimoAviso] || "no se pudo avisar al instante"}).`;
+
+  const media = (p) => (typeof p === "string" && /^media\/[A-Za-z0-9._-]+$/.test(p) ? p : null);
+
+  function turnoTexto(p) {
+    if (p.etapa === "entregado") return ["fin", "Entregado"];
+    if (p.etapa === "cancelado") return ["fin", "Cancelado"];
+    if (p.turno === "equipo") {
+      const que = { guion: "aprobar el guion", escenas: "revisar las escenas", final: "aprobar el video final" }[p.etapa] || "revisar";
+      return ["equipo", "Les toca: " + que];
+    }
+    return ["claude", p.dice ? "Claude: " + p.dice : "En cola para Claude"];
+  }
+  function pasos(p) {
+    const w = el("div", { class: "pasos" }), i = ORDEN.indexOf(p.etapa);
+    ORDEN.forEach((e, k) => w.append(el("span", { class: "paso", "data-p": k < i || p.etapa === "entregado" ? "hecho" : k === i ? "ahora" : "" }, ETAPAS[e])));
+    return w;
+  }
+  function lista() {
+    const l = $("lista"); l.replaceChildren();
+    const vivos = pedidos.filter((p) => p.etapa !== "cancelado");
+    $("globo").textContent = String(vivos.filter((p) => p.turno === "equipo" && p.etapa !== "entregado").length || "");
+    if (!db) { l.append(el("div", { class: "vacio-lista" }, conectado ? "Inicia sesión para ver y hacer pedidos." : "Cargando pedidos…")); return; }
+    if (!vivos.length) { l.append(el("div", { class: "vacio-lista" }, "Todavía no hay pedidos. Pide el primero con el formulario: Claude te enviará el guion aquí para que lo apruebes.")); return; }
+    const orden = [...vivos].sort((a, b) => (a.turno === "equipo") - (b.turno === "equipo") || 0).reverse();
+    orden.sort((a, b) => (a.etapa === "entregado") - (b.etapa === "entregado"));
+    for (const p of orden) {
+      const [t, txt] = turnoTexto(p);
+      const b = el("button", { class: "pedido", "data-turno": t });
+      b.append(el("span", { class: "tipo", "data-t": p.tipo === "dia" ? "Promo" : "" }, p.tipo === "dia" ? `Día ${p.dia} del calendario` : "Idea nueva"), el("h3", {}, p.titulo || "(sin título)"), pasos(p), el("span", { class: "turno", "data-t": t }, txt));
+      b.onclick = () => abrirPedido(p.id);
+      l.append(b);
+    }
+  }
+  function selectorDias() {
+    const s = $("n-dia"); const v = s.value; s.replaceChildren();
+    for (const d of D.dias) {
+      if (d.video || pedidos.some((p) => p.dia === d.n && p.etapa !== "cancelado")) continue;
+      s.append(el("option", { value: String(d.n) }, `Día ${d.n} · ${d.fecha} · ${d.tema}`));
+    }
+    if (v) s.value = v;
+  }
+
+  async function crearPedido({ tipo, dia, idea, notas }, msg) {
+    if (!db) return null;
+    const d = tipo === "dia" ? D.dias.find((x) => x.n === dia) : null;
+    const id = user ? await user.id() : null;
+    const ahora = new Date().toISOString();
+    const cuerpo = { titulo: d ? d.tema : (idea || "").slice(0, 140), tipo, dia: d ? d.n : null, idea: idea || "", notas: notas || "", creado: ahora, actualizado: ahora, etapa: "guion", turno: "claude", dice: "" };
+    if (id) cuerpo.por = id;
+    msg.textContent = "Enviando…";
+    const boton = document.activeElement;
+    const aviso = avisaClaude(boton, `Nuevo pedido: ${d ? "día " + d.n + " del calendario («" + d.tema + "»)" : "idea nueva («" + (idea || "").slice(0, 300) + "»)"}${notas ? ". Indicaciones: " + notas.slice(0, 600) : ""}.`);
+    try {
+      const ref = db.collection("pedidos").doc(tipo === "dia" ? "dia-" + d.n + "-" + Date.now().toString(36) : "idea-" + Date.now().toString(36));
+      await ref.set(cuerpo);
+      if (d) { const prev = equipo["d" + d.n] || {}; await db.doc("dias/d" + d.n).set({ ...prev, estado: "produccion", cuando: ahora, ...(id ? { por: id } : {}) }); }
+      msg.textContent = "Pedido enviado: el guion llegará aquí." + avisoTexto(await aviso);
+      return ref.id;
+    } catch (e) {
+      msg.textContent = e?.code === "invalid_argument" ? "No tienes permiso para hacer pedidos." : "No se pudo enviar. Inténtalo de nuevo.";
+      return null;
+    }
+  }
+
+  // el formulario
+  let modo = "dia";
+  $("op-dia").onclick = () => { modo = "dia"; $("op-dia").setAttribute("aria-pressed", "true"); $("op-idea").setAttribute("aria-pressed", "false"); $("campo-dia").hidden = false; $("campo-idea").hidden = true; };
+  $("op-idea").onclick = () => { modo = "idea"; $("op-idea").setAttribute("aria-pressed", "true"); $("op-dia").setAttribute("aria-pressed", "false"); $("campo-dia").hidden = true; $("campo-idea").hidden = false; };
+  $("nuevo").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msg = $("n-msg"), notas = $("n-notas").value.trim();
+    if (modo === "idea" && $("n-idea").value.trim().length < 8) { msg.textContent = "Escribe la idea en una frase."; return; }
+    if (modo === "dia" && !$("n-dia").value) { msg.textContent = "Elige un día."; return; }
+    $("n-enviar").disabled = true;
+    const id = await crearPedido(modo === "dia" ? { tipo: "dia", dia: Number($("n-dia").value), notas } : { tipo: "idea", idea: $("n-idea").value.trim(), notas }, msg);
+    $("n-enviar").disabled = false;
+    if (id) { $("n-idea").value = ""; $("n-notas").value = ""; abrirPedido(id); }
+  });
+
+  // una decisión del equipo: guarda y le pasa el turno a Claude
+  function resumenDecision(p, que, cambio) {
+    const c = cambio?.guion?.cambios || cambio?.final?.cambios || cambio?.cambios || "";
+    return `«${(p.titulo || "").slice(0, 120)}» (pedido ${p.id}): ${que}${c ? ". Cambios pedidos: " + c.slice(0, 1500) : ""}.`;
+  }
+  async function decide(cambio, msg, que) {
+    const p = pedidos.find((x) => x.id === abiertoPedido); if (!p || !db) return;
+    msg.textContent = "Guardando…";
+    const aviso = avisaClaude(document.activeElement, resumenDecision(p, que, cambio));
+    try { await db.doc("pedidos/" + p.id).update({ ...cambio, turno: "claude", dice: "", actualizado: new Date().toISOString() }); msg.textContent = "Guardado." + avisoTexto(await aviso); }
+    catch (e) { msg.textContent = e?.code === "invalid_argument" ? "No tienes permiso para aprobar." : "No se pudo guardar. Inténtalo de nuevo."; }
+  }
+  async function decideEscena(esc, cambio, msg, que) {
+    const p = pedidos.find((x) => x.id === abiertoPedido); if (!p || !db) return;
+    msg.textContent = "Guardando…";
+    const aviso = avisaClaude(document.activeElement, resumenDecision(p, `escena ${esc.n} ${que}`, cambio));
+    try {
+      await db.doc(`pedidos/${p.id}/escenas/${esc.id}`).update(cambio);
+      await db.doc("pedidos/" + p.id).update({ turno: "claude", dice: "", actualizado: new Date().toISOString() });
+      msg.textContent = "Guardado." + avisoTexto(await aviso);
+    } catch (e) { msg.textContent = e?.code === "invalid_argument" ? "No tienes permiso para aprobar." : "No se pudo guardar. Inténtalo de nuevo."; }
+  }
+  // el mensaje de lo último que se hizo en el pedido: vive fuera del redibujo, para que no se pierda al guardarse
+  let mensajePedido = "";
+  const msgP = { set textContent(v) { mensajePedido = v; const e = $("p-estado"); if (e) e.textContent = v; }, get textContent() { return mensajePedido; } };
+  // aprobar o pedir cambios (un bloque reutilizable)
+  function bloqueDecision(etiquetaAprobar, alAprobar, alCambiar, deshabilitado) {
+    const w = el("div", { class: "cambios" }), ta = el("textarea", { placeholder: "¿Qué quieres cambiar? Sé concreto: «la frase 3 más corta», «la chica más grande», «otro fondo»." });
+    const fila = el("div", { style: "display:flex;gap:8px;flex-wrap:wrap;align-items:center" });
+    const ok = el("button", { class: "boton" }, etiquetaAprobar), cam = el("button", { class: "boton claro" }, "Pedir cambios"), msg = el("span", { class: "quien" });
+    ok.disabled = cam.disabled = ta.disabled = deshabilitado;
+    ok.onclick = () => alAprobar(msgP);
+    cam.onclick = () => { const t = ta.value.trim(); if (!t) { msg.textContent = "Escribe qué cambiar."; ta.focus(); return; } alCambiar(t, msgP); };
+    fila.append(ok, cam, msg); w.append(ta, fila);
+    return w;
+  }
+
+  function pintaPedido() {
+    const p = pedidos.find((x) => x.id === abiertoPedido), c = $("p-cuerpo");
+    if (!p) { c.replaceChildren(el("p", {}, "Este pedido ya no existe.")); return; }
+    const foco = document.activeElement?.tagName === "TEXTAREA" && c.contains(document.activeElement);
+    if (foco) return; // no borrar lo que alguien está escribiendo
+    c.replaceChildren();
+    const top = el("div", { class: "top", style: "display:flex;justify-content:space-between;gap:12px" });
+    const tit = el("div"); tit.append(el("div", { class: "tipo" }, p.tipo === "dia" ? `Día ${p.dia} del calendario` : "Idea nueva"), el("h2", { id: "p-titulo", style: "font-family:var(--display);font-weight:400;font-size:32px;line-height:1.05" }, p.titulo || ""));
+    const x = el("button", { class: "cerrar", "aria-label": "Cerrar" }, "✕"); x.onclick = () => $("dlg-pedido").close();
+    top.append(tit, x); c.append(top, pasos(p));
+    const [t, txt] = turnoTexto(p); c.append(el("span", { class: "turno", "data-t": t }, txt));
+    c.append(el("p", { class: "quien", id: "p-estado", "aria-live": "polite", style: "margin:0" }, mensajePedido));
+    if (p.notas) { const n = el("div", { class: "dato" }); n.append(el("h3", {}, "Indicaciones del pedido"), el("p", {}, p.notas)); c.append(n); }
+    if (p.tipo === "idea" && p.idea) { const n = el("div", { class: "dato" }); n.append(el("h3", {}, "La idea"), el("p", {}, p.idea)); c.append(n); }
+    const puede = !!db && puedeEscribir, esperaEquipo = p.turno === "equipo";
+
+    // el guion
+    const g = p.guion;
+    const sg = el("section", { class: "revisa" }); sg.append(el("h3", {}, "El guion"));
+    if (!g?.frases?.length) sg.append(el("p", { class: "quien" }, "Claude está escribiendo el guion. Aparecerá aquí para que lo apruebes."));
+    else {
+      const ol = el("ol", { class: "guion" });
+      for (const f of g.frases) { const li = el("li"); const partes = String(f.texto || "").split(f.clave || "\u0000"); li.append(document.createTextNode(partes[0])); if (partes.length > 1) { li.append(el("b", {}, f.clave)); li.append(document.createTextNode(partes.slice(1).join(f.clave))); } ol.append(li); }
+      sg.append(ol);
+      if (g.primerSegundo) sg.append(el("p", { class: "quien" }, "El primer segundo: " + g.primerSegundo));
+      if (g.estado === "aprobado") sg.append(el("span", { class: "estado", "data-e": "listo" }, "Aprobado"));
+      else if (g.estado === "cambios") { sg.append(el("span", { class: "estado", "data-e": "produccion" }, "Cambios pedidos")); sg.append(el("p", { class: "quien" }, "«" + (g.cambios || "") + "»")); }
+      if (p.etapa === "guion" && esperaEquipo && g.estado === "pendiente")
+        sg.append(bloqueDecision("Aprobar el guion", (m) => decide({ "guion": { ...g, estado: "aprobado", cambios: "" }, etapa: "escenas" }, m, "guion aprobado"), (txt2, m) => decide({ "guion": { ...g, estado: "cambios", cambios: txt2 } }, m, "pidieron cambios al guion"), !puede));
+    }
+    c.append(sg);
+
+    // las escenas
+    if (ORDEN.indexOf(p.etapa) >= 1) {
+      const se = el("section", { class: "revisa" }); se.append(el("h3", {}, "Las escenas"));
+      if (!escenas.length) se.append(el("p", { class: "quien" }, "Claude está haciendo la voz y la primera escena. Cada escena aparecerá aquí en un borrador para que la apruebes."));
+      const grid = el("div", { class: "escenas" });
+      for (const e of escenas) {
+        const card = el("div", { class: "escena" });
+        card.append(el("b", {}, `Escena ${e.n}${e.nombre ? ": " + e.nombre : ""}`));
+        if (media(e.video)) card.append(el("video", { src: media(e.video), controls: "", playsinline: "", preload: "metadata" }));
+        const est = e.estado === "aprobada" ? ["listo", "Aprobada"] : e.estado === "cambios" ? ["produccion", "Cambios pedidos"] : ["por-hacer", "Por revisar"];
+        card.append(el("span", { class: "estado", "data-e": est[0] }, est[1] + (e.version > 1 ? ` · v${e.version}` : "")));
+        if (e.estado === "cambios" && e.cambios) card.append(el("span", { class: "quien" }, "«" + e.cambios + "»"));
+        if (e.estado === "pendiente" && media(e.video) && p.etapa === "escenas")
+          card.append(bloqueDecision("Aprobar escena", (m) => decideEscena(e, { estado: "aprobada", cambios: "" }, m, "aprobada"), (txt2, m) => decideEscena(e, { estado: "cambios", cambios: txt2 }, m, "con cambios pedidos"), !puede));
+        grid.append(card);
+      }
+      se.append(grid); c.append(se);
+    }
+
+    // el video final
+    if (ORDEN.indexOf(p.etapa) >= 2) {
+      const f = p.final || {}, sf = el("section", { class: "revisa" }); sf.append(el("h3", {}, "El video final"));
+      if (!media(f.video)) sf.append(el("p", { class: "quien" }, "Claude está terminando el video entero, con sonido, su miniatura y sus descripciones."));
+      else {
+        const fila = el("div", { style: "display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px" });
+        fila.append(el("video", { src: media(f.video), controls: "", playsinline: "", preload: "metadata", style: "width:100%;aspect-ratio:9/16;border-radius:12px;background:#000" }));
+        if (media(f.flyer)) fila.append(el("img", { src: media(f.flyer), alt: "Miniatura", style: "width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px" }));
+        sf.append(fila);
+        if (f.desc?.length) {
+          const tabs = el("div", { class: "pestanas" }), pre = el("pre", { class: "texto-red" }), btn = el("button", { class: "boton claro" }, "Copiar"), msg = el("span", { class: "copiado" });
+          let k = 0; const pinta = () => { tabs.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", String(i === k))); pre.textContent = String(f.desc[k].texto || ""); };
+          f.desc.forEach((s, i) => { const b = el("button", { class: "chip" }, String(s.red || "")); b.onclick = () => { k = i; pinta(); }; tabs.append(b); });
+          btn.onclick = () => copiar(String(f.desc[k].texto || ""), msg); sf.append(tabs, pre, el("div", {}, ""), btn, msg); pinta();
+        }
+        if (f.estado === "aprobado" || p.etapa === "entregado") sf.append(el("span", { class: "estado", "data-e": "listo" }, "Aprobado: el archivo en alta calidad está en la carpeta salida."));
+        else if (f.estado === "cambios") sf.append(el("p", { class: "quien" }, "Cambios pedidos: «" + (f.cambios || "") + "»"));
+        if (p.etapa === "final" && esperaEquipo && f.estado === "pendiente")
+          sf.append(bloqueDecision("Aprobar el video", (m) => decide({ final: { ...f, estado: "aprobado", cambios: "" } }, m, "video final aprobado"), (txt2, m) => decide({ final: { ...f, estado: "cambios", cambios: txt2 } }, m, "pidieron cambios al video final"), !puede));
+      }
+      c.append(sf);
+    }
+
+    // cancelar
+    if (p.etapa !== "entregado" && puede) {
+      const can = el("button", { class: "boton claro", style: "justify-self:start" }, "Cancelar este pedido"), conf = el("span", { class: "quien" });
+      let armado = false;
+      can.onclick = async () => {
+        if (!armado) { armado = true; can.textContent = "Sí, cancelarlo"; conf.textContent = "Claude dejará de trabajar en él."; return; }
+        try { await db.doc("pedidos/" + p.id).update({ etapa: "cancelado", turno: "equipo", actualizado: new Date().toISOString() }); if (p.dia) { const prev = equipo["d" + p.dia] || {}; await db.doc("dias/d" + p.dia).set({ ...prev, estado: "por-hacer", cuando: new Date().toISOString() }); } $("dlg-pedido").close(); }
+        catch { conf.textContent = "No se pudo cancelar."; }
+      };
+      const w = el("div", { style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap" }); w.append(can, conf); c.append(w);
+    }
+  }
+  function abrirPedido(id) {
+    if (abiertoPedido !== id) mensajePedido = "";
+    abiertoPedido = id; escenas = [];
+    if (sinEscenas) { sinEscenas(); sinEscenas = null; }
+    if (db) sinEscenas = db.collection(`pedidos/${id}/escenas`).onSnapshot((snap) => {
+      escenas = snap.docs.filter((d) => d.exists).map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (a.n || 0) - (b.n || 0));
+      pintaPedido();
+    }, () => {});
+    pintaPedido();
+    const dlg = $("dlg-pedido"); if (!dlg.open) dlg.showModal();
+  }
+  $("dlg-pedido").addEventListener("close", () => { if (sinEscenas) { sinEscenas(); sinEscenas = null; } abiertoPedido = null; $("dlg-pedido").querySelectorAll("video").forEach((v) => v.pause()); });
+  $("dlg-pedido").addEventListener("click", (e) => { if (e.target === $("dlg-pedido")) $("dlg-pedido").close(); });
+
+  // las dos vistas, por el #
+  function vista() {
+    const ped = location.hash === "#pedidos";
+    $("vista-pedidos").hidden = !ped; $("vista-calendario").style.display = ped ? "none" : "grid";
+    $("tab-pedidos").setAttribute("aria-current", ped ? "page" : "false"); $("tab-calendario").setAttribute("aria-current", ped ? "false" : "page");
+  }
+  window.addEventListener("hashchange", vista);
+
+  function todo() { cabecera(); filtros(); mes(); otros(); lista(); selectorDias(); vista(); }
+  todo();
+
+  // ---- el estado del equipo, en vivo ----
+  (async () => {
+    const aviso = $("aviso");
+    const cl = window.claude;
+    if (!cl?.use) { conectado = true; lista(); aviso.textContent = "Vista sin conexión: se muestra el calendario tal como está."; return; }
+    [db, user] = await Promise.all([cl.use("db"), cl.use("user")]); conectado = true; lista();
+    if (!db) { aviso.textContent = "Inicia sesión para ver y cambiar el estado del equipo."; return; }
+    const w = user ? await user.can("data.write") : null;
+    puedeEscribir = w !== false;
+    let espera = setTimeout(() => { aviso.textContent = "No se pudo cargar el estado del equipo todavía; lo que ves puede no estar al día."; aviso.dataset.tono = "mal"; }, 10000);
+    db.collection("dias").onSnapshot((snap) => {
+      for (const k of Object.keys(equipo)) delete equipo[k];
+      for (const doc of snap.docs) if (doc.exists) equipo[doc.id] = doc.data();
+      if (!snap.metadata.fromCache) { clearTimeout(espera); aviso.dataset.tono = ""; aviso.textContent = puedeEscribir ? "Toca un día para ver su video, cambiar su estado o dejar una nota." : "Solo lectura: puedes ver los videos y copiar los textos."; }
+      cabecera(); mes(); if (abierto?.dia) pintaControl();
+    }, () => { clearTimeout(espera); aviso.textContent = "Se perdió la conexión con el estado del equipo. Recarga la página para volver a intentarlo."; aviso.dataset.tono = "mal"; });
+    db.collection("pedidos").onSnapshot((snap) => {
+      pedidos = snap.docs.filter((d) => d.exists).map((d) => ({ id: d.id, ...d.data() }));
+      lista(); selectorDias();
+      if (abiertoPedido) pintaPedido();
+    }, () => { $("lista").replaceChildren(el("div", { class: "vacio-lista" }, "Se perdió la conexión con los pedidos. Recarga la página.")); });
+    lista();
+  })();
+})();
+</script>

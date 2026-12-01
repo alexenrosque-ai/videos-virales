@@ -1,0 +1,70 @@
+{
+  "titulo": "La fila del baño",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "frases": [
+    {
+      "texto": "¿Por qué en todas las fiestas hay una fila eterna para el baño?",
+      "clave": "fila",
+      "hook": true
+    },
+    {
+      "texto": "Y casi ninguna entra a usarlo.",
+      "clave": "ninguna",
+      "hook": true
+    },
+    {
+      "texto": "Van a buscar luz.",
+      "clave": "luz"
+    },
+    {
+      "texto": "Porque en la oscuridad de la fiesta, nadie ve si el labial se le corrió.",
+      "clave": "labial"
+    },
+    {
+      "texto": "Y mira lo que tienen en el bolso.",
+      "clave": "bolso"
+    },
+    {
+      "texto": "El mismo labial de siempre: opaco, que con esta luz ni se nota.",
+      "clave": "opaco"
+    },
+    {
+      "texto": "Pero ella no hace fila.",
+      "clave": "ella"
+    },
+    {
+      "texto": "Se ríe, abre su bolso y saca su lip gloss con brillo.",
+      "clave": "brillo",
+      "dicho": "Se ríe, abre su bolso y saca su lip glos con brillo."
+    },
+    {
+      "texto": "Y en plena oscuridad... alumbra.",
+      "clave": "alumbra"
+    },
+    {
+      "texto": "Se lo pone ahí mismo, en plena pista, y todos lo notan.",
+      "clave": "notan"
+    },
+    {
+      "texto": "Mientras la fila sigue esperando, ella ya está bailando.",
+      "clave": "bailando"
+    },
+    {
+      "texto": "Porque el mejor labial no es el que te hace buscar la luz: es el que la trae.",
+      "clave": "trae"
+    },
+    {
+      "texto": "Es el labial más viral de TikTok, y lo encuentras en @somosinnata.",
+      "clave": "@somosinnata",
+      "dicho": "Es el labial más viral de tik tok, y lo encuentras en somos innata."
+    },
+    {
+      "texto": "Envíaselo a tu amiga de la fila del baño.",
+      "clave": "amiga"
+    }
+  ],
+  "voz": {
+    "id": "86V9x9hrQds83qf7zaGn"
+  }
+}

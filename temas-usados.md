@@ -1,0 +1,8 @@
+# Temas usados
+
+Los temas que ya tienen video, uno por línea (fecha · tema · carpeta en salida/), para no repetirlos.
+- La fila del baño (promo Innata, lip gloss con luz) — 2026-11-28
+- ¿Por qué no se ve tu labial en la oscuridad? (día 1 del calendario de diciembre, promo Innata) — 2026-11-28
+- ¿Por qué el gloss brilla y el labial mate no? (día 2 del calendario de diciembre, promo Innata) — 2026-11-28
+- En el taxi de noche (día 3 del calendario de diciembre, promo Innata) — 2026-11-29
+- El secreto de la tapa (día 4 del calendario de diciembre, pedido desde el Portal Innata) — 2026-11-30

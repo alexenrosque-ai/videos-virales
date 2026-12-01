@@ -1,0 +1,1058 @@
+{
+  "firma": "d1920c222828",
+  "duracion": 47.6,
+  "frases": [
+    {
+      "n": 1,
+      "texto": "¿Por qué tus clientes pasan tu publicación en un segundo… y se quedan viendo un video como este?",
+      "clave": "este",
+      "inicio": 0,
+      "fin": 5.52
+    },
+    {
+      "n": 2,
+      "texto": "Porque este no les vende nada: les explica algo que no sabían, con dibujos que se mueven.",
+      "clave": "explica",
+      "inicio": 6.08,
+      "fin": 11.92
+    },
+    {
+      "n": 3,
+      "texto": "La gente no se queda por un descuento. Se queda por curiosidad.",
+      "clave": "curiosidad",
+      "inicio": 12.16,
+      "fin": 16
+    },
+    {
+      "n": 4,
+      "texto": "«¿Por qué se empañan las gafas?» para una óptica. «¿Por qué duele la muela con el frío?» para un consultorio.",
+      "clave": "óptica",
+      "inicio": 16.32,
+      "fin": 22.36
+    },
+    {
+      "n": 5,
+      "texto": "Y al final del video, quien tiene la respuesta… es tu negocio.",
+      "clave": "negocio",
+      "inicio": 22.56,
+      "fin": 26.16
+    },
+    {
+      "n": 6,
+      "texto": "Este video que estás viendo está hecho así: dibujado y animado, palabra por palabra.",
+      "clave": "animado",
+      "inicio": 26.56,
+      "fin": 31.92
+    },
+    {
+      "n": 7,
+      "texto": "No tienes que salir en cámara, ni grabar, ni editar.",
+      "clave": "editar",
+      "inicio": 32.16,
+      "fin": 35.2
+    },
+    {
+      "n": 8,
+      "texto": "Me cuentas de tu negocio, yo te traigo el guion, tú lo apruebas…",
+      "clave": "guion",
+      "inicio": 35.36,
+      "fin": 39.04
+    },
+    {
+      "n": 9,
+      "texto": "y te entrego el video listo, con portada y texto para cada red.",
+      "clave": "listo",
+      "inicio": 39.067,
+      "fin": 43.12
+    },
+    {
+      "n": 10,
+      "texto": "Escríbeme y te hago el primer video de tu negocio gratis.",
+      "clave": "gratis",
+      "inicio": 43.16,
+      "fin": 46.8
+    }
+  ],
+  "palabras": [
+    {
+      "texto": "¿Por",
+      "inicio": 0,
+      "fin": 0.16,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "qué",
+      "inicio": 0.2,
+      "fin": 0.24,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "tus",
+      "inicio": 0.32,
+      "fin": 0.4,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "clientes",
+      "inicio": 0.48,
+      "fin": 0.88,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "pasan",
+      "inicio": 0.96,
+      "fin": 1.12,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "tu",
+      "inicio": 1.2,
+      "fin": 1.28,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "publicación",
+      "inicio": 1.36,
+      "fin": 1.92,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 2.04,
+      "fin": 2.16,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "un",
+      "inicio": 2.24,
+      "fin": 2.32,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "segundo…",
+      "inicio": 2.4,
+      "fin": 3.36,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 3.48,
+      "fin": 3.6,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 3.68,
+      "fin": 3.84,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "quedan",
+      "inicio": 3.92,
+      "fin": 4.16,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "viendo",
+      "inicio": 4.2,
+      "fin": 4.4,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "un",
+      "inicio": 4.44,
+      "fin": 4.48,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "video",
+      "inicio": 4.56,
+      "fin": 4.8,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "como",
+      "inicio": 4.88,
+      "fin": 5.12,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "este?",
+      "inicio": 5.2,
+      "fin": 5.52,
+      "frase": 1,
+      "clave": true
+    },
+    {
+      "texto": "Porque",
+      "inicio": 6.08,
+      "fin": 6.48,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "este",
+      "inicio": 6.72,
+      "fin": 6.96,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "no",
+      "inicio": 7.04,
+      "fin": 7.12,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "les",
+      "inicio": 7.2,
+      "fin": 7.28,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "vende",
+      "inicio": 7.36,
+      "fin": 7.6,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "nada:",
+      "inicio": 7.76,
+      "fin": 8.4,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "les",
+      "inicio": 8.48,
+      "fin": 8.56,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "explica",
+      "inicio": 8.68,
+      "fin": 9.04,
+      "frase": 2,
+      "clave": true
+    },
+    {
+      "texto": "algo",
+      "inicio": 9.16,
+      "fin": 9.28,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 9.36,
+      "fin": 9.44,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "no",
+      "inicio": 9.52,
+      "fin": 9.6,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "sabían,",
+      "inicio": 9.68,
+      "fin": 10.4,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "con",
+      "inicio": 10.48,
+      "fin": 10.56,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "dibujos",
+      "inicio": 10.6,
+      "fin": 10.96,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 11.04,
+      "fin": 11.08,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 11.12,
+      "fin": 11.2,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "mueven.",
+      "inicio": 11.28,
+      "fin": 11.92,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "La",
+      "inicio": 12.16,
+      "fin": 12.24,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "gente",
+      "inicio": 12.28,
+      "fin": 12.56,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "no",
+      "inicio": 12.64,
+      "fin": 12.8,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 12.88,
+      "fin": 12.96,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "queda",
+      "inicio": 13.04,
+      "fin": 13.28,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "por",
+      "inicio": 13.36,
+      "fin": 13.44,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "un",
+      "inicio": 13.52,
+      "fin": 13.56,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "descuento.",
+      "inicio": 13.6,
+      "fin": 14.48,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "Se",
+      "inicio": 14.52,
+      "fin": 14.56,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "queda",
+      "inicio": 14.72,
+      "fin": 14.96,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "por",
+      "inicio": 15.04,
+      "fin": 15.2,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "curiosidad.",
+      "inicio": 15.28,
+      "fin": 16,
+      "frase": 3,
+      "clave": true
+    },
+    {
+      "texto": "«¿Por",
+      "inicio": 16.32,
+      "fin": 16.4,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "qué",
+      "inicio": 16.48,
+      "fin": 16.56,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 16.6,
+      "fin": 16.64,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "empañan",
+      "inicio": 16.72,
+      "fin": 16.96,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "las",
+      "inicio": 17.04,
+      "fin": 17.12,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "gafas?»",
+      "inicio": 17.2,
+      "fin": 17.88,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "para",
+      "inicio": 18,
+      "fin": 18.16,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "una",
+      "inicio": 18.24,
+      "fin": 18.32,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "óptica.",
+      "inicio": 18.4,
+      "fin": 18.88,
+      "frase": 4,
+      "clave": true
+    },
+    {
+      "texto": "«¿Por",
+      "inicio": 19.2,
+      "fin": 19.28,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "qué",
+      "inicio": 19.36,
+      "fin": 19.44,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "duele",
+      "inicio": 19.52,
+      "fin": 19.76,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 19.8,
+      "fin": 19.84,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "muela",
+      "inicio": 19.92,
+      "fin": 20.16,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "con",
+      "inicio": 20.24,
+      "fin": 20.32,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 20.36,
+      "fin": 20.4,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "frío?»",
+      "inicio": 20.56,
+      "fin": 21.04,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "para",
+      "inicio": 21.2,
+      "fin": 21.36,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "un",
+      "inicio": 21.4,
+      "fin": 21.44,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "consultorio.",
+      "inicio": 21.52,
+      "fin": 22.36,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "Y",
+      "inicio": 22.56,
+      "fin": 22.6,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "al",
+      "inicio": 22.64,
+      "fin": 22.72,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "final",
+      "inicio": 22.84,
+      "fin": 22.96,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "del",
+      "inicio": 23.04,
+      "fin": 23.12,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "video,",
+      "inicio": 23.2,
+      "fin": 23.68,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "quien",
+      "inicio": 23.76,
+      "fin": 23.92,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "tiene",
+      "inicio": 24.08,
+      "fin": 24.24,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 24.32,
+      "fin": 24.4,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "respuesta…",
+      "inicio": 24.48,
+      "fin": 25.28,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "es",
+      "inicio": 25.36,
+      "fin": 25.44,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "tu",
+      "inicio": 25.52,
+      "fin": 25.6,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "negocio.",
+      "inicio": 25.68,
+      "fin": 26.16,
+      "frase": 5,
+      "clave": true
+    },
+    {
+      "texto": "Este",
+      "inicio": 26.56,
+      "fin": 26.72,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "video",
+      "inicio": 26.8,
+      "fin": 27.04,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 27.12,
+      "fin": 27.2,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "estás",
+      "inicio": 27.24,
+      "fin": 27.44,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "viendo",
+      "inicio": 27.52,
+      "fin": 27.84,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "está",
+      "inicio": 27.92,
+      "fin": 28.16,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "hecho",
+      "inicio": 28.24,
+      "fin": 28.4,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "así:",
+      "inicio": 28.48,
+      "fin": 28.96,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "dibujado",
+      "inicio": 29.04,
+      "fin": 29.68,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 29.76,
+      "fin": 29.8,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "animado,",
+      "inicio": 29.84,
+      "fin": 30.56,
+      "frase": 6,
+      "clave": true
+    },
+    {
+      "texto": "palabra",
+      "inicio": 30.68,
+      "fin": 31.12,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "por",
+      "inicio": 31.2,
+      "fin": 31.28,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "palabra.",
+      "inicio": 31.44,
+      "fin": 31.92,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "No",
+      "inicio": 32.16,
+      "fin": 32.24,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "tienes",
+      "inicio": 32.32,
+      "fin": 32.48,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 32.56,
+      "fin": 32.6,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "salir",
+      "inicio": 32.64,
+      "fin": 32.88,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 32.96,
+      "fin": 33.04,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "cámara,",
+      "inicio": 33.12,
+      "fin": 33.68,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "ni",
+      "inicio": 33.72,
+      "fin": 33.76,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "grabar,",
+      "inicio": 33.84,
+      "fin": 34.48,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "ni",
+      "inicio": 34.52,
+      "fin": 34.56,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "editar.",
+      "inicio": 34.8,
+      "fin": 35.2,
+      "frase": 7,
+      "clave": true
+    },
+    {
+      "texto": "Me",
+      "inicio": 35.36,
+      "fin": 35.44,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "cuentas",
+      "inicio": 35.52,
+      "fin": 35.76,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 35.8,
+      "fin": 35.84,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "tu",
+      "inicio": 35.92,
+      "fin": 36,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "negocio,",
+      "inicio": 36.12,
+      "fin": 36.72,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "yo",
+      "inicio": 36.8,
+      "fin": 36.88,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "te",
+      "inicio": 36.96,
+      "fin": 37,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "traigo",
+      "inicio": 37.04,
+      "fin": 37.28,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 37.32,
+      "fin": 37.36,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "guion,",
+      "inicio": 37.44,
+      "fin": 38,
+      "frase": 8,
+      "clave": true
+    },
+    {
+      "texto": "tú",
+      "inicio": 38.04,
+      "fin": 38.12,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "lo",
+      "inicio": 38.16,
+      "fin": 38.24,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "apruebas…",
+      "inicio": 38.32,
+      "fin": 39.04,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 39.067,
+      "fin": 39.093,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "te",
+      "inicio": 39.12,
+      "fin": 39.2,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "entrego",
+      "inicio": 39.28,
+      "fin": 39.52,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 39.56,
+      "fin": 39.6,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "video",
+      "inicio": 39.76,
+      "fin": 39.92,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "listo,",
+      "inicio": 40.08,
+      "fin": 40.56,
+      "frase": 9,
+      "clave": true
+    },
+    {
+      "texto": "con",
+      "inicio": 40.64,
+      "fin": 40.72,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "portada",
+      "inicio": 40.8,
+      "fin": 41.28,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 41.44,
+      "fin": 41.52,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "texto",
+      "inicio": 41.6,
+      "fin": 41.92,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "para",
+      "inicio": 42,
+      "fin": 42.16,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "cada",
+      "inicio": 42.32,
+      "fin": 42.56,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "red.",
+      "inicio": 42.64,
+      "fin": 43.12,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "Escríbeme",
+      "inicio": 43.16,
+      "fin": 43.76,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 43.84,
+      "fin": 43.92,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "te",
+      "inicio": 44,
+      "fin": 44.08,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "hago",
+      "inicio": 44.133,
+      "fin": 44.24,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 44.32,
+      "fin": 44.4,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "primer",
+      "inicio": 44.6,
+      "fin": 44.8,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "video",
+      "inicio": 44.88,
+      "fin": 45.12,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 45.2,
+      "fin": 45.28,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "tu",
+      "inicio": 45.36,
+      "fin": 45.4,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "negocio",
+      "inicio": 45.44,
+      "fin": 45.92,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "gratis.",
+      "inicio": 46.08,
+      "fin": 46.8,
+      "frase": 10,
+      "clave": true
+    }
+  ]
+}

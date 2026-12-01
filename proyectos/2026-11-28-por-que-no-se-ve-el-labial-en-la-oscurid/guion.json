@@ -1,0 +1,54 @@
+{
+  "titulo": "¿Por qué no se ve tu labial en la oscuridad?",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "voz": {
+    "id": "86V9x9hrQds83qf7zaGn"
+  },
+  "frases": [
+    {
+      "texto": "¿Por qué en la fiesta no se ve el color de tu labial?",
+      "clave": "color",
+      "hook": true
+    },
+    {
+      "texto": "Te lo pusiste rojo, perfecto… y en la pista se ve casi negro.",
+      "clave": "negro",
+      "hook": true
+    },
+    {
+      "texto": "La culpa no es del labial: en la oscuridad tus ojos dejan de ver los colores, y el rojo es el primero en desaparecer.",
+      "clave": "ojos"
+    },
+    {
+      "texto": "Así que a tu labial no le falta color: le falta brillo.",
+      "clave": "brillo"
+    },
+    {
+      "texto": "Y ese brillo te lo da el lip gloss de Innata, que además trae una luz en la tapa y un espejo en el envase.",
+      "clave": "espejo",
+      "dicho": "Y ese brillo te lo da el lip glos de Innata, que además trae una luz en la tapa y un espejo en el envase."
+    },
+    {
+      "texto": "Lo abres, se enciende, te miras… y tus labios brillan.",
+      "clave": "enciende"
+    },
+    {
+      "texto": "Hidrata, dura, le da volumen… y con su brillo, tus labios se ven hasta en la oscuridad.",
+      "clave": "hidrata"
+    },
+    {
+      "texto": "Porque el brillo con el que naciste no se pierde en la oscuridad: solo hay que resaltarlo.",
+      "clave": "naciste"
+    },
+    {
+      "texto": "El lip gloss de Innata: el brillo con el que naciste.",
+      "clave": "Innata",
+      "dicho": "El lip glos de Innata: el brillo con el que naciste."
+    },
+    {
+      "texto": "Envíaselo a tu amiga que siempre se retoca a oscuras.",
+      "clave": "amiga"
+    }
+  ]
+}

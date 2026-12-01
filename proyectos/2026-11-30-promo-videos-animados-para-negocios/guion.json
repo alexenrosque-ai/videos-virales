@@ -1,0 +1,18 @@
+{
+  "titulo": "Videos animados para tu negocio",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "voz": { "id": "86V9x9hrQds83qf7zaGn" },
+  "frases": [
+    { "texto": "¿Por qué tus clientes pasan tu publicación en un segundo… y se quedan viendo un video como este?", "clave": "este", "hook": true },
+    { "texto": "Porque este no les vende nada: les explica algo que no sabían, con dibujos que se mueven.", "clave": "explica", "hook": true },
+    { "texto": "La gente no se queda por un descuento. Se queda por curiosidad.", "clave": "curiosidad" },
+    { "texto": "«¿Por qué se empañan las gafas?» para una óptica. «¿Por qué duele la muela con el frío?» para un consultorio.", "clave": "óptica" },
+    { "texto": "Y al final del video, quien tiene la respuesta… es tu negocio.", "clave": "negocio" },
+    { "texto": "Este video que estás viendo está hecho así: dibujado y animado, palabra por palabra.", "clave": "animado" },
+    { "texto": "No tienes que salir en cámara, ni grabar, ni editar.", "clave": "editar" },
+    { "texto": "Me cuentas de tu negocio, yo te traigo el guion, tú lo apruebas…", "clave": "guion" },
+    { "texto": "y te entrego el video listo, con portada y texto para cada red.", "clave": "listo" },
+    { "texto": "Escríbeme y te hago el primer video de tu negocio gratis.", "clave": "gratis" }
+  ]
+}

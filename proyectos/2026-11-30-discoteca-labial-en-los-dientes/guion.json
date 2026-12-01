@@ -1,0 +1,21 @@
+{
+  "titulo": "En la discoteca: ¿tengo labial en los dientes?",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "voz": { "id": "86V9x9hrQds83qf7zaGn" },
+  "frases": [
+    { "texto": "¿Tengo labial en los dientes?", "clave": "dientes", "hook": true },
+    { "texto": "En la discoteca, tu amiga te lo pregunta cada cinco minutos.", "clave": "amiga", "hook": true },
+    { "texto": "Y con esas luces de colores, tú no ves nada.", "clave": "luces" },
+    { "texto": "¿Ir al baño? Hay una fila de veinte.", "clave": "fila" },
+    { "texto": "Así que sacas tu lip gloss de Innata.", "clave": "Innata", "dicho": "Así que sacas tu lip glos de Innata." },
+    { "texto": "Lo abres, y la tapa se enciende y le ilumina la sonrisa.", "clave": "enciende" },
+    { "texto": "Lo giras, y en el envase, un espejo: ella misma lo comprueba.", "clave": "espejo" },
+    { "texto": "Ni rastro de labial: dientes limpios y labios perfectos, en segundos.", "clave": "segundos" },
+    { "texto": "Y además hidrata, dura y le da volumen a sus labios, aunque baile toda la noche.", "clave": "volumen" },
+    { "texto": "Ahora tu amiga ya no pregunta: te lo pide prestado.", "clave": "prestado" },
+    { "texto": "Porque tu brillo no se pierde entre las luces de la pista: lo llevas contigo.", "clave": "contigo" },
+    { "texto": "El lip gloss de Innata: el brillo con el que naciste.", "clave": "naciste", "dicho": "El lip glos de Innata: el brillo con el que naciste." },
+    { "texto": "Envíaselo a tu amiga que siempre pregunta si tiene labial en los dientes.", "clave": "amiga" }
+  ]
+}

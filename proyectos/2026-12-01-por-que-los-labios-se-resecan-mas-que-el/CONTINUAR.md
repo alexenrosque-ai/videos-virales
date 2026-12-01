@@ -9,7 +9,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Aprobar el video final en el portal (salida/2026-12-01-por-que-los-labios-se-resecan-mas-que-el/: video, flyer.jpg y descripciones.md).
+- Nada: entregado (aprobado en el portal el 2026-12-01).
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
@@ -23,7 +23,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
   - [x] escena 3: el gloss, la salida, la marca y el cierre (frases 5-9, hasta 41,6 s), aprobada en el portal
 - [x] 6. El sonido y el video entero (en el portal se aprueba con el final): el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
-- [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
+- [x] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
       propuesto
 
 ## Para seguir en un chat nuevo

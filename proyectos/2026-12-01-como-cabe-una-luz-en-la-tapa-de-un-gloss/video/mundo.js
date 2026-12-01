@@ -91,3 +91,44 @@ export function bombillo(g, x, y, s, { enc = 1, calor = 0, t = 0 } = {}) {
     g.restore();
   }
 }
+
+// El LED (tipo SMD): cuerpo blanco cuadrado, lente redonda amarilla (el fósforo) y patas doradas. (x, y): el centro;
+// s: 1 ≈ 360 px de ancho. luz (0..1): encendido (blanco rosado que se derrama).
+export function led(g, x, y, s, luz = 0, t = 0) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.fillStyle = "rgba(0,0,0,0.35)"; g.beginPath(); g.ellipse(10, 150, 200, 34, 0, 0, Math.PI * 1.98); g.fill();
+  // las patas
+  const pg = g.createLinearGradient(0, -60, 0, 60); pg.addColorStop(0, "#fff1b8"); pg.addColorStop(0.5, "#d9a93a"); pg.addColorStop(1, "#8a6418");
+  g.fillStyle = pg; k.redondo(g, -215, -70, 60, 140, 10); g.fill(); k.redondo(g, 155, -70, 60, 140, 10); g.fill();
+  // el cuerpo
+  const cg = g.createLinearGradient(-180, -150, 180, 150); cg.addColorStop(0, "#ffffff"); cg.addColorStop(0.6, "#e6e2dc"); cg.addColorStop(1, "#b9b3aa");
+  g.fillStyle = cg; k.redondo(g, -180, -145, 360, 290, 26); g.fill();
+  g.strokeStyle = "rgba(120,110,100,0.5)"; g.lineWidth = 4; k.redondo(g, -180, -145, 360, 290, 26); g.stroke();
+  // la lente
+  const lg = g.createRadialGradient(-30, -30, 10, 0, 0, 120);
+  lg.addColorStop(0, `rgb(255,${Math.round(mez(236, 250, luz))},${Math.round(mez(150, 245, luz))})`); lg.addColorStop(1, `rgb(${Math.round(mez(225, 255, luz))},${Math.round(mez(185, 200, luz))},${Math.round(mez(60, 220, luz))})`);
+  g.fillStyle = lg; g.beginPath(); g.arc(0, 0, 115, 0, Math.PI * 1.98); g.fill();
+  g.strokeStyle = "rgba(150,120,40,0.6)"; g.lineWidth = 5; g.stroke();
+  // el chip diminuto dentro
+  g.fillStyle = luz > 0.5 ? "#fff" : "#3d3a40"; g.fillRect(-16, -16, 32, 32);
+  g.strokeStyle = "rgba(220,190,90,0.9)"; g.lineWidth = 3; g.beginPath(); g.moveTo(-16, -8); g.quadraticCurveTo(-60, -50, -90, -10); g.stroke();
+  // la luz
+  if (luz > 0.01) {
+    g.globalCompositeOperation = "lighter";
+    const hg = g.createRadialGradient(0, 0, 0, 0, 0, 700 + 30 * Math.sin(t * 5)); hg.addColorStop(0, `rgba(255,245,250,${0.95 * luz})`); hg.addColorStop(0.18, `rgba(255,170,215,${0.55 * luz})`); hg.addColorStop(1, "rgba(255,120,180,0)");
+    g.fillStyle = hg; g.fillRect(-720, -720, 1440, 1440);
+  }
+  g.restore();
+}
+
+// Un grano de arroz. (x, y): el centro; s: 1 ≈ 760 px de largo. ang: el giro.
+export function arroz(g, x, y, s, ang = 0) {
+  g.save(); g.translate(x, y); g.rotate(ang); g.scale(s, s);
+  g.fillStyle = "rgba(0,0,0,0.3)"; g.beginPath(); g.ellipse(14, 90, 370, 40, 0, 0, Math.PI * 1.98); g.fill();
+  const ag = g.createLinearGradient(0, -120, 0, 120); ag.addColorStop(0, "#fffdf6"); ag.addColorStop(0.55, "#eee6d2"); ag.addColorStop(1, "#c9bea4");
+  g.fillStyle = ag; g.beginPath(); g.ellipse(0, 0, 380, 130, 0, 0, Math.PI * 1.98); g.fill();
+  g.strokeStyle = "rgba(170,155,120,0.5)"; g.lineWidth = 4; g.stroke();
+  g.strokeStyle = "rgba(190,175,140,0.35)"; g.lineWidth = 3; for (const yy of [-40, 10, 55]) { g.beginPath(); g.ellipse(0, yy, 330, 18, 0, Math.PI * 0.1, Math.PI * 0.9); g.stroke(); }
+  g.fillStyle = "rgba(255,255,255,0.7)"; g.beginPath(); g.ellipse(-120, -70, 150, 20, -0.08, 0, Math.PI * 1.98); g.fill();
+  g.restore();
+}

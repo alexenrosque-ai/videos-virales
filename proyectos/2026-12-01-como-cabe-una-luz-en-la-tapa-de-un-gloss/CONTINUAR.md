@@ -9,7 +9,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Aprobar la escena 1 en el portal (planos 01-tapa y 02-bombillo).
+- Aprobar la escena 2 en el portal (planos 03-tapa-led, 04-chip y 05-abre).
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
@@ -18,8 +18,8 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 - [x] 3. La voz (Marcela, 37 s) (una sola vez, con el guion cerrado)
 - [x] 4. El plan → plan.md, con sus escenas
 - [ ] 5. Escena por escena (cada una, su borrador aprobado):
-  - [ ] escena 1: la tapa y el bombillo (frases 1-3, hasta 11,4 s), v1 subida al portal
-  - [ ] escena 2: el chip y la luz en la tapa (frases 4-6, hasta 25,4 s)
+  - [x] escena 1: la tapa y el bombillo (frases 1-3, hasta 11,4 s), aprobada en el portal
+  - [ ] escena 2: el chip y la luz en la tapa (frases 4-6, hasta 25,4 s), v1 subida al portal
   - [ ] escena 3: el espejo, la marca y el cierre (frases 7-9, hasta 37 s)
 - [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)

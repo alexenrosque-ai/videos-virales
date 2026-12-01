@@ -2,16 +2,49 @@
   "titulo": "¿Por qué los labios se resecan más que el resto de la cara?",
   "idioma": "es",
   "subtitulos": "arriba",
-  "voz": { "id": "86V9x9hrQds83qf7zaGn" },
+  "voz": {
+    "id": "86V9x9hrQds83qf7zaGn"
+  },
   "frases": [
-    { "texto": "¿Por qué tus labios se resecan más que el resto de tu cara?", "clave": "resecan", "hook": true },
-    { "texto": "La piel de tu cara tiene hasta veinte capas que la protegen. La de tus labios, apenas cinco.", "clave": "cinco", "hook": true },
-    { "texto": "Y no tienen grasa propia: por eso pierden agua tres veces más rápido que tus mejillas.", "clave": "agua" },
-    { "texto": "¿Y si te los lames? Peor: la saliva se evapora y se lleva la poca agua que les quedaba.", "clave": "saliva" },
-    { "texto": "Por eso el lip gloss de Innata los hidrata y los cubre de brillo.", "clave": "hidrata", "dicho": "Por eso el lip glos de Innata los hidrata y los cubre de brillo." },
-    { "texto": "Dura, para que no tengas que retocarte a cada rato, y les da volumen.", "clave": "volumen" },
-    { "texto": "Y si se te resecan en plena salida, lo abres: la tapa se enciende y en el envase, un espejo.", "clave": "espejo" },
-    { "texto": "El lip gloss de Innata: el brillo con el que naciste.", "clave": "naciste", "dicho": "El lip glos de Innata: el brillo con el que naciste." },
-    { "texto": "Envíaselo a tu amiga que siempre se está lamiendo los labios.", "clave": "amiga" }
+    {
+      "texto": "¿Por qué tus labios se resecan más que el resto de tu cara?",
+      "clave": "resecan",
+      "hook": true
+    },
+    {
+      "texto": "La piel de tu cara tiene hasta veinte capas que la protegen. La de tus labios, apenas cinco.",
+      "clave": "cinco",
+      "hook": true
+    },
+    {
+      "texto": "Y no tienen grasa propia: por eso pierden agua tres veces más rápido que tus mejillas.",
+      "clave": "agua"
+    },
+    {
+      "texto": "¿Y si te los lames? Peor: la saliva se evapora y se lleva la poca agua que les quedaba.",
+      "clave": "saliva"
+    },
+    {
+      "texto": "Por eso el lip gloss de Innata los hidrata y los cubre de brillo.",
+      "clave": "hidrata",
+      "dicho": "Por eso el lip glos de Innata los hidrata y los cubre de brillo."
+    },
+    {
+      "texto": "Dura, para que no tengas que retocarte a cada rato, y les da volumen.",
+      "clave": "volumen"
+    },
+    {
+      "texto": "Y si se te resecan en plena salida, lo abres: la tapa se enciende, y con el espejo del envase te lo vuelves a aplicar sin problema.",
+      "clave": "aplicar"
+    },
+    {
+      "texto": "El lip gloss de Innata: el brillo con el que naciste.",
+      "clave": "naciste",
+      "dicho": "El lip glos de Innata: el brillo con el que naciste."
+    },
+    {
+      "texto": "Envíaselo a tu amiga que siempre se está lamiendo los labios.",
+      "clave": "amiga"
+    }
   ]
 }

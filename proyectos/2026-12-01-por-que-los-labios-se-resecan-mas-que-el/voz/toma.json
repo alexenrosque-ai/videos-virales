@@ -1,5 +1,5 @@
 {
-  "firma": "57fe28ccada7",
+  "firma": "cb415d925094",
   "proveedor": "elevenlabs",
   "ajustes": {
     "id": "86V9x9hrQds83qf7zaGn",
@@ -22,673 +22,708 @@
     },
     {
       "texto": "tus",
-      "inicio": 0.32,
-      "fin": 0.48
+      "inicio": 0.28,
+      "fin": 0.4
     },
     {
       "texto": "labios",
-      "inicio": 0.56,
-      "fin": 0.88
+      "inicio": 0.48,
+      "fin": 0.72
     },
     {
       "texto": "se",
-      "inicio": 0.92,
-      "fin": 0.96
+      "inicio": 0.8,
+      "fin": 0.88
     },
     {
       "texto": "resecan",
-      "inicio": 1.08,
-      "fin": 1.44
+      "inicio": 1,
+      "fin": 1.36
     },
     {
       "texto": "más",
-      "inicio": 1.52,
-      "fin": 1.76
+      "inicio": 1.44,
+      "fin": 1.68
     },
     {
       "texto": "que",
+      "inicio": 1.72,
+      "fin": 1.76
+    },
+    {
+      "texto": "el",
       "inicio": 1.8,
       "fin": 1.84
     },
     {
-      "texto": "el",
-      "inicio": 1.88,
-      "fin": 1.92
-    },
-    {
       "texto": "resto",
-      "inicio": 2,
-      "fin": 2.2
+      "inicio": 1.92,
+      "fin": 2.16
     },
     {
       "texto": "de",
-      "inicio": 2.24,
-      "fin": 2.28
+      "inicio": 2.2,
+      "fin": 2.24
     },
     {
       "texto": "tu",
       "inicio": 2.32,
-      "fin": 2.48
+      "fin": 2.4
     },
     {
       "texto": "cara?",
-      "inicio": 2.587,
-      "fin": 3.08
+      "inicio": 2.48,
+      "fin": 2.8
     },
     {
       "texto": "La",
-      "inicio": 3.36,
-      "fin": 3.44
+      "inicio": 3.28,
+      "fin": 3.36
     },
     {
       "texto": "piel",
-      "inicio": 3.52,
-      "fin": 3.68
+      "inicio": 3.44,
+      "fin": 3.52
     },
     {
       "texto": "de",
-      "inicio": 3.72,
-      "fin": 3.76
+      "inicio": 3.6,
+      "fin": 3.64
     },
     {
       "texto": "tu",
-      "inicio": 3.84,
-      "fin": 3.92
+      "inicio": 3.68,
+      "fin": 3.76
     },
     {
       "texto": "cara",
-      "inicio": 4,
-      "fin": 4.24
+      "inicio": 3.84,
+      "fin": 4.08
     },
     {
       "texto": "tiene",
-      "inicio": 4.28,
-      "fin": 4.48
+      "inicio": 4.12,
+      "fin": 4.32
     },
     {
       "texto": "hasta",
-      "inicio": 4.587,
-      "fin": 4.8
+      "inicio": 4.427,
+      "fin": 4.64
     },
     {
       "texto": "veinte",
-      "inicio": 4.96,
-      "fin": 5.28
+      "inicio": 4.8,
+      "fin": 5.12
     },
     {
       "texto": "capas",
-      "inicio": 5.36,
-      "fin": 5.68
+      "inicio": 5.2,
+      "fin": 5.52
     },
     {
       "texto": "que",
-      "inicio": 5.76,
-      "fin": 5.84
+      "inicio": 5.56,
+      "fin": 5.6
     },
     {
       "texto": "la",
-      "inicio": 5.88,
-      "fin": 5.92
+      "inicio": 5.68,
+      "fin": 5.72
     },
     {
       "texto": "protegen.",
-      "inicio": 6,
-      "fin": 6.88
+      "inicio": 5.76,
+      "fin": 6.32
     },
     {
       "texto": "La",
-      "inicio": 6.92,
-      "fin": 6.96
+      "inicio": 6.64,
+      "fin": 6.72
     },
     {
       "texto": "de",
-      "inicio": 7.04,
-      "fin": 7.08
+      "inicio": 6.8,
+      "fin": 6.84
     },
     {
       "texto": "tus",
-      "inicio": 7.12,
-      "fin": 7.28
+      "inicio": 6.88,
+      "fin": 7.04
     },
     {
       "texto": "labios,",
-      "inicio": 7.36,
-      "fin": 8
+      "inicio": 7.12,
+      "fin": 7.76
     },
     {
       "texto": "apenas",
-      "inicio": 8.12,
-      "fin": 8.56
+      "inicio": 7.88,
+      "fin": 8.24
     },
     {
       "texto": "cinco.",
-      "inicio": 8.64,
-      "fin": 9.2
+      "inicio": 8.32,
+      "fin": 8.8
     },
     {
       "texto": "Y",
-      "inicio": 9.36,
-      "fin": 9.4
+      "inicio": 9.12,
+      "fin": 9.16
     },
     {
       "texto": "no",
-      "inicio": 9.44,
-      "fin": 9.52
+      "inicio": 9.2,
+      "fin": 9.28
     },
     {
       "texto": "tienen",
+      "inicio": 9.36,
+      "fin": 9.52
+    },
+    {
+      "texto": "grasa",
       "inicio": 9.6,
       "fin": 9.84
     },
     {
-      "texto": "grasa",
-      "inicio": 9.88,
-      "fin": 10.08
-    },
-    {
       "texto": "propia:",
-      "inicio": 10.16,
-      "fin": 10.88
+      "inicio": 9.92,
+      "fin": 10.56
     },
     {
       "texto": "por",
-      "inicio": 10.96,
-      "fin": 11.04
+      "inicio": 10.6,
+      "fin": 10.64
     },
     {
       "texto": "eso",
-      "inicio": 11.16,
-      "fin": 11.28
+      "inicio": 10.72,
+      "fin": 10.88
     },
     {
       "texto": "pierden",
-      "inicio": 11.32,
-      "fin": 11.6
+      "inicio": 10.92,
+      "fin": 11.2
     },
     {
       "texto": "agua",
-      "inicio": 11.72,
-      "fin": 11.84
+      "inicio": 11.28,
+      "fin": 11.52
     },
     {
       "texto": "tres",
-      "inicio": 12,
-      "fin": 12.24
+      "inicio": 11.6,
+      "fin": 11.84
     },
     {
       "texto": "veces",
-      "inicio": 12.32,
-      "fin": 12.56
+      "inicio": 11.92,
+      "fin": 12.24
     },
     {
       "texto": "más",
-      "inicio": 12.72,
-      "fin": 12.88
+      "inicio": 12.32,
+      "fin": 12.48
     },
     {
       "texto": "rápido",
-      "inicio": 12.96,
-      "fin": 13.36
+      "inicio": 12.56,
+      "fin": 12.88
     },
     {
       "texto": "que",
-      "inicio": 13.4,
-      "fin": 13.44
+      "inicio": 12.96,
+      "fin": 13.04
     },
     {
       "texto": "tus",
-      "inicio": 13.52,
-      "fin": 13.68
+      "inicio": 13.08,
+      "fin": 13.2
     },
     {
       "texto": "mejillas.",
-      "inicio": 13.76,
-      "fin": 14.44
+      "inicio": 13.28,
+      "fin": 13.84
     },
     {
       "texto": "¿Y",
-      "inicio": 14.64,
+      "inicio": 14.24,
+      "fin": 14.293
+    },
+    {
+      "texto": "si",
+      "inicio": 14.32,
+      "fin": 14.4
+    },
+    {
+      "texto": "te",
+      "inicio": 14.48,
+      "fin": 14.52
+    },
+    {
+      "texto": "los",
+      "inicio": 14.56,
       "fin": 14.72
     },
     {
-      "texto": "si",
-      "inicio": 14.76,
-      "fin": 14.8
-    },
-    {
-      "texto": "te",
-      "inicio": 14.88,
-      "fin": 14.96
-    },
-    {
-      "texto": "los",
-      "inicio": 15.04,
-      "fin": 15.12
-    },
-    {
       "texto": "lames?",
-      "inicio": 15.2,
-      "fin": 15.76
+      "inicio": 14.76,
+      "fin": 15.4
     },
     {
       "texto": "Peor:",
-      "inicio": 15.92,
-      "fin": 16.72
+      "inicio": 15.6,
+      "fin": 16.4
     },
     {
       "texto": "la",
-      "inicio": 16.76,
-      "fin": 16.8
+      "inicio": 16.44,
+      "fin": 16.48
     },
     {
       "texto": "saliva",
-      "inicio": 16.88,
-      "fin": 17.2
+      "inicio": 16.56,
+      "fin": 16.88
     },
     {
       "texto": "se",
-      "inicio": 17.28,
-      "fin": 17.36
+      "inicio": 16.92,
+      "fin": 16.96
     },
     {
       "texto": "evapora",
-      "inicio": 17.4,
-      "fin": 17.84
+      "inicio": 17.04,
+      "fin": 17.44
     },
     {
       "texto": "y",
-      "inicio": 17.92,
-      "fin": 18
+      "inicio": 17.48,
+      "fin": 17.52
     },
     {
       "texto": "se",
-      "inicio": 18.04,
-      "fin": 18.08
+      "inicio": 17.6,
+      "fin": 17.68
     },
     {
       "texto": "lleva",
-      "inicio": 18.16,
-      "fin": 18.36
+      "inicio": 17.733,
+      "fin": 17.88
     },
     {
       "texto": "la",
-      "inicio": 18.4,
-      "fin": 18.64
+      "inicio": 17.92,
+      "fin": 18.08
     },
     {
       "texto": "poca",
-      "inicio": 18.747,
-      "fin": 18.96
+      "inicio": 18.16,
+      "fin": 18.48
     },
     {
       "texto": "agua",
-      "inicio": 19.04,
-      "fin": 19.2
+      "inicio": 18.56,
+      "fin": 18.72
     },
     {
       "texto": "que",
-      "inicio": 19.28,
-      "fin": 19.36
+      "inicio": 18.8,
+      "fin": 18.88
     },
     {
       "texto": "les",
-      "inicio": 19.44,
-      "fin": 19.52
+      "inicio": 18.96,
+      "fin": 19.04
     },
     {
       "texto": "quedaba.",
-      "inicio": 19.6,
-      "fin": 20.4
+      "inicio": 19.12,
+      "fin": 19.84
     },
     {
       "texto": "Por",
-      "inicio": 20.44,
-      "fin": 20.48
+      "inicio": 19.88,
+      "fin": 19.92
     },
     {
       "texto": "eso",
-      "inicio": 20.56,
-      "fin": 20.64
+      "inicio": 20,
+      "fin": 20.16
     },
     {
       "texto": "el",
-      "inicio": 20.72,
-      "fin": 20.8
+      "inicio": 20.2,
+      "fin": 20.24
     },
     {
       "texto": "lip",
-      "inicio": 20.88,
-      "fin": 20.96
+      "inicio": 20.32,
+      "fin": 20.4
     },
     {
       "texto": "glos",
-      "inicio": 21.04,
-      "fin": 21.2
+      "inicio": 20.48,
+      "fin": 20.64
     },
     {
       "texto": "de",
-      "inicio": 21.24,
-      "fin": 21.28
+      "inicio": 20.68,
+      "fin": 20.72
     },
     {
       "texto": "Innata",
-      "inicio": 21.36,
-      "fin": 21.68
+      "inicio": 20.8,
+      "fin": 21.12
     },
     {
       "texto": "los",
-      "inicio": 21.76,
-      "fin": 21.92
+      "inicio": 21.2,
+      "fin": 21.36
     },
     {
       "texto": "hidrata",
-      "inicio": 22.04,
-      "fin": 22.48
+      "inicio": 21.44,
+      "fin": 21.84
     },
     {
       "texto": "y",
-      "inicio": 22.56,
-      "fin": 22.64
+      "inicio": 21.92,
+      "fin": 22
     },
     {
       "texto": "los",
-      "inicio": 22.76,
-      "fin": 22.88
+      "inicio": 22.08,
+      "fin": 22.16
     },
     {
       "texto": "cubre",
-      "inicio": 22.96,
-      "fin": 23.28
+      "inicio": 22.32,
+      "fin": 22.56
     },
     {
       "texto": "de",
-      "inicio": 23.36,
-      "fin": 23.44
+      "inicio": 22.64,
+      "fin": 22.72
     },
     {
       "texto": "brillo.",
-      "inicio": 23.48,
-      "fin": 24
+      "inicio": 22.76,
+      "fin": 23.36
     },
     {
       "texto": "Dura,",
-      "inicio": 24.16,
-      "fin": 24.64
+      "inicio": 23.44,
+      "fin": 23.92
     },
     {
       "texto": "para",
-      "inicio": 24.72,
-      "fin": 24.8
+      "inicio": 24,
+      "fin": 24.08
     },
     {
       "texto": "que",
-      "inicio": 24.88,
-      "fin": 24.96
+      "inicio": 24.12,
+      "fin": 24.16
     },
     {
       "texto": "no",
-      "inicio": 25,
-      "fin": 25.04
+      "inicio": 24.24,
+      "fin": 24.32
     },
     {
       "texto": "tengas",
-      "inicio": 25.12,
-      "fin": 25.36
+      "inicio": 24.373,
+      "fin": 24.56
     },
     {
       "texto": "que",
-      "inicio": 25.4,
-      "fin": 25.44
+      "inicio": 24.64,
+      "fin": 24.68
     },
     {
       "texto": "retocarte",
-      "inicio": 25.52,
-      "fin": 26
+      "inicio": 24.72,
+      "fin": 25.2
     },
     {
       "texto": "a",
-      "inicio": 26.04,
-      "fin": 26.08
+      "inicio": 25.24,
+      "fin": 25.28
     },
     {
       "texto": "cada",
-      "inicio": 26.12,
-      "fin": 26.32
+      "inicio": 25.32,
+      "fin": 25.52
     },
     {
       "texto": "rato,",
-      "inicio": 26.4,
-      "fin": 26.88
+      "inicio": 25.56,
+      "fin": 26.08
     },
     {
       "texto": "y",
-      "inicio": 26.92,
-      "fin": 26.96
+      "inicio": 26.12,
+      "fin": 26.16
     },
     {
       "texto": "les",
-      "inicio": 27.08,
-      "fin": 27.2
+      "inicio": 26.28,
+      "fin": 26.4
     },
     {
       "texto": "da",
-      "inicio": 27.24,
-      "fin": 27.28
+      "inicio": 26.48,
+      "fin": 26.56
     },
     {
       "texto": "volumen.",
-      "inicio": 27.36,
-      "fin": 28.08
+      "inicio": 26.6,
+      "fin": 27.36
     },
     {
       "texto": "Y",
-      "inicio": 28.12,
-      "fin": 28.16
+      "inicio": 27.4,
+      "fin": 27.44
     },
     {
       "texto": "si",
-      "inicio": 28.24,
-      "fin": 28.32
+      "inicio": 27.48,
+      "fin": 27.52
     },
     {
       "texto": "se",
-      "inicio": 28.36,
-      "fin": 28.4
+      "inicio": 27.6,
+      "fin": 27.68
     },
     {
       "texto": "te",
-      "inicio": 28.48,
-      "fin": 28.56
+      "inicio": 27.72,
+      "fin": 27.76
     },
     {
       "texto": "resecan",
-      "inicio": 28.68,
-      "fin": 28.96
+      "inicio": 27.84,
+      "fin": 28.16
     },
     {
       "texto": "en",
-      "inicio": 29.08,
-      "fin": 29.2
+      "inicio": 28.24,
+      "fin": 28.4
     },
     {
       "texto": "plena",
-      "inicio": 29.24,
-      "fin": 29.44
+      "inicio": 28.44,
+      "fin": 28.64
     },
     {
       "texto": "salida,",
+      "inicio": 28.72,
+      "fin": 29.28
+    },
+    {
+      "texto": "lo",
+      "inicio": 29.36,
+      "fin": 29.44
+    },
+    {
+      "texto": "abres:",
       "inicio": 29.52,
       "fin": 30.16
     },
     {
-      "texto": "lo",
-      "inicio": 30.24,
-      "fin": 30.32
-    },
-    {
-      "texto": "abres:",
-      "inicio": 30.4,
-      "fin": 31.04
-    },
-    {
       "texto": "la",
-      "inicio": 31.08,
-      "fin": 31.12
+      "inicio": 30.2,
+      "fin": 30.24
     },
     {
       "texto": "tapa",
-      "inicio": 31.2,
-      "fin": 31.44
+      "inicio": 30.32,
+      "fin": 30.56
     },
     {
       "texto": "se",
-      "inicio": 31.48,
-      "fin": 31.52
+      "inicio": 30.6,
+      "fin": 30.64
     },
     {
-      "texto": "enciende",
-      "inicio": 31.6,
-      "fin": 32.08
+      "texto": "enciende,",
+      "inicio": 30.72,
+      "fin": 31.36
     },
     {
       "texto": "y",
-      "inicio": 32.24,
-      "fin": 32.28
+      "inicio": 31.4,
+      "fin": 31.44
     },
     {
-      "texto": "en",
-      "inicio": 32.32,
-      "fin": 32.4
+      "texto": "con",
+      "inicio": 31.52,
+      "fin": 31.6
     },
     {
       "texto": "el",
-      "inicio": 32.44,
-      "fin": 32.48
+      "inicio": 31.64,
+      "fin": 31.68
     },
     {
-      "texto": "envase,",
-      "inicio": 32.56,
-      "fin": 33.2
+      "texto": "espejo",
+      "inicio": 31.76,
+      "fin": 32.08
     },
     {
-      "texto": "un",
-      "inicio": 33.28,
+      "texto": "del",
+      "inicio": 32.16,
+      "fin": 32.24
+    },
+    {
+      "texto": "envase",
+      "inicio": 32.36,
+      "fin": 32.64
+    },
+    {
+      "texto": "te",
+      "inicio": 32.72,
+      "fin": 32.8
+    },
+    {
+      "texto": "lo",
+      "inicio": 32.84,
+      "fin": 32.88
+    },
+    {
+      "texto": "vuelves",
+      "inicio": 33.04,
       "fin": 33.36
     },
     {
-      "texto": "espejo.",
-      "inicio": 33.44,
+      "texto": "a",
+      "inicio": 33.4,
+      "fin": 33.44
+    },
+    {
+      "texto": "aplicar",
+      "inicio": 33.48,
+      "fin": 33.84
+    },
+    {
+      "texto": "sin",
+      "inicio": 33.92,
       "fin": 34.16
     },
     {
-      "texto": "El",
+      "texto": "problema.",
       "inicio": 34.24,
-      "fin": 34.32
+      "fin": 35.04
+    },
+    {
+      "texto": "El",
+      "inicio": 35.12,
+      "fin": 35.2
     },
     {
       "texto": "lip",
-      "inicio": 34.4,
-      "fin": 34.56
+      "inicio": 35.32,
+      "fin": 35.44
     },
     {
       "texto": "glos",
-      "inicio": 34.6,
-      "fin": 34.8
-    },
-    {
-      "texto": "de",
-      "inicio": 34.84,
-      "fin": 34.88
-    },
-    {
-      "texto": "Innata:",
-      "inicio": 34.96,
+      "inicio": 35.48,
       "fin": 35.6
     },
     {
-      "texto": "el",
+      "texto": "de",
       "inicio": 35.68,
       "fin": 35.76
     },
     {
-      "texto": "brillo",
-      "inicio": 35.84,
-      "fin": 36.16
-    },
-    {
-      "texto": "con",
-      "inicio": 36.24,
-      "fin": 36.32
+      "texto": "Innata:",
+      "inicio": 35.8,
+      "fin": 36.4
     },
     {
       "texto": "el",
-      "inicio": 36.4,
-      "fin": 36.44
-    },
-    {
-      "texto": "que",
       "inicio": 36.48,
       "fin": 36.56
     },
     {
-      "texto": "naciste.",
+      "texto": "brillo",
       "inicio": 36.64,
-      "fin": 37.44
+      "fin": 36.96
     },
     {
-      "texto": "Envíaselo",
-      "inicio": 37.56,
-      "fin": 38
+      "texto": "con",
+      "inicio": 37.04,
+      "fin": 37.12
     },
     {
-      "texto": "a",
-      "inicio": 38.04,
-      "fin": 38.08
-    },
-    {
-      "texto": "tu",
-      "inicio": 38.12,
-      "fin": 38.16
-    },
-    {
-      "texto": "amiga",
-      "inicio": 38.24,
-      "fin": 38.48
+      "texto": "el",
+      "inicio": 37.16,
+      "fin": 37.2
     },
     {
       "texto": "que",
-      "inicio": 38.56,
-      "fin": 38.64
+      "inicio": 37.24,
+      "fin": 37.28
     },
     {
-      "texto": "siempre",
+      "texto": "naciste.",
+      "inicio": 37.36,
+      "fin": 38.16
+    },
+    {
+      "texto": "Envíaselo",
+      "inicio": 38.28,
+      "fin": 38.72
+    },
+    {
+      "texto": "a",
+      "inicio": 38.747,
+      "fin": 38.773
+    },
+    {
+      "texto": "tu",
       "inicio": 38.8,
+      "fin": 38.88
+    },
+    {
+      "texto": "amiga",
+      "inicio": 38.96,
       "fin": 39.2
     },
     {
-      "texto": "se",
-      "inicio": 39.24,
-      "fin": 39.28
-    },
-    {
-      "texto": "está",
-      "inicio": 39.36,
+      "texto": "que",
+      "inicio": 39.28,
       "fin": 39.52
     },
     {
+      "texto": "siempre",
+      "inicio": 39.6,
+      "fin": 39.92
+    },
+    {
+      "texto": "se",
+      "inicio": 40,
+      "fin": 40.08
+    },
+    {
+      "texto": "está",
+      "inicio": 40.16,
+      "fin": 40.28
+    },
+    {
       "texto": "lamiendo",
-      "inicio": 39.573,
-      "fin": 39.84
+      "inicio": 40.32,
+      "fin": 40.64
     },
     {
       "texto": "los",
-      "inicio": 39.92,
-      "fin": 40
+      "inicio": 40.72,
+      "fin": 40.8
     },
     {
       "texto": "labios.",
-      "inicio": 40.08,
-      "fin": 40.8
+      "inicio": 40.88,
+      "fin": 41.52
     }
   ]
 }

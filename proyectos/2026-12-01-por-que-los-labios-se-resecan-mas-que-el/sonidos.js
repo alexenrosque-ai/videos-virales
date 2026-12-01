@@ -47,7 +47,9 @@ pon("cruje", m6.reseca + 0.1, { db: -15, vel: 1.2, que: "se resecan" });
 pon("enganche", m6.abre, { db: -12, que: "se abre la tapa" });
 pon("sube", m6.enciende, { db: -10, que: "se enciende la luz" });
 pon("aire", m6.gira - 0.2, { db: -13, que: "el gloss pasa delante y gira" });
-pon("cristal", m6.espejo + 0.3, { db: -12, que: "los labios en el espejo" });
+pon("cristal", m6.espejo + 0.2, { db: -13, que: "los labios en el espejo" });
+pon("desliza", m6.aplica - 0.2, { db: -11, que: "la varita pasa por los labios" });
+pon("cristal", v.frase(7).t("problema") + 0.25, { db: -12, que: "los labios brillan" });
 // 7. la marca
 pon("aire", m7.llega, { db: -13, que: "llega el gloss" });
 pon("clic", m7.logo, { db: -11, que: "llega el logo" });

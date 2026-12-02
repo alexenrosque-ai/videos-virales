@@ -1,16 +1,8 @@
-# Plan: ¿Cómo se inventó el espejo?
+# Plan: ¿cómo se inventó el espejo? (día 10)
 
-## Los sitios
-
-## Frase a frase
-
-| # | Frase (y su palabra clave) | Lo que se ve, de su primera palabra a la última | En qué palabra pasa lo fuerte | Cámara | Cómo se pasa a la siguiente |
-|---|---|---|---|---|---|
+Voz: Marcela, 39,7 s. Pedido desde el portal: cada escena se aprueba allí.
 
 ## Las escenas
-
-Lo que el creador irá aprobando, una a una (de 8 a 20 s cada una; la primera es el hook).
-
-| Escena | Frases | Planos | Acaba en (s) | Aprobada |
-|---|---|---|---|---|
-| 1 (el hook) | | | | |
+1. **La obsidiana y los espejos de metal** (frases 1-3: 01-obsidiana, 02-metal). Acaba en 12,2 s.
+2. **El vidrio con plata (1835) y cómo refleja** (frases 4-5). Acaba en 25 s.
+3. **El espejo del gloss, la marca y el cierre** (frases 6-9). Acaba en 39,7 s.

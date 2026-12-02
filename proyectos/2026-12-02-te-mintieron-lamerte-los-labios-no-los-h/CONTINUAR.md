@@ -9,13 +9,13 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Aprobar el guion en el portal (subido el 2026-12-02).
+- Nada por ahora: guion aprobado; voz hecha; falta la escena 1.
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
 - [x] 1. La idea y los datos → idea.md
-- [ ] 2. El guion → guion.json, **aprobado por el creador**
-- [ ] 3. La voz (una sola vez, con el guion cerrado)
+- [x] 2. El guion → guion.json (aprobado en el portal), **aprobado por el creador**
+- [x] 3. La voz (Marcela, 39,9 s) (una sola vez, con el guion cerrado)
 - [ ] 4. El plan → plan.md, con sus escenas
 - [ ] 5. Escena por escena (cada una, su borrador aprobado):
   - [ ] escena 1 (el hook)

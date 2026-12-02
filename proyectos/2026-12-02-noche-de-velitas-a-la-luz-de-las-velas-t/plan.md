@@ -1,16 +1,8 @@
-# Plan: Noche de velitas: a la luz de las velas todo se ve amarillo, menos ella
+# Plan: noche de velitas (día 7)
 
-## Los sitios
-
-## Frase a frase
-
-| # | Frase (y su palabra clave) | Lo que se ve, de su primera palabra a la última | En qué palabra pasa lo fuerte | Cámara | Cómo se pasa a la siguiente |
-|---|---|---|---|---|---|
+Voz: Marcela, 37,8 s. Pedido desde el portal: cada escena se aprueba allí.
 
 ## Las escenas
-
-Lo que el creador irá aprobando, una a una (de 8 a 20 s cada una; la primera es el hook).
-
-| Escena | Frases | Planos | Acaba en (s) | Aprobada |
-|---|---|---|---|---|
-| 1 (el hook) | | | | |
+1. **Las velitas y el rosa que se apaga** (frases 1-3: 01-velas, 02-vela, 03-rosa). Acaba en 14,5 s.
+2. **El gloss que se enciende y el espejo** (frases 4-6). Acaba en 26,9 s.
+3. **Beneficios, marca y cierre** (frases 7-9). Acaba en 37,8 s.

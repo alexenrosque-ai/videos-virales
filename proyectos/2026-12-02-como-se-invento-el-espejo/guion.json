@@ -1,0 +1,51 @@
+{
+  "titulo": "¿Cómo se inventó el espejo?",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "voz": {
+    "id": "86V9x9hrQds83qf7zaGn"
+  },
+  "frases": [
+    {
+      "texto": "¿Cómo se inventó el espejo?",
+      "clave": "espejo",
+      "hook": true
+    },
+    {
+      "texto": "Los primeros espejos fueron piedras: obsidiana volcánica pulida, hace unos ocho mil años.",
+      "clave": "obsidiana",
+      "hook": true
+    },
+    {
+      "texto": "Después vinieron los de metal pulido, de cobre y de bronce.",
+      "clave": "bronce"
+    },
+    {
+      "texto": "Pero el espejo de hoy nació en 1835: un químico alemán cubrió un vidrio con una capa finísima de plata.",
+      "clave": "plata",
+      "dicho": "Pero el espejo de hoy nació en mil ochocientos treinta y cinco: un químico alemán cubrió un vidrio con una capa finísima de plata."
+    },
+    {
+      "texto": "Detrás del vidrio, esa capa de metal devuelve casi toda la luz: por eso te ves.",
+      "clave": "luz"
+    },
+    {
+      "texto": "Y hoy un espejo cabe a lo largo del envase del lip gloss de Innata.",
+      "clave": "envase",
+      "dicho": "Y hoy un espejo cabe a lo largo del envase del lip glos de Innata."
+    },
+    {
+      "texto": "Con la luz de la tapa, te ves y te retocas donde estés.",
+      "clave": "retocas"
+    },
+    {
+      "texto": "El lip gloss de Innata: el brillo con el que naciste.",
+      "clave": "naciste",
+      "dicho": "El lip glos de Innata: el brillo con el que naciste."
+    },
+    {
+      "texto": "Envíaselo a tu amiga que nunca encuentra un espejo.",
+      "clave": "amiga"
+    }
+  ]
+}

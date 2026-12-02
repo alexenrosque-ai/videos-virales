@@ -1,0 +1,50 @@
+{
+  "titulo": "Noche de velitas: todo se ve amarillo, menos ella",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "voz": {
+    "id": "86V9x9hrQds83qf7zaGn"
+  },
+  "frases": [
+    {
+      "texto": "En la noche de velitas, todo se ve amarillo… menos ella.",
+      "clave": "amarillo",
+      "hook": true
+    },
+    {
+      "texto": "La luz de una vela es naranja: tiñe todo lo que toca, también tu labial.",
+      "clave": "naranja",
+      "hook": true
+    },
+    {
+      "texto": "Ese rosa que te pusiste, a la luz de las velas, se ve apagado y anaranjado.",
+      "clave": "anaranjado"
+    },
+    {
+      "texto": "Por eso ella saca su lip gloss de Innata.",
+      "clave": "Innata",
+      "dicho": "Por eso ella saca su lip glos de Innata."
+    },
+    {
+      "texto": "Lo abre, y la luz de la tapa le ilumina los labios, aunque alrededor todo sea amarillo.",
+      "clave": "ilumina"
+    },
+    {
+      "texto": "En el envase, un espejo, para retocarse entre vela y vela.",
+      "clave": "espejo"
+    },
+    {
+      "texto": "Y además hidrata, dura y le da volumen a sus labios.",
+      "clave": "volumen"
+    },
+    {
+      "texto": "El lip gloss de Innata: el brillo con el que naciste.",
+      "clave": "naciste",
+      "dicho": "El lip glos de Innata: el brillo con el que naciste."
+    },
+    {
+      "texto": "Envíaselo a tu amiga con la que prendes las velitas.",
+      "clave": "amiga"
+    }
+  ]
+}

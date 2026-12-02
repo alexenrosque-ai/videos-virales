@@ -1,0 +1,50 @@
+{
+  "titulo": "Te mintieron: lamerte los labios los reseca más",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "voz": {
+    "id": "86V9x9hrQds83qf7zaGn"
+  },
+  "frases": [
+    {
+      "texto": "Te mintieron: lamerte los labios no los hidrata, los reseca más.",
+      "clave": "reseca",
+      "hook": true
+    },
+    {
+      "texto": "La saliva no es agua: trae enzimas para empezar a digerir la comida.",
+      "clave": "enzimas",
+      "hook": true
+    },
+    {
+      "texto": "Y esas enzimas van desgastando la piel finita de tus labios.",
+      "clave": "piel"
+    },
+    {
+      "texto": "Encima, la saliva se evapora en segundos y se lleva la poca agua que tenían.",
+      "clave": "evapora"
+    },
+    {
+      "texto": "Se te secan, te los lames otra vez… y el círculo vuelve a empezar.",
+      "clave": "círculo"
+    },
+    {
+      "texto": "En vez de lamerlos, el lip gloss de Innata: los hidrata, dura y les da volumen.",
+      "clave": "hidrata",
+      "dicho": "En vez de lamerlos, el lip glos de Innata: los hidrata, dura y les da volumen."
+    },
+    {
+      "texto": "Y con la luz de la tapa y el espejo del envase, ves justo dónde ponerlo.",
+      "clave": "espejo"
+    },
+    {
+      "texto": "El lip gloss de Innata: el brillo con el que naciste.",
+      "clave": "naciste",
+      "dicho": "El lip glos de Innata: el brillo con el que naciste."
+    },
+    {
+      "texto": "Envíaselo a tu amiga que no deja de lamerse los labios.",
+      "clave": "amiga"
+    }
+  ]
+}

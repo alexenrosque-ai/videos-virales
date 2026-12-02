@@ -1,16 +1,8 @@
-# Plan: Te mintieron: lamerte los labios no los hidrata, los reseca más
+# Plan: te mintieron, lamerte los labios los reseca (día 9)
 
-## Los sitios
-
-## Frase a frase
-
-| # | Frase (y su palabra clave) | Lo que se ve, de su primera palabra a la última | En qué palabra pasa lo fuerte | Cámara | Cómo se pasa a la siguiente |
-|---|---|---|---|---|---|
+Voz: Marcela, 39,9 s. Pedido desde el portal: cada escena se aprueba allí.
 
 ## Las escenas
-
-Lo que el creador irá aprobando, una a una (de 8 a 20 s cada una; la primera es el hook).
-
-| Escena | Frases | Planos | Acaba en (s) | Aprobada |
-|---|---|---|---|---|
-| 1 (el hook) | | | | |
+1. **El mito, las enzimas y la piel que se desgasta** (frases 1-3: 01-mito, 02-enzimas, 03-desgasta). Acaba en 13,3 s.
+2. **La saliva que se evapora y el círculo** (frases 4-5). Acaba en 22,7 s.
+3. **El gloss, el espejo, la marca y el cierre** (frases 6-9). Acaba en 39,9 s.

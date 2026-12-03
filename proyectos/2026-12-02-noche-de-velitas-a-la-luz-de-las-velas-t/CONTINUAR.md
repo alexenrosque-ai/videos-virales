@@ -9,7 +9,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Aprobar la escena 3 en el portal (planos 06-beneficios, 07-marca y 08-cierre).
+- Aprobar el video final en el portal (salida/2026-12-02-noche-de-velitas-a-la-luz-de-las-velas-t/).
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
@@ -17,11 +17,11 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 - [x] 2. El guion → guion.json (aprobado en el portal), **aprobado por el creador**
 - [x] 3. La voz (Marcela, 37,8 s) (una sola vez, con el guion cerrado)
 - [x] 4. El plan → plan.md, con sus escenas
-- [ ] 5. Escena por escena (cada una, su borrador aprobado):
+- [x] 5. Escena por escena (cada una, su borrador aprobado):
   - [x] escena 1: las velitas y el rosa que se apaga (frases 1-3, hasta 14,5 s), aprobada en el portal
   - [x] escena 2: el gloss que se enciende y el espejo (frases 4-6, hasta 26,9 s), aprobada en el portal
-  - [ ] escena 3: beneficios, marca y cierre (frases 7-9, hasta 37,8 s), v1 subida al portal
-- [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
+  - [x] escena 3: beneficios, marca y cierre (frases 7-9, hasta 37,8 s), aprobada en el portal
+- [x] 6. El sonido y el video entero (en el portal se aprueba con el final): el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
 - [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
       propuesto

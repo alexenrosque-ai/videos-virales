@@ -34,8 +34,8 @@ export function dibuja(g, t) {
   const ordenadas = VELAS.map((c) => ({ ...c, zz: c.z - avance })).filter((c) => c.zz > 0.25).sort((a, b) => b.zz - a.zz);
   for (const c of ordenadas) {
     const esc = 1.3 / c.zz, abre = Math.sign(c.x || 1) * ellaU * (520 + 120 * esc), x = 540 + c.x * esc + abre, y = 1180 + 420 * esc;
-    if (x < -300 || x > 1380) continue;
-    g.save(); g.globalAlpha = Math.min(1, (14 - c.zz) / 3);
+    if (x < -900 || x > 1980) continue;
+    g.save(); g.globalAlpha = Math.min(1, (14 - c.zz) / 3) * Math.min(1, Math.max(0, (c.zz - 0.25) / 0.45));
     vela(g, x, y, esc * 2.0, t, c.s, 1);
     g.restore();
   }

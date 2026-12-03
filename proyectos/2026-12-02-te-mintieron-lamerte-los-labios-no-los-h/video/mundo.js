@@ -151,3 +151,18 @@ export function enzima(g, x, y, r, ang = 0, muerde = 0.5, al = 1) {
   g.globalCompositeOperation = "lighter"; g.fillStyle = "rgba(255,255,255,0.35)"; g.beginPath(); g.ellipse(-r * 0.4, -r * 0.2, r * 0.18, r * 0.1, -0.6, 0, Math.PI * 1.98); g.fill();
   g.restore();
 }
+
+// la punta de la lengua, saliendo de entre los labios (y: la línea entre los labios)
+export function lengua(g, x, y, s) {
+  if (s <= 0.01) return;
+  g.save(); g.translate(x, y); g.scale(s, s);
+  // la boca entreabierta
+  g.fillStyle = "#4a0f1f"; g.beginPath(); g.ellipse(0, 4, 135, 22, 0, 0, Math.PI * 1.98); g.fill();
+  // la lengua: sale de la boca y cae sobre el labio de abajo
+  const lg = g.createLinearGradient(0, 0, 0, 150); lg.addColorStop(0, "#c4475f"); lg.addColorStop(0.5, "#ec7086"); lg.addColorStop(1, "#d65a72");
+  g.fillStyle = lg; g.beginPath(); g.moveTo(-105, 6); g.bezierCurveTo(-115, 95, -60, 150, 0, 150); g.bezierCurveTo(60, 150, 115, 95, 105, 6); g.closePath(); g.fill();
+  g.strokeStyle = "rgba(140,30,55,0.55)"; g.lineWidth = 4; g.beginPath(); g.moveTo(0, 20); g.quadraticCurveTo(4, 80, 0, 128); g.stroke();
+  g.globalCompositeOperation = "lighter"; g.fillStyle = "rgba(255,225,235,0.4)"; g.beginPath(); g.ellipse(-38, 70, 30, 46, 0.2, 0, Math.PI * 1.98); g.fill();
+  g.restore();
+}
+

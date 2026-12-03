@@ -11,3 +11,4 @@ Los temas que ya tienen video, uno por línea (fecha · tema · carpeta en salid
 - ¿Cómo cabe una luz en la tapa de un gloss? (día 8 del calendario de diciembre, pedido desde el Portal Innata) — 2026-12-01
 - Noche de velitas: a la luz de las velas todo se ve amarillo, menos ella (día 7 del calendario de diciembre, pedido desde el Portal Innata) — 2026-12-03
 - Te mintieron: lamerte los labios no los hidrata, los reseca más (día 9 del calendario de diciembre, pedido desde el Portal Innata) — 2026-12-03
+- ¿Cómo se inventó el espejo? (día 10 del calendario de diciembre, pedido desde el Portal Innata) — 2026-12-03

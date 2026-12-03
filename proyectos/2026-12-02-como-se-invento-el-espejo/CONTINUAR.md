@@ -9,7 +9,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Aprobar el video final en el portal (salida/2026-12-02-como-se-invento-el-espejo/).
+- Nada: video final aprobado en el portal y entregado (2026-12-03).
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
@@ -23,7 +23,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
   - [x] escena 3: el espejo del gloss, la marca y el cierre (frases 6-9, hasta 39,7 s), aprobada en el portal
 - [x] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
-- [ ] 7. El render final (hecho: como-se-invento-el-espejo.mp4), la miniatura (flyer.jpg, portada 3) y las descripciones (descripciones.md), subidos al portal; falta su aprobación y la entrega; lo aprendido,
+- [x] 7. El render final (como-se-invento-el-espejo.mp4), la miniatura (flyer.jpg, portada 3) y las descripciones (descripciones.md), entregados en el portal; lo aprendido,
       propuesto
 
 ## Para seguir en un chat nuevo

@@ -9,7 +9,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Aprobar la escena 2 en el portal (planos 04-gloss y 05-espejo).
+- Aprobar la escena 3 en el portal (planos 06-beneficios, 07-marca y 08-cierre).
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
@@ -19,8 +19,8 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 - [x] 4. El plan → plan.md, con sus escenas
 - [ ] 5. Escena por escena (cada una, su borrador aprobado):
   - [x] escena 1: las velitas y el rosa que se apaga (frases 1-3, hasta 14,5 s), aprobada en el portal
-  - [ ] escena 2: el gloss que se enciende y el espejo (frases 4-6, hasta 26,9 s), v1 subida al portal
-  - [ ] escena 3: beneficios, marca y cierre (frases 7-9, hasta 37,8 s)
+  - [x] escena 2: el gloss que se enciende y el espejo (frases 4-6, hasta 26,9 s), aprobada en el portal
+  - [ ] escena 3: beneficios, marca y cierre (frases 7-9, hasta 37,8 s), v1 subida al portal
 - [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
 - [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,

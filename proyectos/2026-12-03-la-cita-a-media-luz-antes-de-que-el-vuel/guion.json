@@ -1,0 +1,20 @@
+{
+  "titulo": "La cita a media luz: antes de que él vuelva a la mesa",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "voz": {
+    "id": "86V9x9hrQds83qf7zaGn"
+  },
+  "frases": [
+    { "texto": "Cita a media luz: él se levanta un momento… y ella tiene dos minutos para retocarse.", "clave": "minutos", "hook": true },
+    { "texto": "Pero en la mesa solo hay una vela, y el baño está al otro lado del restaurante.", "clave": "vela", "hook": true },
+    { "texto": "La cámara del celular la ve toda oscura, y en la cuchara sale al revés.", "clave": "revés" },
+    { "texto": "Así que saca su lip gloss de Innata. Lo abre, y la tapa se enciende.", "clave": "enciende" },
+    { "texto": "La luz le ilumina los labios, y a lo largo del envase, un espejo.", "clave": "espejo" },
+    { "texto": "Una pasada, y lista, sin levantarse de la mesa.", "clave": "lista" },
+    { "texto": "Y además los hidrata, dura toda la cena y les da volumen.", "clave": "cena" },
+    { "texto": "Él vuelve, y no sabe por qué ella brilla más que la vela.", "clave": "brilla" },
+    { "texto": "El lip gloss de Innata: el brillo con el que naciste.", "clave": "naciste" },
+    { "texto": "Envíaselo a tu amiga que tiene una cita este fin de semana.", "clave": "cita" }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "titulo": "¿Por qué el flash «borra» el labial mate pero hace brillar el gloss?",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "voz": {
+    "id": "86V9x9hrQds83qf7zaGn"
+  },
+  "frases": [
+    { "texto": "¿Por qué en las fotos con flash el labial mate desaparece… y el gloss brilla más que nunca?", "clave": "flash", "hook": true },
+    { "texto": "Es la misma luz, pero no les hace lo mismo a tus labios.", "clave": "misma", "hook": true },
+    { "texto": "El flash es una luz fuerte que llega de frente, justo desde la cámara.", "clave": "frente" },
+    { "texto": "Y la luz de frente borra las sombras que le dan forma a tu boca: los labios salen planos.", "clave": "planos" },
+    { "texto": "El labial mate es áspero: reparte esa luz para todos lados, y el color se ve lavado.", "clave": "lavado" },
+    { "texto": "Pero el lip gloss de Innata es liso, como un espejo: te devuelve el flash en un punto de luz.", "clave": "liso" },
+    { "texto": "Ese brillo hace que tus labios se vean más llenos. Y además los hidrata, dura y les da volumen.", "clave": "llenos" },
+    { "texto": "Y para el retoque antes de la foto, trae luz en la tapa y espejo en el envase.", "clave": "espejo" },
+    { "texto": "El lip gloss de Innata: el brillo con el que naciste.", "clave": "naciste" },
+    { "texto": "Envíaselo a tu amiga que siempre sale pálida en las fotos con flash.", "clave": "amiga" }
+  ]
+}

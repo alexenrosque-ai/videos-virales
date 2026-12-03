@@ -9,7 +9,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Aprobar el video final en el portal (salida/2026-12-02-te-mintieron-lamerte-los-labios-no-los-h/).
+- Nada: video final aprobado en el portal y entregado (2026-12-03).
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
@@ -23,7 +23,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
   - [x] escena 3: el gloss, el espejo, la marca y el cierre (frases 6-9, hasta 39,9 s), aprobada en el portal
 - [x] 6. El sonido y el video entero (en el portal se aprueba con el final): el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
-- [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
+- [x] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
       propuesto
 
 ## Para seguir en un chat nuevo

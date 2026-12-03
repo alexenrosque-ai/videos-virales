@@ -9,7 +9,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Aprobar la escena 2 en el portal (planos 04-evapora y 05-circulo).
+- Aprobar la escena 3 en el portal (planos 06-gloss a 09-cierre, adaptados del día 6).
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
@@ -19,8 +19,8 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 - [x] 4. El plan → plan.md, con sus escenas
 - [ ] 5. Escena por escena (cada una, su borrador aprobado):
   - [x] escena 1: el mito, las enzimas y la piel (frases 1-3, hasta 13,3 s), aprobada en el portal
-  - [ ] escena 2: la saliva que se evapora y el círculo (frases 4-5, hasta 22,7 s), v1 subida al portal
-  - [ ] escena 3: el gloss, el espejo, la marca y el cierre (frases 6-9, hasta 39,9 s)
+  - [x] escena 2: la saliva que se evapora y el círculo (frases 4-5, hasta 22,7 s), aprobada en el portal
+  - [ ] escena 3: el gloss, el espejo, la marca y el cierre (frases 6-9, hasta 39,9 s), v1 subida al portal
 - [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
 - [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,

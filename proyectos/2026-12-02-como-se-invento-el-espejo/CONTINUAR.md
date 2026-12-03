@@ -9,7 +9,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Aprobar la escena 2 en el portal (planos 03-plata y 04-refleja).
+- Aprobar la escena 3 en el portal (planos 05-espejo-gloss a 08-cierre, adaptados del día 8).
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
@@ -19,8 +19,8 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 - [x] 4. El plan → plan.md, con sus escenas
 - [ ] 5. Escena por escena (cada una, su borrador aprobado):
   - [x] escena 1: la obsidiana y los espejos de metal (frases 1-3, hasta 12,2 s), aprobada en el portal
-  - [ ] escena 2: el vidrio con plata (1835) y cómo refleja (frases 4-5, hasta 25,2 s), v1 subida al portal
-  - [ ] escena 3: el espejo del gloss, la marca y el cierre (frases 6-9, hasta 39,7 s)
+  - [x] escena 2: el vidrio con plata (1835) y cómo refleja (frases 4-5, hasta 25,2 s), aprobada en el portal
+  - [ ] escena 3: el espejo del gloss, la marca y el cierre (frases 6-9, hasta 39,7 s), v1 subida al portal
 - [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
 - [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,

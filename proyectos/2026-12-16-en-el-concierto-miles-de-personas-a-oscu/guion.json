@@ -1,0 +1,20 @@
+{
+  "titulo": "En el concierto: miles de personas a oscuras, y ella se retoca sin perderse la canción",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "voz": {
+    "id": "86V9x9hrQds83qf7zaGn"
+  },
+  "frases": [
+    { "texto": "En el concierto: miles de personas a oscuras… y ella quiere retocarse sin perderse su canción.", "clave": "canción", "hook": true },
+    { "texto": "Ir al baño es perder el puesto, y las luces del escenario la alumbran solo un segundo.", "clave": "puesto", "hook": true },
+    { "texto": "Y la linterna del celular la encandila a ella y a todos los de atrás.", "clave": "encandila" },
+    { "texto": "Así que saca su lip gloss de Innata. Lo abre, y la tapa se enciende.", "clave": "enciende" },
+    { "texto": "Una luz solo para sus labios, y a lo largo del envase, un espejo.", "clave": "espejo" },
+    { "texto": "Una pasada, justo antes del coro.", "clave": "coro" },
+    { "texto": "Y además los hidrata, dura todo el concierto y les da volumen.", "clave": "concierto" },
+    { "texto": "Vuelven las luces, y la pantalla gigante la enfoca a ella.", "clave": "pantalla" },
+    { "texto": "El lip gloss de Innata: el brillo con el que naciste.", "clave": "naciste" },
+    { "texto": "Envíaselo a tu amiga con la que vas a ese concierto.", "clave": "amiga" }
+  ]
+}

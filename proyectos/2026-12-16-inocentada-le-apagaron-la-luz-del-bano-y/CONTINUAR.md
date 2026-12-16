@@ -15,9 +15,9 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
 - [x] 1. La idea y los datos → idea.md
-- [ ] 2. El guion → guion.json (v1 subido al portal), **aprobado por el creador**
-- [ ] 3. La voz (una sola vez, con el guion cerrado)
-- [ ] 4. El plan → plan.md, con sus escenas
+- [x] 2. El guion → guion.json (v1 subido al portal), **aprobado por el creador**
+- [x] 3. La voz (una sola vez, con el guion cerrado)
+- [x] 4. El plan → plan.md, con sus escenas
 - [ ] 5. Escena por escena (cada una, su borrador aprobado)
 - [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
@@ -27,3 +27,6 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 ## Para seguir en un chat nuevo
 
 Abre una conversación nueva en la carpeta Revenue Virales y escribe: **«continúa el proyecto 2026-12-16-inocentada-le-apagaron-la-luz-del-bano-y»**.
+
+## Escenas
+- Escena 1 (el hook): v1 subida al portal, esperando revisión.

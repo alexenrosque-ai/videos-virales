@@ -1,16 +1,11 @@
-# Plan: inocentada le apagaron la luz del bano y ella ni se entero
+# Plan: Inocentada: le apagaron la luz del baño… y ella ni se enteró (día 28)
 
-## Los sitios
-
-## Frase a frase
-
-| # | Frase (y su palabra clave) | Lo que se ve, de su primera palabra a la última | En qué palabra pasa lo fuerte | Cámara | Cómo se pasa a la siguiente |
-|---|---|---|---|---|---|
+Voz: 40,3 s. Pedido desde el portal: cada escena se aprueba allí.
 
 ## Las escenas
 
-Lo que el creador irá aprobando, una a una (de 8 a 20 s cada una; la primera es el hook).
-
 | Escena | Frases | Planos | Acaba en (s) | Aprobada |
 |---|---|---|---|---|
-| 1 (el hook) | | | | |
+| 1 (el hook) | 1-3 | 01-broma (apagan la luz; se escapa una luz rosa), 02-amigas (esperan el grito: silencio), 03-adentro (a oscuras, saca el gloss) | 14,8 | |
+| 2 | 4-6 | 04-gloss (se enciende, la luz en los labios, el espejo, la pasada), 05-beneficios | 27,6 | |
+| 3 | 7-10 | 06-sale (sale del baño; ellas con la boca abierta), 07-devuelve, 08-marca, 09-cierre | 40,3 | |

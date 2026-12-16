@@ -6,6 +6,6 @@ Voz: Marcela, 50,2 s. Pedido desde el portal: cada escena se aprueba allí. Base
 
 | Escena | Frases | Planos | Acaba en (s) | Aprobada |
 |---|---|---|---|---|
-| 1 (el hook) | 1-3 | 01-flash (la foto de las dos amigas), 02-misma (los labios partidos bajo el flash), 03-frente (de lado: el flash le da de frente) | 14,1 | |
+| 1 (el hook) | 1-3 | 01-flash (la foto de las dos amigas), 02-misma (los labios partidos bajo el flash), 03-frente (de lado: el flash le da de frente) | 14,1 | sí |
 | 2 | 4-6 | 04-planos (sin sombras, la boca se aplana), 05-mate (lo áspero reparte la luz), 06-gloss (lo liso la devuelve en un punto) | 31,4 | |
 | 3 | 7-10 | 07-llenos (volumen y beneficios), 08-retoque (luz y espejo), 09-marca, 10-cierre (vuelve la foto) | 50,2 | |

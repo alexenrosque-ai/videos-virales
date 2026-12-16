@@ -29,4 +29,5 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 Abre una conversación nueva en la carpeta Revenue Virales y escribe: **«continúa el proyecto 2026-12-03-por-que-el-flash-borra-el-labial-mate-pe»**.
 
 ## Escenas
-- Escena 1 (el hook): v1 subida al portal, esperando revisión.
+- Escena 1 (el hook): v1 aprobada.
+- Escena 2 (planos, mate, gloss): v1 subida al portal, esperando revisión.

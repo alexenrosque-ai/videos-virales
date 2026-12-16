@@ -29,4 +29,5 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 Abre una conversación nueva en la carpeta Revenue Virales y escribe: **«continúa el proyecto 2026-12-16-inocentada-le-apagaron-la-luz-del-bano-y»**.
 
 ## Escenas
-- Escena 1 (el hook): v1 subida al portal, esperando revisión.
+- Escena 1 (el hook): v1 aprobada.
+- Escena 2 (el gloss, la pasada, los beneficios): v1 subida al portal, esperando revisión.

@@ -31,4 +31,5 @@ Abre una conversación nueva en la carpeta Revenue Virales y escribe: **«contin
 ## Escenas
 - Escena 1 (el hook): v1 aprobada.
 - Escena 2 (el gloss, la pasada, los beneficios): v1 aprobada.
-- Escena 3 (sale, ¡inocentes!, marca, cierre): v1 subida al portal, esperando revisión.
+- Escena 3 (sale, ¡inocentes!, marca, cierre): v1 aprobada.
+- Video entero (sonido, final 60 fps, flyer = portada 2, descripciones): subido al portal, esperando aprobación.

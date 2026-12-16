@@ -24,6 +24,6 @@ Un restaurante a media luz: su mesa con una vela, el salón con mesitas y velita
 
 | Escena | Frases | Planos | Acaba en (s) | Aprobada |
 |---|---|---|---|---|
-| 1 (el hook) | 1-3 | 01-mesa, 02-bano, 03-cuchara | 15,9 | |
-| 2 | 4-6 | 04-gloss, 05-espejo, 06-pasada | 28,5 | |
+| 1 (el hook) | 1-3 | 01-mesa, 02-bano, 03-cuchara | 15,9 | sí |
+| 2 | 4-6 | 04-gloss (con el espejo), 06-pasada | 28,5 | |
 | 3 | 7-10 | 07-beneficios, 08-vuelve, 09-marca, 10-cierre | 43,4 | |

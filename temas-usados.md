@@ -14,3 +14,5 @@ Los temas que ya tienen video, uno por línea (fecha · tema · carpeta en salid
 - ¿Cómo se inventó el espejo? (día 10 del calendario de diciembre, pedido desde el Portal Innata) — 2026-12-03
 - En el concierto: miles de personas a oscuras, y ella se retoca sin perderse la canción (día 17 del calendario de diciembre, pedido desde el Portal Innata) — 2026-12-16
 - ¿Por qué el flash «borra» el labial mate pero hace brillar el gloss? (día 12 del calendario de diciembre, pedido desde el Portal Innata) — 2026-12-16
+- La cita a media luz: antes de que él vuelva a la mesa (día 19 del calendario de diciembre, pedido desde el Portal Innata) — 2026-12-16
+- Inocentada: le apagaron la luz del baño… y ella ni se enteró (día 28 del calendario de diciembre, pedido desde el Portal Innata) — 2026-12-16

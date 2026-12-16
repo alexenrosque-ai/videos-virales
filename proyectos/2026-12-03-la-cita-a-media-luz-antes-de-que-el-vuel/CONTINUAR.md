@@ -22,9 +22,9 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
   - [x] escena 1: la cita, la vela, el baño lejos y la cuchara (frases 1-3, hasta 15,9 s), v1 aprobada
   - [x] escena 2: el gloss, la luz, el espejo y la pasada (frases 4-6, hasta 28,5 s), v1 aprobada
   - [x] escena 3: beneficios, él vuelve, la marca y el cierre (frases 7-10, hasta 43,4 s), v1 aprobada
-- [ ] 6. El sonido y el video entero (final 60 fps, flyer = portada 3, descripciones): subido al portal, esperando aprobación. (mientras lo mira: la
+- [x] 6. El sonido y el video entero (final 60 fps, flyer = portada 3, descripciones): aprobado. (mientras lo mira: la
       miniatura y las descripciones)
-- [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
+- [x] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
       propuesto
 
 ## Para seguir en un chat nuevo

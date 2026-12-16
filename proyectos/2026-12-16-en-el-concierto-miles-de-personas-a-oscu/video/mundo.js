@@ -67,7 +67,7 @@ export function escenario(g, t, al = 1, y = 520) {
   g.fillStyle = bg; g.fillRect(-800, -800, 2680, 3520);
   g.save(); g.globalCompositeOperation = "lighter";
   const rg = g.createRadialGradient(540, y, 40, 540, y, 900); rg.addColorStop(0, `rgba(200,110,255,${0.5 * al})`); rg.addColorStop(0.4, `rgba(255,70,170,${0.18 * al})`); rg.addColorStop(1, "rgba(120,40,200,0)");
-  g.fillStyle = rg; g.fillRect(-800, y - 900, 2680, 1800);
+  g.fillStyle = rg; g.fillRect(-800, -800, 2680, 3520);
   for (let i = 0; i < 9; i++) { const x = 140 + i * 100, b = 0.5 + 0.5 * Math.sin(t * 6 + i * 1.3); g.fillStyle = `rgba(255,240,255,${(0.5 + 0.5 * b) * al})`; g.beginPath(); g.arc(x, y - 120, 9, 0, Math.PI * 1.98); g.fill(); k.brillo(g, x, y - 120, 90, "255,200,255", 0.4 * b * al); }
   g.restore();
 }

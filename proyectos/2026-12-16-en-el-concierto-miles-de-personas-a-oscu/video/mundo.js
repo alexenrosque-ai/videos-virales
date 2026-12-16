@@ -81,3 +81,21 @@ export function multitud(g, t, { y0 = 700, luz = 1, desde = 0, hasta = GENTE.len
 }
 export const filaY = (f, y0 = 700) => y0 + f * (60 + f * 22);
 export const filaS = (f) => 0.28 + f * 0.17;
+
+// el fondo dorado de la marca, con motas de luz que suben
+const azD = azar(31);
+const MOTAS = Array.from({ length: 46 }, () => ({ x: azD() * 1080, y: azD() * 1920, r: 3 + azD() * 7, f: azD() * 6, v: 20 + azD() * 40 }));
+export function fondoDorado(g, t, luz = 0) {
+  const bg = g.createLinearGradient(0, 0, 0, 1920);
+  bg.addColorStop(0, "#3a2016"); bg.addColorStop(0.45, "#a87a4c"); bg.addColorStop(0.75, "#e9cfa6"); bg.addColorStop(1, "#7a5232");
+  g.fillStyle = bg; g.fillRect(0, 0, 1080, 1920);
+  const rg = g.createRadialGradient(540, 1150, 50, 540, 1150, 900);
+  rg.addColorStop(0, `rgba(255,${Math.round(mez(236, 200, luz))},${Math.round(mez(200, 225, luz))},${0.55 + 0.25 * luz})`); rg.addColorStop(1, "rgba(255,230,200,0)");
+  g.fillStyle = rg; g.fillRect(0, 0, 1080, 1920);
+  g.save(); g.globalCompositeOperation = "lighter";
+  for (const m of MOTAS) { const y = ((m.y - t * m.v) % 1920 + 1920) % 1920; g.fillStyle = `rgba(255,214,140,${0.18 + 0.25 * Math.max(0, Math.sin(t * 2 + m.f))})`; g.beginPath(); g.arc(m.x, y, m.r, 0, Math.PI * 1.98); g.fill(); }
+  g.restore();
+  const vg = g.createRadialGradient(540, 1100, 500, 540, 1100, 1300); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(30,12,6,0.55)");
+  g.fillStyle = vg; g.fillRect(0, 0, 1080, 1920);
+}
+

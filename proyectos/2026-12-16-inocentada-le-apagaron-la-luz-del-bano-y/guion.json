@@ -1,0 +1,20 @@
+{
+  "titulo": "Inocentada: le apagaron la luz del baño… y ella ni se enteró",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "voz": {
+    "id": "86V9x9hrQds83qf7zaGn"
+  },
+  "frases": [
+    { "texto": "Día de los Inocentes: le apagaron la luz del baño para hacerle la broma… y ella ni se enteró.", "clave": "Inocentes", "hook": true },
+    { "texto": "Sus amigas esperaban un grito al otro lado de la puerta.", "clave": "grito", "hook": true },
+    { "texto": "Pero adentro, a oscuras, ella ya estaba sacando su lip gloss de Innata.", "clave": "oscuras" },
+    { "texto": "Lo abre, y la tapa se enciende: una luz justo para sus labios.", "clave": "enciende" },
+    { "texto": "Y a lo largo del envase, un espejo. Una pasada, y lista.", "clave": "espejo" },
+    { "texto": "Y además los hidrata, dura toda la fiesta y les da volumen.", "clave": "fiesta" },
+    { "texto": "Sale del baño, y las que se quedan con la boca abierta son ellas.", "clave": "ellas" },
+    { "texto": "La inocentada se les devolvió.", "clave": "devolvió" },
+    { "texto": "El lip gloss de Innata: el brillo con el que naciste.", "clave": "naciste" },
+    { "texto": "Envíaselo a tu amiga que siempre te hace las bromas.", "clave": "bromas" }
+  ]
+}

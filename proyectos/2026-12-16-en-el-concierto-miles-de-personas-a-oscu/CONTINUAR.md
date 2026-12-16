@@ -18,7 +18,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 - [x] 2. El guion → guion.json (v1 subido al portal), **aprobado por el creador**
 - [x] 3. La voz (una sola vez, con el guion cerrado)
 - [x] 4. El plan → plan.md, con sus escenas
-- [ ] 5. Escena por escena (cada una, su borrador aprobado)
+- [x] 5. Escena por escena (cada una, su borrador aprobado)
 - [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
 - [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
@@ -31,4 +31,5 @@ Abre una conversación nueva en la carpeta Revenue Virales y escribe: **«contin
 ## Escenas
 - Escena 1 (el hook): v1 aprobada.
 - Escena 2 (el gloss, la luz, el espejo, la pasada): v1 aprobada.
-- Escena 3 (beneficios, pantalla gigante, marca, cierre): v1 subida al portal, esperando revisión.
+- Escena 3 (beneficios, pantalla gigante, marca, cierre): v1 aprobada.
+- Video entero (sonido, final 60 fps, flyer = portada 2, descripciones): subido al portal, esperando aprobación.

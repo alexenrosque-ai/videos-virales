@@ -13,3 +13,4 @@ Los temas que ya tienen video, uno por línea (fecha · tema · carpeta en salid
 - Te mintieron: lamerte los labios no los hidrata, los reseca más (día 9 del calendario de diciembre, pedido desde el Portal Innata) — 2026-12-03
 - ¿Cómo se inventó el espejo? (día 10 del calendario de diciembre, pedido desde el Portal Innata) — 2026-12-03
 - En el concierto: miles de personas a oscuras, y ella se retoca sin perderse la canción (día 17 del calendario de diciembre, pedido desde el Portal Innata) — 2026-12-16
+- ¿Por qué el flash «borra» el labial mate pero hace brillar el gloss? (día 12 del calendario de diciembre, pedido desde el Portal Innata) — 2026-12-16

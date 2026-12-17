@@ -1,4 +1,209 @@
-// Lo que comparten los planos de este vídeo: el mismo objeto, el mismo cielo, la misma cámara. Si algo sale en más
-// de un plano, se hace aquí una vez, para que sea siempre la misma cosa, del mismo tamaño.
+// Lo que comparten los planos: el velo, la marca, el pasillo de la fiesta, la puerta del baño, el interruptor, el baño a oscuras y el fondo dorado.
 import * as k from "#kit";
-import { v } from "#voz";
+import { loadImage } from "@napi-rs/canvas";
+import { fileURLToPath } from "node:url";
+
+const { mez, azar } = k;
+
+export function velo(g, al = 0.45) {
+  if (al <= 0.01) return;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+  const gr = g.createLinearGradient(0, 220, 0, 620);
+  gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(0.3, `rgba(8,3,12,${al})`); gr.addColorStop(0.7, `rgba(8,3,12,${al})`); gr.addColorStop(1, "rgba(0,0,0,0)");
+  g.fillStyle = gr; g.fillRect(0, 220, 1080, 400); g.restore();
+}
+const LOGO = await loadImage(fileURLToPath(new URL("./marca-innata.svg", import.meta.url)));
+const REC = { x: 262, y: 458, w: 556, h: 162 };
+export function marca(g, al = 0.32) {
+  const w = 260, h = (w * REC.h) / REC.w, x = 540 - w / 2, y = 1490;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = al; g.globalCompositeOperation = "source-over";
+  g.shadowColor = "rgba(0,0,0,0.35)"; g.shadowBlur = 6; g.drawImage(LOGO, REC.x, REC.y, REC.w, REC.h, x, y, w, h); g.restore();
+}
+export { LOGO, REC };
+// la pista: fondo oscuro con haces de neón que barren y manchas de luz
+export const NEON = ["255,60,170", "170,80,255", "60,200,255", "255,140,60"];
+export function pista(g, t, al = 1) {
+  const bg = g.createLinearGradient(0, 0, 0, 1920); bg.addColorStop(0, "#14061e"); bg.addColorStop(1, "#06020a");
+  g.fillStyle = bg; g.fillRect(-600, -600, 2280, 3120);
+  g.save(); g.globalCompositeOperation = "lighter";
+  for (let i = 0; i < 18; i++) { const c = NEON[i % 4]; g.fillStyle = `rgba(${c},${(0.12 + 0.08 * Math.sin(t * 3 + i)) * al})`; g.beginPath(); g.arc((i * 173) % 1300 - 100, 300 + ((i * 271) % 1300), 40 + (i % 5) * 18, 0, Math.PI * 1.98); g.fill(); }
+  g.restore();
+}
+export function haces(g, t, al = 1) {
+  if (al <= 0.01) return;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "lighter";
+  for (let i = 0; i < 6; i++) {
+    const hx = 90 + i * 180, a = Math.sin(t * (0.9 + i * 0.13) + i) * 0.6, L = 2300, c = NEON[i % 4];
+    const gr = g.createLinearGradient(hx, 0, hx + Math.sin(a) * L, Math.cos(a) * L); gr.addColorStop(0, `rgba(${c},${0.4 * al})`); gr.addColorStop(1, `rgba(${c},0)`);
+    g.fillStyle = gr; g.beginPath(); g.moveTo(hx, -20); g.lineTo(hx + Math.sin(a - 0.12) * L, Math.cos(a - 0.12) * L); g.lineTo(hx + Math.sin(a + 0.12) * L, Math.cos(a + 0.12) * L); g.closePath(); g.fill();
+  }
+  g.restore();
+}
+
+
+// La multitud del concierto: filas de siluetas (cabeza y hombros) de lejos a cerca, algunas con el brazo arriba y la
+// luz del celular. y0: la fila de más lejos; filas hacia abajo, cada una más grande. luz (0..1): el contraluz del escenario.
+const azP = azar(77);
+
+// el fondo dorado de la marca, con motas de luz que suben
+const azD = azar(31);
+const MOTAS = Array.from({ length: 46 }, () => ({ x: azD() * 1080, y: azD() * 1920, r: 3 + azD() * 7, f: azD() * 6, v: 20 + azD() * 40 }));
+export function fondoDorado(g, t, luz = 0) {
+  const bg = g.createLinearGradient(0, 0, 0, 1920);
+  bg.addColorStop(0, "#3a2016"); bg.addColorStop(0.45, "#a87a4c"); bg.addColorStop(0.75, "#e9cfa6"); bg.addColorStop(1, "#7a5232");
+  g.fillStyle = bg; g.fillRect(0, 0, 1080, 1920);
+  const rg = g.createRadialGradient(540, 1150, 50, 540, 1150, 900);
+  rg.addColorStop(0, `rgba(255,${Math.round(mez(236, 200, luz))},${Math.round(mez(200, 225, luz))},${0.55 + 0.25 * luz})`); rg.addColorStop(1, "rgba(255,230,200,0)");
+  g.fillStyle = rg; g.fillRect(0, 0, 1080, 1920);
+  g.save(); g.globalCompositeOperation = "lighter";
+  for (const m of MOTAS) { const y = ((m.y - t * m.v) % 1920 + 1920) % 1920; g.fillStyle = `rgba(255,214,140,${0.18 + 0.25 * Math.max(0, Math.sin(t * 2 + m.f))})`; g.beginPath(); g.arc(m.x, y, m.r, 0, Math.PI * 1.98); g.fill(); }
+  g.restore();
+  const vg = g.createRadialGradient(540, 1100, 500, 540, 1100, 1300); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(30,12,6,0.55)");
+  g.fillStyle = vg; g.fillRect(0, 0, 1080, 1920);
+}
+
+
+// El pasillo de la fiesta: pared violeta oscura con una guirnalda de bombillitas que titilan. luz (0..1): la luz del pasillo.
+const azF = azar(41);
+const BOMBILLAS = Array.from({ length: 16 }, (_, i) => ({ x: -40 + i * 76, c: NEON[i % 4], f: azF() * 6 }));
+export function pasillo(g, t, luz = 1) {
+  const bg = g.createLinearGradient(0, 0, 0, 1920); bg.addColorStop(0, "#2a1736"); bg.addColorStop(0.7, "#1a0d22"); bg.addColorStop(1, "#0c0610");
+  g.fillStyle = bg; g.fillRect(-600, -600, 2280, 3120);
+  // el zócalo y el piso
+  g.fillStyle = "#120a16"; g.fillRect(-600, 1640, 2280, 1000);
+  g.fillStyle = "rgba(255,200,240,0.08)"; g.fillRect(-600, 1636, 2280, 6);
+  // la guirnalda
+  g.strokeStyle = "rgba(20,10,20,0.9)"; g.lineWidth = 4; g.beginPath(); g.moveTo(-60, 420);
+  for (const b of BOMBILLAS) g.lineTo(b.x, 440 + 40 * Math.sin(b.x * 0.008)); g.stroke();
+  g.save(); g.globalCompositeOperation = "lighter";
+  for (const b of BOMBILLAS) { const y = 452 + 40 * Math.sin(b.x * 0.008), on = (0.55 + 0.45 * Math.sin(t * 3 + b.f)) * luz; g.fillStyle = `rgba(${b.c},${0.9 * on})`; g.beginPath(); g.ellipse(b.x, y, 10, 14, 0, 0, Math.PI * 1.98); g.fill(); k.brillo(g, b.x, y, 90, b.c, 0.5 * on); }
+  g.restore();
+}
+
+// La puerta del baño: marco, hoja, manija y la rendija de abajo. (x, y): el centro de la hoja; dentro: "r,g,b" de la luz
+// de adentro y dAl (0..1) cuánta se escapa por la rendija y el marco.
+export const PW = 440, PH = 1040;
+export function puerta(g, x, y, dentro = "255,240,200", dAl = 1) {
+  const x0 = x - PW / 2, y0 = y - PH / 2;
+  g.fillStyle = "#3b2633"; g.fillRect(x0 - 34, y0 - 34, PW + 68, PH + 34);
+  // la luz que se escapa por el marco y la rendija
+  if (dAl > 0.01) {
+    g.save(); g.globalCompositeOperation = "lighter";
+    g.fillStyle = `rgba(${dentro},${0.9 * dAl})`; g.fillRect(x0 - 4, y0 + PH - 10, PW + 8, 12);
+    const rg = g.createLinearGradient(0, y0 + PH, 0, y0 + PH + 260); rg.addColorStop(0, `rgba(${dentro},${0.45 * dAl})`); rg.addColorStop(1, `rgba(${dentro},0)`);
+    g.fillStyle = rg; g.beginPath(); g.moveTo(x0, y0 + PH); g.lineTo(x0 + PW, y0 + PH); g.lineTo(x0 + PW + 160, y0 + PH + 260); g.lineTo(x0 - 160, y0 + PH + 260); g.closePath(); g.fill();
+    g.fillStyle = `rgba(${dentro},${0.35 * dAl})`; g.fillRect(x0 - 6, y0 - 6, 6, PH); g.fillRect(x0 + PW, y0 - 6, 6, PH);
+    g.restore();
+  }
+  const pg = g.createLinearGradient(x0, 0, x0 + PW, 0); pg.addColorStop(0, "#5c3a4a"); pg.addColorStop(0.5, "#6e4658"); pg.addColorStop(1, "#4e3040");
+  g.fillStyle = pg; g.fillRect(x0, y0, PW, PH - 8);
+  g.strokeStyle = "rgba(0,0,0,0.25)"; g.lineWidth = 6;
+  for (const [a, b, c, d] of [[40, 50, PW - 80, 400], [40, 520, PW - 80, 440]]) g.strokeRect(x0 + a, y0 + b, c, d);
+  // la manija y el letrero
+  g.fillStyle = "#d8c08a"; g.beginPath(); g.arc(x0 + PW - 60, y, 18, 0, Math.PI * 1.98); g.fill(); k.redondo(g, x0 + PW - 110, y - 8, 60, 16, 8); g.fill();
+  g.fillStyle = "#f1e6d6"; k.redondo(g, x - 90, y0 + 120, 180, 70, 14); g.fill();
+  g.fillStyle = "#3b2633"; g.font = "800 40px Figtree"; g.textAlign = "center"; g.fillText("BAÑO", x, y0 + 170); g.textAlign = "left";
+}
+
+// El interruptor de la luz: placa y tecla. on (0..1): 1 arriba (encendida), 0 abajo.
+export function interruptor(g, x, y, on = 1) {
+  g.fillStyle = "#efe6da"; k.redondo(g, x - 55, y - 85, 110, 170, 16); g.fill();
+  g.strokeStyle = "rgba(0,0,0,0.2)"; g.lineWidth = 3; g.stroke();
+  g.fillStyle = "#d9cfc2"; k.redondo(g, x - 26, y - 50, 52, 100, 10); g.fill();
+  g.fillStyle = "#fffaf2"; k.redondo(g, x - 24, mez(y + 4, y - 48, on), 48, 44, 9); g.fill();
+}
+
+// Una mano con el índice estirado (silueta suave), apuntando hacia arriba; ang: el giro.
+export function mano(g, x, y, s = 1, ang = 0) {
+  g.save(); g.translate(x, y); g.rotate(ang); g.scale(s, s);
+  g.fillStyle = "#e3a888"; g.strokeStyle = "rgba(120,60,40,0.4)"; g.lineWidth = 3;
+  k.redondo(g, -22, -170, 44, 150, 22); g.fill(); g.stroke();          // el índice
+  k.redondo(g, -70, -40, 140, 150, 50); g.fill(); g.stroke();          // el puño
+  k.redondo(g, -55, 90, 110, 300, 40); g.fill();                      // el brazo
+  g.fillStyle = "#c7425f"; k.redondo(g, -62, 160, 124, 240, 30); g.fill(); // la manga
+  g.restore();
+}
+
+// Adentro del baño, a oscuras: azulejos apenas visibles. luz (0..1): cuánto se ve (la luz rosa del gloss).
+export function banio(g, t, luz = 0) {
+  g.fillStyle = "#07050a"; g.fillRect(-600, -600, 2280, 3120);
+  g.strokeStyle = `rgba(160,130,170,${0.06 + 0.12 * luz})`; g.lineWidth = 3;
+  for (let x = -600; x < 1700; x += 120) { g.beginPath(); g.moveTo(x, -600); g.lineTo(x, 2600); g.stroke(); }
+  for (let y = -600; y < 2600; y += 120) { g.beginPath(); g.moveTo(-600, y); g.lineTo(1700, y); g.stroke(); }
+}
+
+// La sala de la novena: pared cálida a media luz, la guirnalda de luces de colores y el pesebre en su mesita, con la
+// estrella encima. (px, py): el centro del pesebre; luz (0..1): cuánto se ve la sala.
+const NAVIDAD = ["255,70,60", "80,220,110", "255,200,80", "90,150,255"];
+const azN = azar(53);
+const LUCES = Array.from({ length: 18 }, (_, i) => ({ x: -60 + i * 72, c: NAVIDAD[i % 4], f: azN() * 6 }));
+export function sala(g, t, luz = 1, px = 540, py = 820) {
+  const bg = g.createLinearGradient(0, 0, 0, 1920); bg.addColorStop(0, "#3a1a16"); bg.addColorStop(0.6, "#25100e"); bg.addColorStop(1, "#120706");
+  g.fillStyle = bg; g.fillRect(-600, -600, 2280, 3120);
+  const cal = g.createRadialGradient(px, py, 60, px, py, 900); cal.addColorStop(0, `rgba(255,170,90,${0.35 * luz})`); cal.addColorStop(1, "rgba(255,150,80,0)");
+  g.fillStyle = cal; g.fillRect(-600, -600, 2280, 3120);
+  // la guirnalda de luces de colores
+  g.strokeStyle = "rgba(20,40,20,0.9)"; g.lineWidth = 4; g.beginPath(); g.moveTo(-80, 330);
+  for (const b of LUCES) g.lineTo(b.x, 350 + 46 * Math.sin(b.x * 0.009)); g.stroke();
+  g.save(); g.globalCompositeOperation = "lighter";
+  for (const b of LUCES) { const y = 362 + 46 * Math.sin(b.x * 0.009), on = (0.55 + 0.45 * Math.sin(t * 3 + b.f)) * luz; g.fillStyle = `rgba(${b.c},${0.95 * on})`; g.beginPath(); g.ellipse(b.x, y, 10, 15, 0, 0, Math.PI * 1.98); g.fill(); k.brillo(g, b.x, y, 80, b.c, 0.5 * on); }
+  g.restore();
+  pesebre(g, t, px, py, 1, luz);
+}
+// El pesebre: la mesita con musgo, el portal de madera con su techo, el niño en la cuna de paja, María y José y la
+// estrella arriba.
+export function pesebre(g, t, x, y, s = 1, luz = 1) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  // la mesa y el musgo
+  g.fillStyle = "#4a2a18"; g.fillRect(-360, 150, 720, 40); g.fillRect(-330, 190, 26, 260); g.fillRect(304, 190, 26, 260);
+  g.fillStyle = "#3f5a2a"; g.beginPath(); g.ellipse(0, 150, 380, 34, 0, Math.PI, Math.PI * 2); g.fill();
+  // el portal: dos postes y el techo
+  g.fillStyle = "#6b4426"; g.fillRect(-210, -150, 26, 300); g.fillRect(184, -150, 26, 300);
+  g.fillStyle = "#7d522e"; g.beginPath(); g.moveTo(-260, -140); g.lineTo(0, -290); g.lineTo(260, -140); g.lineTo(240, -120); g.lineTo(0, -255); g.lineTo(-240, -120); g.closePath(); g.fill();
+  const adentro = g.createRadialGradient(0, 60, 10, 0, 60, 220); adentro.addColorStop(0, `rgba(255,200,120,${0.55 * luz})`); adentro.addColorStop(1, "rgba(255,180,100,0)");
+  g.fillStyle = adentro; g.fillRect(-190, -140, 380, 290);
+  // María (izquierda, manto azul) y José (derecha, manto café)
+  for (const [cx, manto, cabeza] of [[-110, "#3d5a9a", "#e9d2bd"], [110, "#7a5636", "#d8b496"]]) {
+    g.fillStyle = manto; g.beginPath(); g.moveTo(cx - 48, 140); g.quadraticCurveTo(cx - 40, 10, cx, -10); g.quadraticCurveTo(cx + 40, 10, cx + 48, 140); g.closePath(); g.fill();
+    g.fillStyle = cabeza; g.beginPath(); g.arc(cx, -30, 24, 0, Math.PI * 1.98); g.fill();
+    g.fillStyle = manto; g.beginPath(); g.arc(cx, -38, 28, Math.PI, Math.PI * 2); g.fill();
+  }
+  // la cuna de paja y el niño
+  g.fillStyle = "#c99a4c"; g.beginPath(); g.moveTo(-50, 100); g.lineTo(50, 100); g.lineTo(38, 140); g.lineTo(-38, 140); g.closePath(); g.fill();
+  g.fillStyle = "#f4ead8"; g.beginPath(); g.ellipse(0, 96, 34, 14, 0, 0, Math.PI * 1.98); g.fill();
+  g.fillStyle = "#e9c9a6"; g.beginPath(); g.arc(-22, 90, 12, 0, Math.PI * 1.98); g.fill();
+  // la estrella
+  const sy = -350, br = 0.7 + 0.3 * Math.sin(t * 2.5);
+  g.save(); g.globalCompositeOperation = "lighter"; k.brillo(g, 0, sy, 140, "255,220,140", 0.6 * br * luz); g.restore();
+  g.fillStyle = "#ffd977"; g.beginPath();
+  for (let i = 0; i < 10; i++) { const r = i % 2 ? 16 : 40, a = -Math.PI / 2 + (i * Math.PI) / 5; g.lineTo(Math.cos(a) * r, sy + Math.sin(a) * r); }
+  g.closePath(); g.fill();
+  g.restore();
+}
+
+// La mesa de la novena, en primer plano abajo: el borde de madera, el plato de buñuelos, la natilla y el librito de la
+// novena. y: el borde de la mesa.
+export function mesa(g, t, y = 1700) {
+  const mg = g.createLinearGradient(0, y, 0, y + 400); mg.addColorStop(0, "#7a4a26"); mg.addColorStop(0.08, "#5a3218"); mg.addColorStop(1, "#2a160a");
+  g.fillStyle = mg; g.fillRect(-600, y, 2280, 1200);
+  g.fillStyle = "rgba(255,220,170,0.25)"; g.fillRect(-600, y, 2280, 5);
+  // el mantel navideño (rojo, con su franja)
+  g.fillStyle = "#8e1f22"; g.fillRect(-600, y + 12, 2280, 260); g.fillStyle = "#e9d7a6"; g.fillRect(-600, y + 40, 2280, 10);
+  // el plato de buñuelos (izquierda)
+  g.fillStyle = "#f2ede4"; g.beginPath(); g.ellipse(250, y + 70, 190, 52, 0, 0, Math.PI * 1.98); g.fill();
+  for (const [bx, by, r] of [[180, y + 40, 40], [260, y + 30, 42], [330, y + 48, 38], [215, y + 72, 40], [300, y + 78, 40], [250, y + 5, 36]]) {
+    const bg = g.createRadialGradient(bx - r * 0.35, by - r * 0.4, 2, bx, by, r); bg.addColorStop(0, "#f5c66a"); bg.addColorStop(0.7, "#c9832c"); bg.addColorStop(1, "#8a5016");
+    g.fillStyle = bg; g.beginPath(); g.arc(bx, by, r, 0, Math.PI * 1.98); g.fill();
+  }
+  // la natilla (derecha): cuadritos en su plato
+  g.fillStyle = "#f2ede4"; g.beginPath(); g.ellipse(830, y + 70, 170, 46, 0, 0, Math.PI * 1.98); g.fill();
+  for (const [nx, ny] of [[760, y + 30], [830, y + 22], [900, y + 34], [795, y + 62], [870, y + 66]]) {
+    g.fillStyle = "#a8663a"; k.redondo(g, nx - 30, ny - 24, 60, 48, 8); g.fill();
+    g.fillStyle = "rgba(255,230,190,0.35)"; k.redondo(g, nx - 30, ny - 24, 60, 12, 6); g.fill();
+  }
+  // el librito de la novena (centro)
+  g.save(); g.translate(540, y + 120); g.rotate(-0.06);
+  g.fillStyle = "#1f4a7a"; k.redondo(g, -110, -40, 220, 120, 8); g.fill();
+  g.fillStyle = "#f3d98a"; g.font = "800 30px Figtree"; g.textAlign = "center"; g.fillText("NOVENA", 0, 18); g.textAlign = "left";
+  g.restore();
+}

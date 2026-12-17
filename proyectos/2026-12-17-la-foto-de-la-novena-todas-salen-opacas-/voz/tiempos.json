@@ -1,0 +1,1009 @@
+{
+  "firma": "d3be4c831901",
+  "duracion": 44.48,
+  "frases": [
+    {
+      "n": 1,
+      "texto": "La foto de grupo en la novena: todas salen opacas… menos ella.",
+      "clave": "opacas",
+      "inicio": 0,
+      "fin": 4.72
+    },
+    {
+      "n": 2,
+      "texto": "Justo antes de la foto, todas corren al baño a mirarse, y se arma la fila.",
+      "clave": "fila",
+      "inicio": 4.96,
+      "fin": 9.68
+    },
+    {
+      "n": 3,
+      "texto": "Ella ni se levanta: saca su lip gloss de Innata.",
+      "clave": "levanta",
+      "inicio": 9.72,
+      "fin": 13.04
+    },
+    {
+      "n": 4,
+      "texto": "Lo abre, y la tapa se enciende: una luz justo para sus labios.",
+      "clave": "enciende",
+      "inicio": 13.12,
+      "fin": 17.6
+    },
+    {
+      "n": 5,
+      "texto": "Y a lo largo del envase, un espejo. Una pasada, y lista.",
+      "clave": "espejo",
+      "inicio": 17.64,
+      "fin": 22.16
+    },
+    {
+      "n": 6,
+      "texto": "Y además los hidrata, dura toda la novena y les da volumen.",
+      "clave": "novena",
+      "inicio": 22.187,
+      "fin": 25.92
+    },
+    {
+      "n": 7,
+      "texto": "Llega el flash, y su gloss, liso como un espejo, se lo devuelve en un punto de luz.",
+      "clave": "flash",
+      "inicio": 26,
+      "fin": 31.52
+    },
+    {
+      "n": 8,
+      "texto": "Frente al pesebre, entre buñuelos y villancicos, la que brilla en la foto es ella.",
+      "clave": "brilla",
+      "inicio": 31.6,
+      "fin": 36.72
+    },
+    {
+      "n": 9,
+      "texto": "El lip gloss de Innata: el brillo con el que naciste.",
+      "clave": "naciste",
+      "inicio": 36.8,
+      "fin": 40
+    },
+    {
+      "n": 10,
+      "texto": "Envíaselo a tu amiga que siempre sale opaca en la foto de la novena.",
+      "clave": "opaca",
+      "inicio": 40.12,
+      "fin": 43.68
+    }
+  ],
+  "palabras": [
+    {
+      "texto": "La",
+      "inicio": 0,
+      "fin": 0.16,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "foto",
+      "inicio": 0.24,
+      "fin": 0.48,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 0.52,
+      "fin": 0.56,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "grupo",
+      "inicio": 0.64,
+      "fin": 0.88,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 0.92,
+      "fin": 0.96,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 1.04,
+      "fin": 1.08,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "novena:",
+      "inicio": 1.12,
+      "fin": 1.92,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "todas",
+      "inicio": 2.04,
+      "fin": 2.32,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "salen",
+      "inicio": 2.4,
+      "fin": 2.64,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "opacas…",
+      "inicio": 2.76,
+      "fin": 3.76,
+      "frase": 1,
+      "clave": true
+    },
+    {
+      "texto": "menos",
+      "inicio": 3.88,
+      "fin": 4.16,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "ella.",
+      "inicio": 4.32,
+      "fin": 4.72,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "Justo",
+      "inicio": 4.96,
+      "fin": 5.28,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "antes",
+      "inicio": 5.4,
+      "fin": 5.52,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 5.56,
+      "fin": 5.6,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 5.68,
+      "fin": 5.76,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "foto,",
+      "inicio": 5.84,
+      "fin": 6.32,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "todas",
+      "inicio": 6.4,
+      "fin": 6.72,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "corren",
+      "inicio": 6.8,
+      "fin": 6.96,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "al",
+      "inicio": 7.04,
+      "fin": 7.12,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "baño",
+      "inicio": 7.2,
+      "fin": 7.36,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "a",
+      "inicio": 7.4,
+      "fin": 7.44,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "mirarse,",
+      "inicio": 7.48,
+      "fin": 8.08,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 8.16,
+      "fin": 8.24,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 8.32,
+      "fin": 8.48,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "arma",
+      "inicio": 8.64,
+      "fin": 8.8,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 8.84,
+      "fin": 8.88,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "fila.",
+      "inicio": 9.04,
+      "fin": 9.68,
+      "frase": 2,
+      "clave": true
+    },
+    {
+      "texto": "Ella",
+      "inicio": 9.72,
+      "fin": 10,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "ni",
+      "inicio": 10.16,
+      "fin": 10.24,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 10.32,
+      "fin": 10.4,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "levanta:",
+      "inicio": 10.48,
+      "fin": 11.2,
+      "frase": 3,
+      "clave": true
+    },
+    {
+      "texto": "saca",
+      "inicio": 11.24,
+      "fin": 11.44,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "su",
+      "inicio": 11.52,
+      "fin": 11.6,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "lip",
+      "inicio": 11.68,
+      "fin": 11.84,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "gloss",
+      "inicio": 11.92,
+      "fin": 12.16,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 12.2,
+      "fin": 12.24,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "Innata.",
+      "inicio": 12.32,
+      "fin": 13.04,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "Lo",
+      "inicio": 13.12,
+      "fin": 13.2,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "abre,",
+      "inicio": 13.28,
+      "fin": 13.76,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 13.8,
+      "fin": 13.84,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 13.88,
+      "fin": 13.92,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "tapa",
+      "inicio": 14.08,
+      "fin": 14.32,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 14.36,
+      "fin": 14.4,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "enciende:",
+      "inicio": 14.48,
+      "fin": 15.36,
+      "frase": 4,
+      "clave": true
+    },
+    {
+      "texto": "una",
+      "inicio": 15.48,
+      "fin": 15.6,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "luz",
+      "inicio": 15.64,
+      "fin": 15.84,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "justo",
+      "inicio": 16,
+      "fin": 16.4,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "para",
+      "inicio": 16.48,
+      "fin": 16.64,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "sus",
+      "inicio": 16.72,
+      "fin": 16.88,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "labios.",
+      "inicio": 17,
+      "fin": 17.6,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "Y",
+      "inicio": 17.64,
+      "fin": 17.68,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "a",
+      "inicio": 17.707,
+      "fin": 17.733,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "lo",
+      "inicio": 17.76,
+      "fin": 17.84,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "largo",
+      "inicio": 17.92,
+      "fin": 18.16,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "del",
+      "inicio": 18.24,
+      "fin": 18.32,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "envase,",
+      "inicio": 18.44,
+      "fin": 19.04,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "un",
+      "inicio": 19.12,
+      "fin": 19.2,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "espejo.",
+      "inicio": 19.28,
+      "fin": 20,
+      "frase": 5,
+      "clave": true
+    },
+    {
+      "texto": "Una",
+      "inicio": 20.12,
+      "fin": 20.24,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "pasada,",
+      "inicio": 20.4,
+      "fin": 21.2,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 21.36,
+      "fin": 21.44,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "lista.",
+      "inicio": 21.64,
+      "fin": 22.16,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "Y",
+      "inicio": 22.187,
+      "fin": 22.213,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "además",
+      "inicio": 22.24,
+      "fin": 22.56,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "los",
+      "inicio": 22.64,
+      "fin": 22.72,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "hidrata,",
+      "inicio": 22.8,
+      "fin": 23.44,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "dura",
+      "inicio": 23.48,
+      "fin": 23.76,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "toda",
+      "inicio": 23.84,
+      "fin": 24.08,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 24.12,
+      "fin": 24.16,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "novena",
+      "inicio": 24.24,
+      "fin": 24.64,
+      "frase": 6,
+      "clave": true
+    },
+    {
+      "texto": "y",
+      "inicio": 24.72,
+      "fin": 24.8,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "les",
+      "inicio": 24.88,
+      "fin": 24.96,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "da",
+      "inicio": 25.04,
+      "fin": 25.12,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "volumen.",
+      "inicio": 25.16,
+      "fin": 25.92,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "Llega",
+      "inicio": 26,
+      "fin": 26.2,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 26.24,
+      "fin": 26.32,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "flash,",
+      "inicio": 26.52,
+      "fin": 26.96,
+      "frase": 7,
+      "clave": true
+    },
+    {
+      "texto": "y",
+      "inicio": 27,
+      "fin": 27.04,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "su",
+      "inicio": 27.12,
+      "fin": 27.2,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "gloss,",
+      "inicio": 27.28,
+      "fin": 27.84,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "liso",
+      "inicio": 27.92,
+      "fin": 28.24,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "como",
+      "inicio": 28.32,
+      "fin": 28.48,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "un",
+      "inicio": 28.56,
+      "fin": 28.64,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "espejo,",
+      "inicio": 28.72,
+      "fin": 29.36,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 29.4,
+      "fin": 29.44,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "lo",
+      "inicio": 29.52,
+      "fin": 29.6,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "devuelve",
+      "inicio": 29.72,
+      "fin": 30.08,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 30.12,
+      "fin": 30.16,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "un",
+      "inicio": 30.24,
+      "fin": 30.4,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "punto",
+      "inicio": 30.507,
+      "fin": 30.72,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 30.76,
+      "fin": 30.8,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "luz.",
+      "inicio": 30.88,
+      "fin": 31.52,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "Frente",
+      "inicio": 31.6,
+      "fin": 31.76,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "al",
+      "inicio": 31.8,
+      "fin": 31.84,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "pesebre,",
+      "inicio": 31.92,
+      "fin": 32.56,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "entre",
+      "inicio": 32.72,
+      "fin": 32.88,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "buñuelos",
+      "inicio": 32.96,
+      "fin": 33.36,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 33.44,
+      "fin": 33.48,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "villancicos,",
+      "inicio": 33.52,
+      "fin": 34.4,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 34.48,
+      "fin": 34.56,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 34.64,
+      "fin": 34.72,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "brilla",
+      "inicio": 34.8,
+      "fin": 35.04,
+      "frase": 8,
+      "clave": true
+    },
+    {
+      "texto": "en",
+      "inicio": 35.08,
+      "fin": 35.12,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 35.2,
+      "fin": 35.28,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "foto",
+      "inicio": 35.36,
+      "fin": 35.68,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "es",
+      "inicio": 35.84,
+      "fin": 36.08,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "ella.",
+      "inicio": 36.2,
+      "fin": 36.72,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "El",
+      "inicio": 36.8,
+      "fin": 36.88,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "lip",
+      "inicio": 37,
+      "fin": 37.12,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "gloss",
+      "inicio": 37.16,
+      "fin": 37.36,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 37.4,
+      "fin": 37.44,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "Innata:",
+      "inicio": 37.52,
+      "fin": 38.24,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 38.28,
+      "fin": 38.32,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "brillo",
+      "inicio": 38.4,
+      "fin": 38.72,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "con",
+      "inicio": 38.8,
+      "fin": 38.88,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 38.96,
+      "fin": 39.04,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 39.08,
+      "fin": 39.12,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "naciste.",
+      "inicio": 39.2,
+      "fin": 40,
+      "frase": 9,
+      "clave": true
+    },
+    {
+      "texto": "Envíaselo",
+      "inicio": 40.12,
+      "fin": 40.56,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "a",
+      "inicio": 40.587,
+      "fin": 40.613,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "tu",
+      "inicio": 40.64,
+      "fin": 40.72,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "amiga",
+      "inicio": 40.8,
+      "fin": 41.04,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 41.12,
+      "fin": 41.2,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "siempre",
+      "inicio": 41.36,
+      "fin": 41.68,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "sale",
+      "inicio": 41.76,
+      "fin": 42,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "opaca",
+      "inicio": 42.08,
+      "fin": 42.32,
+      "frase": 10,
+      "clave": true
+    },
+    {
+      "texto": "en",
+      "inicio": 42.4,
+      "fin": 42.44,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 42.48,
+      "fin": 42.56,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "foto",
+      "inicio": 42.64,
+      "fin": 42.8,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 42.88,
+      "fin": 42.96,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 43,
+      "fin": 43.04,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "novena.",
+      "inicio": 43.12,
+      "fin": 43.68,
+      "frase": 10,
+      "clave": false
+    }
+  ]
+}

@@ -9,14 +9,14 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Aprobar el guion en el portal.
+- Revisar las escenas en el portal.
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
 - [x] 1. La idea y los datos → idea.md
-- [ ] 2. El guion → guion.json, **aprobado por el creador**
-- [ ] 3. La voz (una sola vez, con el guion cerrado)
-- [ ] 4. El plan → plan.md, con sus escenas
+- [x] 2. El guion → guion.json, **aprobado por el creador**
+- [x] 3. La voz (una sola vez, con el guion cerrado)
+- [x] 4. El plan → plan.md, con sus escenas
 - [ ] 5. Escena por escena (cada una, su borrador aprobado):
   - [ ] escena 1 (el hook)
 - [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
@@ -27,3 +27,6 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 ## Para seguir en un chat nuevo
 
 Abre una conversación nueva en la carpeta Revenue Virales y escribe: **«continúa el proyecto 2026-12-17-la-foto-de-la-novena-todas-salen-opacas-»**.
+
+## Escenas
+- Escena 1 (la foto opaca, la fila del baño): v1 subida al portal, esperando revisión.

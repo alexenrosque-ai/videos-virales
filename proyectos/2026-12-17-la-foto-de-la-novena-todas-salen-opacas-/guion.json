@@ -1,0 +1,20 @@
+{
+  "titulo": "La foto de la novena: todas salen opacas, menos ella",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "voz": {
+    "id": "86V9x9hrQds83qf7zaGn"
+  },
+  "frases": [
+    { "texto": "La foto de grupo en la novena: todas salen opacas… menos ella.", "clave": "opacas", "hook": true },
+    { "texto": "Justo antes de la foto, todas corren al baño a mirarse, y se arma la fila.", "clave": "fila", "hook": true },
+    { "texto": "Ella ni se levanta: saca su lip gloss de Innata.", "clave": "levanta" },
+    { "texto": "Lo abre, y la tapa se enciende: una luz justo para sus labios.", "clave": "enciende" },
+    { "texto": "Y a lo largo del envase, un espejo. Una pasada, y lista.", "clave": "espejo" },
+    { "texto": "Y además los hidrata, dura toda la novena y les da volumen.", "clave": "novena" },
+    { "texto": "Llega el flash, y su gloss, liso como un espejo, se lo devuelve en un punto de luz.", "clave": "flash" },
+    { "texto": "Frente al pesebre, entre buñuelos y villancicos, la que brilla en la foto es ella.", "clave": "brilla" },
+    { "texto": "El lip gloss de Innata: el brillo con el que naciste.", "clave": "naciste" },
+    { "texto": "Envíaselo a tu amiga que siempre sale opaca en la foto de la novena.", "clave": "opaca" }
+  ]
+}

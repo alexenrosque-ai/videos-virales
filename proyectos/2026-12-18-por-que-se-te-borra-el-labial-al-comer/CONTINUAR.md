@@ -21,9 +21,9 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
   - [x] escena 1 (el hook): frases 1-3, 0–12.08 s (aprobada)
   - [x] escena 2: frases 4-6, 12.08–27.16 s (03-grasa, 04-cada, 05-dura) (aprobada)
   - [x] escena 3: frases 7-10, 27.16–42.16 s, aprobada
-- [ ] 6. (final en el portal, esperando aprobación) El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
+- [x] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
-- [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
+- [x] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
       propuesto
 
 ## Para seguir en un chat nuevo

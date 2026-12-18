@@ -1,0 +1,52 @@
+{
+  "titulo": "Parte 3: la luz, el espejo y el brillo, juntos en una tapa",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "voz": {
+    "id": "86V9x9hrQds83qf7zaGn"
+  },
+  "frases": [
+    {
+      "texto": "Parte 3: la luz, el espejo y el brillo… juntos en una tapa.",
+      "clave": "tapa",
+      "hook": true
+    },
+    {
+      "texto": "Ya vimos que sin luz no hay color, y que un espejo te devuelve la luz entera.",
+      "clave": "espejo",
+      "hook": true
+    },
+    {
+      "texto": "Ahora mira el lip gloss de Innata: lo abres, y la tapa se enciende.",
+      "clave": "enciende"
+    },
+    {
+      "texto": "Esa luz cae justo en tus labios, y su color vuelve.",
+      "clave": "color"
+    },
+    {
+      "texto": "A lo largo del envase, el espejo te muestra tu boca entera.",
+      "clave": "boca"
+    },
+    {
+      "texto": "Y el gloss es liso, como otro espejo: te devuelve esa luz en un brillo.",
+      "clave": "liso"
+    },
+    {
+      "texto": "Y además hidrata, dura y da volumen.",
+      "clave": "volumen"
+    },
+    {
+      "texto": "Justo para la novena: te retocas donde estés, sin buscar luz.",
+      "clave": "novena"
+    },
+    {
+      "texto": "El lip gloss de Innata: el brillo con el que naciste.",
+      "clave": "naciste"
+    },
+    {
+      "texto": "Envíaselo a tu amiga que vio la parte 1 y la parte 2.",
+      "clave": "parte"
+    }
+  ]
+}

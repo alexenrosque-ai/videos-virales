@@ -30,4 +30,5 @@ Abre una conversación nueva en la carpeta Revenue Virales y escribe: **«contin
 
 ## Escenas
 - Escena 1 (la foto opaca, la fila del baño): v1 aprobada.
-- Escena 2 (ni se levanta, el gloss, la pasada, los beneficios): v1 subida al portal, esperando revisión.
+- Escena 2 (ni se levanta, el gloss, la pasada, los beneficios): v1 aprobada.
+- Escena 3 (el flash, la foto, la marca, el cierre): v1 subida al portal, esperando revisión.

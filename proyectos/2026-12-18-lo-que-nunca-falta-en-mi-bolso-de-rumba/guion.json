@@ -1,0 +1,48 @@
+{
+  "titulo": "Lo que nunca falta en mi bolso de rumba",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "voz": {
+    "id": "86V9x9hrQds83qf7zaGn"
+  },
+  "frases": [
+    {
+      "texto": "Lo que nunca falta en mi bolso de rumba.",
+      "clave": "rumba",
+      "hook": true
+    },
+    {
+      "texto": "La cédula, por si acaso.",
+      "clave": "cédula",
+      "hook": true
+    },
+    {
+      "texto": "Lo del taxi de vuelta.",
+      "clave": "taxi"
+    },
+    {
+      "texto": "El cargador, obvio.",
+      "clave": "cargador"
+    },
+    {
+      "texto": "Un chicle.",
+      "clave": "chicle"
+    },
+    {
+      "texto": "Y lo más importante…",
+      "clave": "importante"
+    },
+    {
+      "texto": "Mi lip gloss de Innata: se enciende la luz de la tapa, y con su espejo me retoco a oscuras.",
+      "clave": "enciende"
+    },
+    {
+      "texto": "El brillo con el que naciste.",
+      "clave": "naciste"
+    },
+    {
+      "texto": "Envíaselo a tu amiga que nunca encuentra nada en su bolso.",
+      "clave": "bolso"
+    }
+  ]
+}

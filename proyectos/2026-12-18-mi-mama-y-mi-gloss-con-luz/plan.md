@@ -16,5 +16,5 @@ Lo que el creador irá aprobando, una a una (de 8 a 20 s cada una; la primera es
 | Escena | Frases | Planos | Acaba en (s) | Aprobada |
 |---|---|---|---|---|
 | 1 (el hook) | 1-4 | 01-carro, 02-cartera, 03-llaves, 04-arroz | 11.08 | sí |
-| 2 | 5-7 | 05-contador, 06-labios, 07-demo | 21.44 | v1 en el portal |
-| 3 | 8-10 | | 33.84 | |
+| 2 | 5-7 | 05-contador, 06-labios, 07-demo | 21.44 | sí |
+| 3 | 8-10 | 08-quedo, 09-otro, 10-cierre | 33.84 | v1 en el portal |

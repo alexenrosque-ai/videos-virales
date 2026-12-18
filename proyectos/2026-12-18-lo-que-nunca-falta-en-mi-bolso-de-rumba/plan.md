@@ -17,4 +17,4 @@ Lo que el creador irá aprobando, una a una (de 8 a 20 s cada una; la primera es
 | Escena | Frases | Planos | Acaba en (s) | Aprobada |
 |---|---|---|---|---|
 | 1 (el hook) | 1–6 | 01-bolso | 10.72 | sí |
-| 2 | 7–9 | 02-gloss, 03-retoca, 04-cierre | 22.48 | pendiente (v1 en el portal) |
+| 2 | 7–9 | 02-gloss, 03-retoca, 04-cierre | 22.48 | sí |

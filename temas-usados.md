@@ -20,5 +20,5 @@ Los temas que ya tienen video, uno por línea (fecha · tema · carpeta en salid
 - ¿Por qué se te borra el labial al comer? (día 20 del calendario de diciembre, pedido desde el Portal Innata) — 2026-12-18
 - ¿Por qué en la rumba quedas con boca de payaso? (idea pedida desde el Portal Innata) — 2026-12-18
 - Mi mamá y mi gloss con luz (idea pedida desde el Portal Innata) — 2026-12-18
-- 2026-12-18 · Combo Glow, muy pronto (preventa: mantequilla corporal con brillos + lip gloss de Innata) · salida/2026-12-18-combo-glow-muy-pronto
-- 2026-12-18 · Lo que nunca falta en mi bolso de rumba · salida/2026-12-18-lo-que-nunca-falta-en-mi-bolso-de-rumba
+- Combo Glow, muy pronto (idea pedida desde el Portal Innata) — 2026-12-18
+- Lo que nunca falta en mi bolso de rumba (idea pedida desde el Portal Innata) — 2026-12-18

@@ -1,0 +1,319 @@
+{
+  "firma": "0f538747a9cc",
+  "proveedor": "elevenlabs",
+  "ajustes": {
+    "id": "86V9x9hrQds83qf7zaGn",
+    "modelo": "eleven_v4",
+    "estabilidad": 0.35,
+    "similitud": 0.7,
+    "estilo": 0,
+    "velocidad": 1
+  },
+  "palabras": [
+    {
+      "texto": "Llevamos",
+      "inicio": 0,
+      "fin": 0.56
+    },
+    {
+      "texto": "meses",
+      "inicio": 0.72,
+      "fin": 1.12
+    },
+    {
+      "texto": "trabajando",
+      "inicio": 1.16,
+      "fin": 1.6
+    },
+    {
+      "texto": "en",
+      "inicio": 1.68,
+      "fin": 1.76
+    },
+    {
+      "texto": "esto",
+      "inicio": 1.88,
+      "fin": 2
+    },
+    {
+      "texto": "para",
+      "inicio": 2.08,
+      "fin": 2.16
+    },
+    {
+      "texto": "ustedes.",
+      "inicio": 2.24,
+      "fin": 2.96
+    },
+    {
+      "texto": "Una",
+      "inicio": 3.12,
+      "fin": 3.28
+    },
+    {
+      "texto": "mantequilla",
+      "inicio": 3.36,
+      "fin": 3.76
+    },
+    {
+      "texto": "corporal",
+      "inicio": 3.84,
+      "fin": 4.24
+    },
+    {
+      "texto": "con",
+      "inicio": 4.32,
+      "fin": 4.48
+    },
+    {
+      "texto": "brillos,",
+      "inicio": 4.56,
+      "fin": 5.2
+    },
+    {
+      "texto": "para",
+      "inicio": 5.28,
+      "fin": 5.36
+    },
+    {
+      "texto": "que",
+      "inicio": 5.44,
+      "fin": 5.52
+    },
+    {
+      "texto": "tu",
+      "inicio": 5.6,
+      "fin": 5.68
+    },
+    {
+      "texto": "piel",
+      "inicio": 5.76,
+      "fin": 6
+    },
+    {
+      "texto": "brille",
+      "inicio": 6.16,
+      "fin": 6.48
+    },
+    {
+      "texto": "de",
+      "inicio": 6.52,
+      "fin": 6.56
+    },
+    {
+      "texto": "verdad.",
+      "inicio": 6.64,
+      "fin": 7.12
+    },
+    {
+      "texto": "Y",
+      "inicio": 7.36,
+      "fin": 7.44
+    },
+    {
+      "texto": "el",
+      "inicio": 7.48,
+      "fin": 7.52
+    },
+    {
+      "texto": "lip",
+      "inicio": 7.64,
+      "fin": 7.76
+    },
+    {
+      "texto": "gloss",
+      "inicio": 7.8,
+      "fin": 8
+    },
+    {
+      "texto": "de",
+      "inicio": 8.04,
+      "fin": 8.08
+    },
+    {
+      "texto": "Innata,",
+      "inicio": 8.12,
+      "fin": 8.72
+    },
+    {
+      "texto": "con",
+      "inicio": 8.8,
+      "fin": 8.88
+    },
+    {
+      "texto": "luz,",
+      "inicio": 8.96,
+      "fin": 9.44
+    },
+    {
+      "texto": "que",
+      "inicio": 9.52,
+      "fin": 9.6
+    },
+    {
+      "texto": "ya",
+      "inicio": 9.68,
+      "fin": 9.92
+    },
+    {
+      "texto": "aman.",
+      "inicio": 10.12,
+      "fin": 10.48
+    },
+    {
+      "texto": "Juntos,",
+      "inicio": 10.64,
+      "fin": 11.2
+    },
+    {
+      "texto": "en",
+      "inicio": 11.32,
+      "fin": 11.44
+    },
+    {
+      "texto": "un",
+      "inicio": 11.52,
+      "fin": 11.6
+    },
+    {
+      "texto": "solo",
+      "inicio": 11.64,
+      "fin": 11.84
+    },
+    {
+      "texto": "combo.",
+      "inicio": 11.92,
+      "fin": 12.56
+    },
+    {
+      "texto": "Se",
+      "inicio": 12.6,
+      "fin": 12.64
+    },
+    {
+      "texto": "llama",
+      "inicio": 12.72,
+      "fin": 12.96
+    },
+    {
+      "texto": "Combo",
+      "inicio": 13.12,
+      "fin": 13.44
+    },
+    {
+      "texto": "Glow,",
+      "inicio": 13.52,
+      "fin": 13.92
+    },
+    {
+      "texto": "y",
+      "inicio": 13.96,
+      "fin": 14
+    },
+    {
+      "texto": "muy",
+      "inicio": 14.16,
+      "fin": 14.32
+    },
+    {
+      "texto": "pronto",
+      "inicio": 14.4,
+      "fin": 14.72
+    },
+    {
+      "texto": "sale",
+      "inicio": 14.8,
+      "fin": 14.96
+    },
+    {
+      "texto": "en",
+      "inicio": 15,
+      "fin": 15.04
+    },
+    {
+      "texto": "preventa.",
+      "inicio": 15.12,
+      "fin": 15.84
+    },
+    {
+      "texto": "Las",
+      "inicio": 15.92,
+      "fin": 16
+    },
+    {
+      "texto": "primeras",
+      "inicio": 16.08,
+      "fin": 16.4
+    },
+    {
+      "texto": "en",
+      "inicio": 16.44,
+      "fin": 16.48
+    },
+    {
+      "texto": "apartarlo",
+      "inicio": 16.56,
+      "fin": 17.12
+    },
+    {
+      "texto": "tienen",
+      "inicio": 17.16,
+      "fin": 17.44
+    },
+    {
+      "texto": "precio",
+      "inicio": 17.52,
+      "fin": 17.76
+    },
+    {
+      "texto": "especial.",
+      "inicio": 17.84,
+      "fin": 18.44
+    },
+    {
+      "texto": "Comenta",
+      "inicio": 18.56,
+      "fin": 19.04
+    },
+    {
+      "texto": "«quiero»,",
+      "inicio": 19.2,
+      "fin": 19.68
+    },
+    {
+      "texto": "y",
+      "inicio": 19.72,
+      "fin": 19.76
+    },
+    {
+      "texto": "te",
+      "inicio": 19.8,
+      "fin": 19.84
+    },
+    {
+      "texto": "avisamos",
+      "inicio": 19.92,
+      "fin": 20.4
+    },
+    {
+      "texto": "antes",
+      "inicio": 20.56,
+      "fin": 20.88
+    },
+    {
+      "texto": "que",
+      "inicio": 20.92,
+      "fin": 20.96
+    },
+    {
+      "texto": "a",
+      "inicio": 21.04,
+      "fin": 21.08
+    },
+    {
+      "texto": "nadie.",
+      "inicio": 21.12,
+      "fin": 21.68
+    }
+  ]
+}

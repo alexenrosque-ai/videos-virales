@@ -1,0 +1,52 @@
+{
+  "titulo": "Expectativa vs realidad en el baño de la rumba",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "voz": {
+    "id": "86V9x9hrQds83qf7zaGn"
+  },
+  "frases": [
+    {
+      "texto": "Expectativa: el baño de la rumba parece de comercial.",
+      "clave": "Expectativa",
+      "hook": true
+    },
+    {
+      "texto": "Espejo con bombillos, y te retocas como modelo.",
+      "clave": "bombillos",
+      "hook": true
+    },
+    {
+      "texto": "Realidad: baño oscuro, y una fila afuera.",
+      "clave": "Realidad"
+    },
+    {
+      "texto": "Tu amiga te alumbra con el celular… y el gloss te queda torcido.",
+      "clave": "torcido"
+    },
+    {
+      "texto": "Y desde afuera: «¡apúrate, que hay fila!».",
+      "clave": "fila"
+    },
+    {
+      "texto": "Realidad con Innata: sacas tu lip gloss, lo abres, y se enciende la luz de la tapa.",
+      "clave": "luz"
+    },
+    {
+      "texto": "Con su espejo, quedas perfecta en dos segundos.",
+      "clave": "segundos"
+    },
+    {
+      "texto": "Y tu amiga: «¿y eso qué es?». «Mi gloss trae luz, amiga».",
+      "clave": "amiga"
+    },
+    {
+      "texto": "El lip gloss de Innata: el brillo con el que naciste.",
+      "clave": "naciste"
+    },
+    {
+      "texto": "Envíaselo a la amiga que siempre te alumbra con el celular.",
+      "clave": "celular"
+    }
+  ]
+}

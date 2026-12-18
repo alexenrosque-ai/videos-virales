@@ -1,0 +1,40 @@
+{
+  "titulo": "Combo Glow, muy pronto",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "voz": {
+    "id": "86V9x9hrQds83qf7zaGn"
+  },
+  "frases": [
+    {
+      "texto": "Llevamos meses trabajando en esto para ustedes.",
+      "clave": "meses",
+      "hook": true
+    },
+    {
+      "texto": "Una mantequilla corporal con brillos, para que tu piel brille de verdad.",
+      "clave": "brillos",
+      "hook": true
+    },
+    {
+      "texto": "Y el lip gloss de Innata, con luz, que ya aman.",
+      "clave": "luz"
+    },
+    {
+      "texto": "Juntos, en un solo combo.",
+      "clave": "combo"
+    },
+    {
+      "texto": "Se llama Combo Glow, y muy pronto sale en preventa.",
+      "clave": "preventa"
+    },
+    {
+      "texto": "Las primeras en apartarlo tienen precio especial.",
+      "clave": "especial"
+    },
+    {
+      "texto": "Comenta «quiero», y te avisamos antes que a nadie.",
+      "clave": "quiero"
+    }
+  ]
+}

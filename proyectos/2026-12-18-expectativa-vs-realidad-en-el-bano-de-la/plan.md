@@ -17,4 +17,4 @@ Lo que el creador irá aprobando, una a una (de 8 a 20 s cada una; la primera es
 | Escena | Frases | Planos | Acaba en (s) | Aprobada |
 |---|---|---|---|---|
 | 1 (el hook) | 1–5 | 01-split | 18.08 | sí |
-| 2 | 6–10 | 02-innata, 03-perfecta, 04-amiga, 05-selfie | 37.68 | pendiente (v1 en el portal) |
+| 2 | 6–10 | 02-innata, 03-perfecta, 04-amiga, 05-selfie | 37.68 | sí |

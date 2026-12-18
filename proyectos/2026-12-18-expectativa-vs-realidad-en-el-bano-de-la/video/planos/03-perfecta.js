@@ -21,7 +21,7 @@ export function dibuja(g, t) {
   const puntaX = chicaFrente(g, t, { cierra: pulso(t, Tsegundos, 0.06), gloss: ap });
   g.fillStyle = "rgba(10,4,16,0.4)"; g.fillRect(-200, -200, 1480, 2320);
   g.save(); g.globalCompositeOperation = "lighter";
-  const lx = ap > 0 ? puntaX : 560, hg = g.createRadialGradient(lx, 1320, 0, lx, 1320, 700); hg.addColorStop(0, "rgba(255,140,200,0.42)"); hg.addColorStop(1, "rgba(255,120,180,0)");
+  const ll0 = entra(tr(t, T0, Tquedas)), lx = ap > 0 ? puntaX : mez(950, 440, ll0), hg = g.createRadialGradient(lx, 1320, 0, lx, 1320, 700); hg.addColorStop(0, "rgba(255,140,200,0.42)"); hg.addColorStop(1, "rgba(255,120,180,0)");
   g.fillStyle = hg; g.fillRect(-200, 400, 1480, 1700); g.restore();
   const ll = entra(tr(t, T0, Tquedas)), sale = su(tr(t, Tperfecta + 0.3, Tfin));
   const bx = ap > 0 ? puntaX : mez(950, 440, ll), by = ap > 0 ? 1300 : mez(1750, 1300, ll);

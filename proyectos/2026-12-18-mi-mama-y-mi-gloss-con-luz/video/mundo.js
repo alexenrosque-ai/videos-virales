@@ -295,3 +295,101 @@ export function labialBarra(g, x, y, s = 1) {
   g.fillStyle = "rgba(255,255,255,0.25)"; g.fillRect(-35, -430, 14, 165);
   g.restore();
 }
+
+// ——— Mi mamá y mi gloss con luz ———
+import { chica } from "#piezas/chica-perfil.js";
+// la mamá: la chica de perfil (mira a la izquierda) con bata rosada y rulos de colores. x, y: el centro de la cabeza.
+export function mama(g, x, y, esc, o = {}) {
+  const H = 620 * esc;
+  // la bata
+  g.save(); g.translate(x, y);
+  const bg = g.createLinearGradient(-0.5 * H, 0, 0.5 * H, 0); bg.addColorStop(0, "#f3a7c4"); bg.addColorStop(1, "#c76f94");
+  g.fillStyle = bg; g.beginPath(); g.moveTo(-0.12 * H, 0.6 * H);
+  g.bezierCurveTo(-0.35 * H, 0.68 * H, -0.5 * H, 0.8 * H, -0.52 * H, 1.6 * H); g.lineTo(0.55 * H, 1.6 * H);
+  g.bezierCurveTo(0.55 * H, 0.85 * H, 0.4 * H, 0.66 * H, 0.18 * H, 0.6 * H); g.closePath(); g.fill();
+  g.fillStyle = "rgba(255,255,255,0.35)"; for (let i = 0; i < 9; i++) { g.beginPath(); g.arc((-0.4 + (i % 3) * 0.35) * H, (0.85 + Math.floor(i / 3) * 0.25) * H, 0.035 * H, 0, 7); g.fill(); }
+  g.strokeStyle = "#a84f76"; g.lineWidth = 0.02 * H; g.beginPath(); g.moveTo(-0.1 * H, 0.62 * H); g.lineTo(0.05 * H, 0.95 * H); g.lineTo(0.16 * H, 0.62 * H); g.stroke();
+  g.restore();
+  chica(g, x, y, esc, { pelo: 0.15, ...o });
+  // los rulos sobre la cabeza
+  const C = ["#7fc8f0", "#f7d26b", "#f08aa8", "#9be0b0", "#c4a3f0"];
+  g.save(); g.translate(x, y);
+  [[-0.1, -0.47], [0.06, -0.5], [0.2, -0.46], [0.31, -0.36], [0.36, -0.22]].forEach(([u, w], i) => {
+    g.save(); g.translate(u * H, w * H); g.rotate(-0.3 + i * 0.35);
+    g.fillStyle = C[i]; k.redondo(g, -0.09 * H, -0.045 * H, 0.18 * H, 0.09 * H, 0.04 * H); g.fill();
+    g.strokeStyle = "rgba(0,0,0,0.2)"; g.lineWidth = 0.006 * H; for (let j = -2; j <= 2; j++) { g.beginPath(); g.moveTo(j * 0.03 * H, -0.045 * H); g.lineTo(j * 0.03 * H, 0.045 * H); g.stroke(); }
+    g.restore();
+  });
+  g.restore();
+}
+// el garaje de noche
+export function garaje(g) {
+  const bg = g.createLinearGradient(0, 0, 0, 1920); bg.addColorStop(0, "#1b1a2a"); bg.addColorStop(1, "#0b0a12");
+  g.fillStyle = bg; g.fillRect(-1200, -1200, 3480, 4320);
+  g.fillStyle = "#25232f"; g.fillRect(-1200, 1450, 3480, 2000);
+}
+// el carro, de lado: x, y el centro de la carrocería; mira a la derecha
+export function carro(g, x, y, s = 1) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.fillStyle = "rgba(0,0,0,0.6)"; g.beginPath(); g.ellipse(0, 175, 560, 30, 0, 0, 7); g.fill();
+  const cg = g.createLinearGradient(0, -200, 0, 150); cg.addColorStop(0, "#d23a3a"); cg.addColorStop(1, "#7a1414");
+  g.fillStyle = cg; g.beginPath(); g.moveTo(-540, 120); g.lineTo(-540, 10); g.quadraticCurveTo(-530, -40, -440, -50);
+  g.lineTo(-250, -60); g.quadraticCurveTo(-170, -200, -60, -205); g.lineTo(170, -205); g.quadraticCurveTo(270, -200, 330, -60);
+  g.lineTo(480, -45); g.quadraticCurveTo(545, -35, 545, 30); g.lineTo(545, 120); g.closePath(); g.fill();
+  g.fillStyle = "#9fc3d8"; g.beginPath(); g.moveTo(-215, -65); g.quadraticCurveTo(-150, -180, -60, -182); g.lineTo(40, -182); g.lineTo(40, -65); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(65, -65); g.lineTo(65, -182); g.lineTo(165, -182); g.quadraticCurveTo(245, -175, 300, -65); g.closePath(); g.fill();
+  g.fillStyle = "#fff3b0"; g.beginPath(); g.ellipse(525, -10, 18, 26, 0, 0, 7); g.fill();
+  for (const wx of [-330, 330]) { g.fillStyle = "#151515"; g.beginPath(); g.arc(wx, 120, 88, 0, 7); g.fill(); g.fillStyle = "#9a9a9a"; g.beginPath(); g.arc(wx, 120, 40, 0, 7); g.fill(); }
+  g.restore();
+}
+// el haz de luz del gloss, de (x0,y0) hacia (x1,y1), con su ancho al final
+export function haz(g, x0, y0, x1, y1, ancho, al = 1) {
+  if (al <= 0.01) return;
+  const a = Math.atan2(y1 - y0, x1 - x0), nx = -Math.sin(a) * ancho / 2, ny = Math.cos(a) * ancho / 2;
+  g.save(); g.globalCompositeOperation = "lighter";
+  const hg = g.createLinearGradient(x0, y0, x1, y1); hg.addColorStop(0, `rgba(255,235,245,${0.55 * al})`); hg.addColorStop(1, "rgba(255,200,225,0)");
+  g.fillStyle = hg; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1 + nx, y1 + ny); g.lineTo(x1 - nx, y1 - ny); g.closePath(); g.fill();
+  g.restore();
+}
+// las llaves en el suelo
+export function llaves(g, x, y, s = 1, brillo = 0) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.strokeStyle = "#c9c9c9"; g.lineWidth = 8; g.beginPath(); g.arc(0, 0, 30, 0, 7); g.stroke();
+  g.fillStyle = "#d9b44a"; g.save(); g.rotate(0.5); k.redondo(g, 20, -12, 90, 24, 8); g.fill(); g.restore();
+  g.fillStyle = "#c0c0c0"; g.save(); g.rotate(-0.4); k.redondo(g, 20, -10, 80, 20, 6); g.fill(); g.restore();
+  g.fillStyle = "#3a6fd8"; g.beginPath(); g.arc(-25, 30, 22, 0, 7); g.fill();
+  g.restore();
+}
+// la cartera: café, abierta (abre 0..1)
+export function cartera(g, x, y, s = 1, abre = 0) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.strokeStyle = "#5a3418"; g.lineWidth = 22; g.beginPath(); g.arc(0, -150, 170, Math.PI * 1.08, Math.PI * 1.92); g.stroke();
+  g.fillStyle = "#3a1f0e"; g.beginPath(); g.ellipse(0, -160, 250, 40 * abre + 6, 0, 0, 7); g.fill();
+  const bg = g.createLinearGradient(-280, 0, 280, 0); bg.addColorStop(0, "#7a4723"); bg.addColorStop(0.5, "#a8673a"); bg.addColorStop(1, "#6a3c1d");
+  g.fillStyle = bg; g.beginPath(); g.moveTo(-250, -160); g.lineTo(250, -160); g.lineTo(290, 160); g.quadraticCurveTo(0, 190, -290, 160); g.closePath(); g.fill();
+  g.fillStyle = "#d9b44a"; k.redondo(g, -30, -150, 60, 34, 8); g.fill();
+  g.restore();
+}
+// la olla con arroz: x, y el centro de la boca; pega (0..1): el fondo dorado a la vista
+export function olla(g, x, y, s = 1, pega = 0) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  const og = g.createLinearGradient(-300, 0, 300, 0); og.addColorStop(0, "#6c6f76"); og.addColorStop(0.4, "#c9ccd2"); og.addColorStop(1, "#55585e");
+  g.fillStyle = og; g.beginPath(); g.moveTo(-300, 0); g.lineTo(-280, 330); g.quadraticCurveTo(0, 370, 280, 330); g.lineTo(300, 0); g.closePath(); g.fill();
+  g.fillStyle = "#2b2b2e"; for (const sx of [-1, 1]) k.redondo(g, sx * 300 - (sx > 0 ? 0 : 70), 40, 70, 30, 12), g.fill();
+  g.fillStyle = "#f5f1e6"; g.beginPath(); g.ellipse(0, 0, 300, 70, 0, 0, 7); g.fill();
+  g.fillStyle = "rgba(200,190,170,0.6)"; const r = azar(5); for (let i = 0; i < 70; i++) { const a = r() * 6.28, d = Math.sqrt(r()); g.beginPath(); g.ellipse(Math.cos(a) * d * 280, Math.sin(a) * d * 60, 10, 4, r() * 3, 0, 7); g.fill(); }
+  if (pega > 0) { // la pega: un hueco en el arroz con el fondo dorado y tostado
+    g.save(); g.globalAlpha = Math.min(1, pega);
+    const pg = g.createRadialGradient(40, 5, 5, 40, 5, 190); pg.addColorStop(0, "#e0a040"); pg.addColorStop(0.7, "#b06a1c"); pg.addColorStop(1, "rgba(150,90,30,0)");
+    g.fillStyle = pg; g.beginPath(); g.ellipse(40, 5, 190 * pega, 46 * pega, 0, 0, 7); g.fill(); g.restore();
+  }
+  g.restore();
+}
+// la cocina: pared de baldosas cálidas
+export function cocina(g) {
+  g.fillStyle = "#f1e2c8"; g.fillRect(-1200, -1200, 3480, 4320);
+  g.strokeStyle = "rgba(180,150,110,0.35)"; g.lineWidth = 4;
+  for (let i = -10; i < 30; i++) { g.beginPath(); g.moveTo(-1200, i * 120); g.lineTo(2280, i * 120); g.stroke(); g.beginPath(); g.moveTo(i * 120, -1200); g.lineTo(i * 120, 3120); g.stroke(); }
+  g.fillStyle = "#6b4a32"; g.fillRect(-1200, 1500, 3480, 1800);
+  g.fillStyle = "rgba(0,0,0,0.25)"; g.fillRect(-1200, 0, 3480, 4320);
+}

@@ -207,3 +207,6 @@ export function mesa(g, t, y = 1700) {
   g.fillStyle = "#f3d98a"; g.font = "800 30px Figtree"; g.textAlign = "center"; g.fillText("NOVENA", 0, 18); g.textAlign = "left";
   g.restore();
 }
+
+// Detrás de ella en la mesa: la sala a media luz, con la guirnalda (el pesebre queda fuera de cuadro).
+export function fondoSala(g, t, luz = 0.8) { sala(g, t, luz, 1750, 820); }

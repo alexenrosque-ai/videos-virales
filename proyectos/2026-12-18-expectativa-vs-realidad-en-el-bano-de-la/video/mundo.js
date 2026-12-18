@@ -470,3 +470,28 @@ export function caida(t, t0, dur = 0.45) {
   const rebote = t > t0 + dur ? Math.exp(-(t - t0 - dur) * 9) * Math.sin((t - t0 - dur) * 30) * 0.04 : 0;
   return { u, esc: 1 + 1.6 * (1 - u) * (1 - u) + rebote, al: Math.min(1, u * 3) };
 }
+// el baño de la rumba, a oscuras, con la puerta a la derecha; rosa (0..1): la luz del gloss que lo alumbra
+export function banoReal(g, t, rosa = 0) {
+  banio(g, t, 0.15 + 0.6 * rosa);
+  g.fillStyle = "#1a1420"; g.fillRect(820, 200, 400, 1300);
+  g.strokeStyle = "rgba(120,100,140,0.35)"; g.lineWidth = 6; g.strokeRect(850, 240, 340, 1220);
+  g.fillStyle = "rgba(255,200,140,0.3)"; g.fillRect(820, 1490, 400, 20);
+}
+// la luz rosa del gloss sobre lo que haya cerca de (x, y)
+export function luzRosa(g, x, y, al, r = 700) {
+  if (al <= 0.01) return;
+  g.save(); g.globalCompositeOperation = "lighter";
+  const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(255,140,200,${0.42 * al})`); gr.addColorStop(1, "rgba(255,120,180,0)");
+  g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore();
+}
+// el cuerpo de la amiga (top violeta de lentejuelas), bajo la cabeza de perfil en (x, y) con escala esc
+export function torsoAmiga(g, x, y, esc) {
+  const H = 620 * esc;
+  g.save(); g.translate(x, y);
+  g.fillStyle = "#e3a888"; g.fillRect(-0.12 * H, 0.2 * H, 0.2 * H, 0.45 * H);
+  const tg = g.createLinearGradient(-0.6 * H, 0, 0.6 * H, 0); tg.addColorStop(0, "#5b2f8f"); tg.addColorStop(0.5, "#8d5bd0"); tg.addColorStop(1, "#4a2477");
+  g.fillStyle = tg; g.beginPath(); g.moveTo(-0.3 * H, 0.6 * H); g.bezierCurveTo(-0.6 * H, 0.66 * H, -0.7 * H, 0.9 * H, -0.72 * H, 1.8 * H);
+  g.lineTo(0.75 * H, 1.8 * H); g.bezierCurveTo(0.72 * H, 0.9 * H, 0.55 * H, 0.66 * H, 0.25 * H, 0.6 * H); g.closePath(); g.fill();
+  g.fillStyle = "rgba(255,255,255,0.35)"; for (let i = 0; i < 24; i++) { g.beginPath(); g.arc((-0.55 + (i % 6) * 0.22) * H, (0.8 + Math.floor(i / 6) * 0.22) * H, 0.012 * H, 0, 7); g.fill(); }
+  g.restore();
+}

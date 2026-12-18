@@ -17,11 +17,11 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 - [x] 2. El guion → guion.json, **aprobado por el creador**
 - [x] 3. La voz (una sola vez, con el guion cerrado)
 - [x] 4. El plan → plan.md, con sus escenas
-- [ ] 5. Escena por escena (cada una, su borrador aprobado):
+- [x] 5. Escena por escena (cada una, su borrador aprobado):
   - [x] escena 1 (el hook): frases 1-2, 0–10.72 s (aprobada)
   - [x] escena 2: frases 3-6, 10.72–27.72 s (03-enciende, 04-espejo) (aprobada)
-  - [ ] escena 3: frases 7-10, 27.72–42.16 s (05-volumen, 06-novena, 07-marca, 08-cierre); v1 en el portal
-- [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
+  - [x] escena 3: frases 7-10, 27.72–42.16 s, aprobada
+- [ ] 6. (final en el portal, esperando aprobación) El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
 - [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
       propuesto

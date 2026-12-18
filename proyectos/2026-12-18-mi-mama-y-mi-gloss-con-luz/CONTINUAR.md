@@ -9,7 +9,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Aprobar el video entero en el portal.
+- Nada: entregado.
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
@@ -21,9 +21,9 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
   - [x] escena 1 (el hook): frases 1-4, 0–11.08 s, aprobada
   - [x] escena 2: frases 5-7, hasta 21.44 (05-contador, 06-labios, 07-demo), aprobada
   - [x] escena 3: frases 8-10, hasta 33.84 (08-quedo, 09-otro, 10-cierre), aprobada
-- [ ] 6. (final en el portal, esperando aprobación) El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
+- [x] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
-- [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
+- [x] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
       propuesto
 
 ## Para seguir en un chat nuevo

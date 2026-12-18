@@ -19,3 +19,4 @@ Los temas que ya tienen video, uno por línea (fecha · tema · carpeta en salid
 - La foto de la novena: todas salen opacas, menos ella (día 21 del calendario de diciembre, pedido desde el Portal Innata) — 2026-12-18
 - ¿Por qué se te borra el labial al comer? (día 20 del calendario de diciembre, pedido desde el Portal Innata) — 2026-12-18
 - ¿Por qué en la rumba quedas con boca de payaso? (idea pedida desde el Portal Innata) — 2026-12-18
+- Mi mamá y mi gloss con luz (idea pedida desde el Portal Innata) — 2026-12-18

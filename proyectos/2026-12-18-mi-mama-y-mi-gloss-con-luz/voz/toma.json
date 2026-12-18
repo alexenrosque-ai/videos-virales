@@ -1,0 +1,524 @@
+{
+  "firma": "aa1cd63b3018",
+  "proveedor": "elevenlabs",
+  "ajustes": {
+    "id": "86V9x9hrQds83qf7zaGn",
+    "modelo": "eleven_v4",
+    "estabilidad": 0.35,
+    "similitud": 0.7,
+    "estilo": 0,
+    "velocidad": 1
+  },
+  "palabras": [
+    {
+      "texto": "¿Qué",
+      "inicio": 0,
+      "fin": 0.16
+    },
+    {
+      "texto": "hace",
+      "inicio": 0.24,
+      "fin": 0.4
+    },
+    {
+      "texto": "mi",
+      "inicio": 0.48,
+      "fin": 0.56
+    },
+    {
+      "texto": "mamá",
+      "inicio": 0.6,
+      "fin": 0.88
+    },
+    {
+      "texto": "con",
+      "inicio": 0.96,
+      "fin": 1.04
+    },
+    {
+      "texto": "mi",
+      "inicio": 1.12,
+      "fin": 1.2
+    },
+    {
+      "texto": "gloss",
+      "inicio": 1.24,
+      "fin": 1.52
+    },
+    {
+      "texto": "con",
+      "inicio": 1.6,
+      "fin": 1.68
+    },
+    {
+      "texto": "luz?",
+      "inicio": 1.76,
+      "fin": 2.48
+    },
+    {
+      "texto": "Me",
+      "inicio": 2.56,
+      "fin": 2.64
+    },
+    {
+      "texto": "pidió",
+      "inicio": 2.72,
+      "fin": 2.88
+    },
+    {
+      "texto": "la",
+      "inicio": 2.96,
+      "fin": 3.04
+    },
+    {
+      "texto": "cartera…",
+      "inicio": 3.08,
+      "fin": 4.08
+    },
+    {
+      "texto": "y",
+      "inicio": 4.16,
+      "fin": 4.24
+    },
+    {
+      "texto": "lo",
+      "inicio": 4.28,
+      "fin": 4.32
+    },
+    {
+      "texto": "encontró.",
+      "inicio": 4.4,
+      "fin": 5.16
+    },
+    {
+      "texto": "Primero",
+      "inicio": 5.36,
+      "fin": 5.68
+    },
+    {
+      "texto": "lo",
+      "inicio": 5.72,
+      "fin": 5.76
+    },
+    {
+      "texto": "usó",
+      "inicio": 5.84,
+      "fin": 6.08
+    },
+    {
+      "texto": "para",
+      "inicio": 6.2,
+      "fin": 6.32
+    },
+    {
+      "texto": "buscar",
+      "inicio": 6.48,
+      "fin": 6.64
+    },
+    {
+      "texto": "las",
+      "inicio": 6.72,
+      "fin": 6.8
+    },
+    {
+      "texto": "llaves",
+      "inicio": 6.84,
+      "fin": 7.12
+    },
+    {
+      "texto": "debajo",
+      "inicio": 7.2,
+      "fin": 7.44
+    },
+    {
+      "texto": "del",
+      "inicio": 7.52,
+      "fin": 7.68
+    },
+    {
+      "texto": "carro.",
+      "inicio": 7.76,
+      "fin": 8.32
+    },
+    {
+      "texto": "Después,",
+      "inicio": 8.48,
+      "fin": 9.04
+    },
+    {
+      "texto": "para",
+      "inicio": 9.12,
+      "fin": 9.2
+    },
+    {
+      "texto": "ver",
+      "inicio": 9.28,
+      "fin": 9.36
+    },
+    {
+      "texto": "si",
+      "inicio": 9.4,
+      "fin": 9.44
+    },
+    {
+      "texto": "el",
+      "inicio": 9.48,
+      "fin": 9.52
+    },
+    {
+      "texto": "arroz",
+      "inicio": 9.6,
+      "fin": 9.84
+    },
+    {
+      "texto": "ya",
+      "inicio": 9.92,
+      "fin": 10
+    },
+    {
+      "texto": "tenía",
+      "inicio": 10.08,
+      "fin": 10.32
+    },
+    {
+      "texto": "pega.",
+      "inicio": 10.4,
+      "fin": 11.04
+    },
+    {
+      "texto": "Y",
+      "inicio": 11.08,
+      "fin": 11.12
+    },
+    {
+      "texto": "anoche",
+      "inicio": 11.28,
+      "fin": 11.6
+    },
+    {
+      "texto": "la",
+      "inicio": 11.68,
+      "fin": 11.76
+    },
+    {
+      "texto": "pillé",
+      "inicio": 11.84,
+      "fin": 12.053
+    },
+    {
+      "texto": "alumbrando",
+      "inicio": 12.107,
+      "fin": 12.48
+    },
+    {
+      "texto": "el",
+      "inicio": 12.52,
+      "fin": 12.56
+    },
+    {
+      "texto": "contador",
+      "inicio": 12.64,
+      "fin": 13.04
+    },
+    {
+      "texto": "de",
+      "inicio": 13.08,
+      "fin": 13.12
+    },
+    {
+      "texto": "la",
+      "inicio": 13.2,
+      "fin": 13.28
+    },
+    {
+      "texto": "luz.",
+      "inicio": 13.36,
+      "fin": 13.88
+    },
+    {
+      "texto": "¡Mamá,",
+      "inicio": 14.08,
+      "fin": 14.88
+    },
+    {
+      "texto": "eso",
+      "inicio": 14.96,
+      "fin": 15.04
+    },
+    {
+      "texto": "es",
+      "inicio": 15.08,
+      "fin": 15.12
+    },
+    {
+      "texto": "para",
+      "inicio": 15.2,
+      "fin": 15.36
+    },
+    {
+      "texto": "los",
+      "inicio": 15.44,
+      "fin": 15.52
+    },
+    {
+      "texto": "labios!",
+      "inicio": 15.68,
+      "fin": 16.52
+    },
+    {
+      "texto": "Lo",
+      "inicio": 16.72,
+      "fin": 16.88
+    },
+    {
+      "texto": "abres,",
+      "inicio": 16.96,
+      "fin": 17.52
+    },
+    {
+      "texto": "se",
+      "inicio": 17.6,
+      "fin": 17.68
+    },
+    {
+      "texto": "prende",
+      "inicio": 17.76,
+      "fin": 18
+    },
+    {
+      "texto": "la",
+      "inicio": 18.04,
+      "fin": 18.08
+    },
+    {
+      "texto": "luz",
+      "inicio": 18.16,
+      "fin": 18.24
+    },
+    {
+      "texto": "en",
+      "inicio": 18.32,
+      "fin": 18.4
+    },
+    {
+      "texto": "la",
+      "inicio": 18.44,
+      "fin": 18.48
+    },
+    {
+      "texto": "tapa,",
+      "inicio": 18.56,
+      "fin": 19.04
+    },
+    {
+      "texto": "y",
+      "inicio": 19.08,
+      "fin": 19.12
+    },
+    {
+      "texto": "te",
+      "inicio": 19.2,
+      "fin": 19.28
+    },
+    {
+      "texto": "miras",
+      "inicio": 19.44,
+      "fin": 19.76
+    },
+    {
+      "texto": "en",
+      "inicio": 19.8,
+      "fin": 19.84
+    },
+    {
+      "texto": "el",
+      "inicio": 19.88,
+      "fin": 19.92
+    },
+    {
+      "texto": "espejo",
+      "inicio": 20,
+      "fin": 20.32
+    },
+    {
+      "texto": "del",
+      "inicio": 20.4,
+      "fin": 20.48
+    },
+    {
+      "texto": "envase.",
+      "inicio": 20.56,
+      "fin": 21.04
+    },
+    {
+      "texto": "Se",
+      "inicio": 21.44,
+      "fin": 21.52
+    },
+    {
+      "texto": "lo",
+      "inicio": 21.6,
+      "fin": 21.68
+    },
+    {
+      "texto": "puso,",
+      "inicio": 21.76,
+      "fin": 22.56
+    },
+    {
+      "texto": "se",
+      "inicio": 22.64,
+      "fin": 22.72
+    },
+    {
+      "texto": "miró…",
+      "inicio": 22.8,
+      "fin": 23.68
+    },
+    {
+      "texto": "y",
+      "inicio": 23.72,
+      "fin": 23.76
+    },
+    {
+      "texto": "me",
+      "inicio": 23.84,
+      "fin": 23.92
+    },
+    {
+      "texto": "dijo:",
+      "inicio": 24,
+      "fin": 24.52
+    },
+    {
+      "texto": "«este",
+      "inicio": 24.72,
+      "fin": 25.12
+    },
+    {
+      "texto": "me",
+      "inicio": 25.2,
+      "fin": 25.28
+    },
+    {
+      "texto": "lo",
+      "inicio": 25.32,
+      "fin": 25.36
+    },
+    {
+      "texto": "quedo",
+      "inicio": 25.44,
+      "fin": 25.68
+    },
+    {
+      "texto": "yo».",
+      "inicio": 25.76,
+      "fin": 26.32
+    },
+    {
+      "texto": "Me",
+      "inicio": 26.36,
+      "fin": 26.4
+    },
+    {
+      "texto": "tocó",
+      "inicio": 26.48,
+      "fin": 26.72
+    },
+    {
+      "texto": "pedir",
+      "inicio": 26.8,
+      "fin": 27.12
+    },
+    {
+      "texto": "otro",
+      "inicio": 27.24,
+      "fin": 27.44
+    },
+    {
+      "texto": "lip",
+      "inicio": 27.52,
+      "fin": 27.68
+    },
+    {
+      "texto": "gloss",
+      "inicio": 27.72,
+      "fin": 27.92
+    },
+    {
+      "texto": "de",
+      "inicio": 27.96,
+      "fin": 28
+    },
+    {
+      "texto": "Innata:",
+      "inicio": 28.08,
+      "fin": 28.72
+    },
+    {
+      "texto": "el",
+      "inicio": 28.8,
+      "fin": 28.88
+    },
+    {
+      "texto": "brillo",
+      "inicio": 28.96,
+      "fin": 29.28
+    },
+    {
+      "texto": "con",
+      "inicio": 29.36,
+      "fin": 29.44
+    },
+    {
+      "texto": "el",
+      "inicio": 29.48,
+      "fin": 29.52
+    },
+    {
+      "texto": "que",
+      "inicio": 29.6,
+      "fin": 29.64
+    },
+    {
+      "texto": "naciste.",
+      "inicio": 29.68,
+      "fin": 30.48
+    },
+    {
+      "texto": "Envíaselo",
+      "inicio": 30.6,
+      "fin": 31.04
+    },
+    {
+      "texto": "a",
+      "inicio": 31.08,
+      "fin": 31.12
+    },
+    {
+      "texto": "tu",
+      "inicio": 31.16,
+      "fin": 31.2
+    },
+    {
+      "texto": "mamá,",
+      "inicio": 31.28,
+      "fin": 31.76
+    },
+    {
+      "texto": "o",
+      "inicio": 31.8,
+      "fin": 31.84
+    },
+    {
+      "texto": "etiquétala",
+      "inicio": 31.92,
+      "fin": 32.4
+    },
+    {
+      "texto": "aquí.",
+      "inicio": 32.52,
+      "fin": 33.04
+    }
+  ]
+}

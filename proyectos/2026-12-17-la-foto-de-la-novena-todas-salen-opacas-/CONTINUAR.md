@@ -9,7 +9,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Aprobar el video entero en el portal (salida/: video, flyer.jpg = portada 3, descripciones.md).
+- Nada: entregado (salida/: la-foto-de-la-novena.mp4, flyer.jpg = portada 3, descripciones.md).
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
@@ -21,9 +21,9 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
   - [x] escena 1 (el hook): frases 1-3 (aprobada)
   - [x] escena 2: frases 4-6 (aprobada)
   - [x] escena 3: frases 7-10 (aprobada)
-- [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
+- [x] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
-- [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
+- [x] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
       propuesto
 
 ## Para seguir en un chat nuevo

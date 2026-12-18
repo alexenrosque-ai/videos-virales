@@ -16,3 +16,4 @@ Los temas que ya tienen video, uno por línea (fecha · tema · carpeta en salid
 - ¿Por qué el flash «borra» el labial mate pero hace brillar el gloss? (día 12 del calendario de diciembre, pedido desde el Portal Innata) — 2026-12-16
 - La cita a media luz: antes de que él vuelva a la mesa (día 19 del calendario de diciembre, pedido desde el Portal Innata) — 2026-12-16
 - Inocentada: le apagaron la luz del baño… y ella ni se enteró (día 28 del calendario de diciembre, pedido desde el Portal Innata) — 2026-12-16
+- La foto de la novena: todas salen opacas, menos ella (día 21 del calendario de diciembre, pedido desde el Portal Innata) — 2026-12-18

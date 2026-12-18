@@ -470,3 +470,28 @@ export function caida(t, t0, dur = 0.45) {
   const rebote = t > t0 + dur ? Math.exp(-(t - t0 - dur) * 9) * Math.sin((t - t0 - dur) * 30) * 0.04 : 0;
   return { u, esc: 1 + 1.6 * (1 - u) * (1 - u) + rebote, al: Math.min(1, u * 3) };
 }
+// el bolso ya lleno (como queda al final de la escena 1), para las escenas que vuelven a él
+import { gloss as glossLuz } from "#piezas/gloss-luz.js";
+export const LLENO = [
+  { f: cedula, x: 445, y: 960, s: 0.95, a: -0.2 }, { f: billetes, x: 650, y: 1060, s: 0.8, a: 0.3 },
+  { f: cargador, x: 390, y: 1060, s: 0.9, a: 0.1 }, { f: chicle, x: 660, y: 925, s: 0.8, a: -0.5 },
+];
+export function bolsoLleno(g, t, luz) {
+  cama(g, t, luz);
+  bolso(g, 540, 1000, 1, { fondo: true });
+  g.save(); g.beginPath(); g.ellipse(540, 1000, 330, 210, 0, 0, 7); g.clip();
+  for (const c of LLENO) c.f(g, c.x, c.y, c.s, c.a);
+  g.restore();
+  bolso(g, 540, 1000, 1);
+}
+// el gloss tumbado sobre lo demás; prende (0..1): su luz, que alumbra el bolso de rosa
+export function glossEnBolso(g, t, x, y, esc, ang, prende, abierto = 0) {
+  if (prende > 0.01) {
+    g.save(); g.globalCompositeOperation = "lighter";
+    const rg = g.createRadialGradient(x, y, 20, x, y, 620); rg.addColorStop(0, `rgba(255,140,200,${0.22 * prende})`); rg.addColorStop(1, "rgba(255,120,190,0)");
+    g.fillStyle = rg; g.fillRect(x - 700, y - 700, 1400, 1400); g.restore();
+  }
+  g.save(); g.translate(x, y); g.rotate(ang);
+  glossLuz(g, 0, 0, esc, { nombre: "innata", cara: "marca", abierto, luz: 0.9 * prende, t, colorTapa: "cromo" });
+  g.restore();
+}

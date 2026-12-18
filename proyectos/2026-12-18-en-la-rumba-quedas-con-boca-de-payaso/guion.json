@@ -1,0 +1,52 @@
+{
+  "titulo": "¿Por qué en la rumba quedas con boca de payaso?",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "voz": {
+    "id": "86V9x9hrQds83qf7zaGn"
+  },
+  "frases": [
+    {
+      "texto": "¿Por qué en la rumba quedas con boca de payaso?",
+      "clave": "payaso",
+      "hook": true
+    },
+    {
+      "texto": "No es que seas torpe: es la luz.",
+      "clave": "torpe",
+      "hook": true
+    },
+    {
+      "texto": "Con poca luz, tu ojo deja de ver bien el rojo.",
+      "clave": "rojo"
+    },
+    {
+      "texto": "Los rojos y los rosados se ven oscuros, casi grises.",
+      "clave": "grises"
+    },
+    {
+      "texto": "Ya no sabes dónde termina tu labio, y el gloss se te sale sin darte cuenta.",
+      "clave": "termina"
+    },
+    {
+      "texto": "La solución es simple: luz blanca justo en la boca.",
+      "clave": "blanca"
+    },
+    {
+      "texto": "Por eso el lip gloss de Innata trae una luz en la tapa y un espejo en el envase.",
+      "clave": "tapa"
+    },
+    {
+      "texto": "Lo abres, y ves tu color real.",
+      "clave": "real"
+    },
+    {
+      "texto": "Además hidrata, dura y da volumen: el brillo con el que naciste.",
+      "clave": "naciste"
+    },
+    {
+      "texto": "Envíaselo a tu amiga que siempre sale corrida.",
+      "clave": "corrida"
+    }
+  ]
+}

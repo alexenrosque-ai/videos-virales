@@ -10,9 +10,9 @@ const f = v.frase(3);
 const T0 = f.inicio, Tceras = f.t("ceras"), Tace = f.t("aceites"), Tcolor = f.t("color"), Tatra = f.t("atrapado"), Tfin = v.frase(4).inicio;
 export const desde = (vv) => vv.frase(3).inicio;
 export const momentos = { labial: T0, ceras: Tceras, aceites: Tace, color: Tcolor, atrapado: Tatra };
-const LX = 540, LY = 1010, LR = 400; // la lupa
+export const LX = 540, LY = 1010, LR = 400; // la lupa
 const r = azar(11);
-const CERAS = [], GOTAS = [], PIG = [];
+export const CERAS = [], GOTAS = [], PIG = [];
 for (let fy = -3; fy <= 3; fy++) for (let fx = -3; fx <= 3; fx++) {
   const x = LX + fx * 108 + (fy % 2 ? 54 : 0), y = LY + fy * 96;
   if (Math.hypot(x - LX, y - LY) < LR + 60) CERAS.push([x, y, r()]);

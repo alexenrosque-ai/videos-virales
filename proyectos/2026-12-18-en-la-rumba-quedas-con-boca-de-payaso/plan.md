@@ -21,5 +21,5 @@ Lo que el creador irá aprobando, una a una (de 8 a 20 s cada una; la primera es
 | Escena | Frases | Planos | Acaba en (s) | Aprobada |
 |---|---|---|---|---|
 | 1 (el hook) | 1-4 | 01-payaso, 02-gris | 12.12 | sí |
-| 2 | 5-7 | 03-borde, 04-luz, 05-innata | 24.88 | v1 en el portal |
-| 3 | 8-10 | | 35.12 | |
+| 2 | 5-7 | 03-borde, 04-luz, 05-innata | 24.88 | sí |
+| 3 | 8-10 | 06-real, 07-marca, 08-cierre | 35.12 | v1 en el portal |

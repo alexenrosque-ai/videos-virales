@@ -9,7 +9,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Revisar la escena 1 en el portal.
+- Revisar la escena 2 en el portal.
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
@@ -18,8 +18,8 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 - [x] 3. La voz (una sola vez, con el guion cerrado)
 - [x] 4. El plan → plan.md, con sus escenas
 - [ ] 5. Escena por escena (cada una, su borrador aprobado):
-  - [ ] escena 1 (el hook): frases 1-4, 0–11.08 s; v1 en el portal
-  - [ ] escena 2: frases 5-7, hasta 21.44
+  - [x] escena 1 (el hook): frases 1-4, 0–11.08 s, aprobada
+  - [ ] escena 2: frases 5-7, hasta 21.44 — v1 en el portal (05-contador, 06-labios, 07-demo)
   - [ ] escena 3: frases 8-10, hasta 33.84
 - [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)

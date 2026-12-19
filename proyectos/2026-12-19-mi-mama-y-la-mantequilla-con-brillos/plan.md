@@ -13,5 +13,5 @@ Lo que el creador irá aprobando, una a una (de 8 a 20 s cada una; la primera es
 
 | Escena | Frases | Planos | Acaba en (s) | Aprobada |
 |---|---|---|---|---|
-| 1 (el hook) | 1–4 | 01-cocina | 10.69 | pendiente (v1 en el portal) |
-| 2 | 5–9 | (por hacer) | 26.24 | |
+| 1 (el hook) | 1–4 | 01-cocina | 10.69 | sí |
+| 2 | 5–9 | 02-piel, 03-reina, 04-combo, 05-guino | 26.24 | pendiente (v1 en el portal) |

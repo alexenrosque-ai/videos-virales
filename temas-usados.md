@@ -23,3 +23,4 @@ Los temas que ya tienen video, uno por línea (fecha · tema · carpeta en salid
 - Combo Glow, muy pronto (idea pedida desde el Portal Innata) — 2026-12-18
 - Lo que nunca falta en mi bolso de rumba (idea pedida desde el Portal Innata) — 2026-12-18
 - Expectativa vs realidad en el baño de la rumba (idea pedida desde el Portal Innata) — 2026-12-18
+- Mi mamá y mi pedido (idea pedida desde el Portal Innata) — 2026-12-19

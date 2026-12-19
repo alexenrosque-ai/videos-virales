@@ -18,13 +18,13 @@ function corazon(g, x, y, s, al) {
 }
 
 export function dibuja(g, t) {
-  vista(g, mez(1.25, 1.1, su(tr(t, T0, Tfin))), 560, 980);
+  vista(g, mez(1.3, 1.1, su(tr(t, T0, Tfin))), 560, 960);
   sala(g, t, 0.85);
   const abraza = su(tr(t, Tmio - 0.35, Tmio + 0.1));
-  mama(g, 660, 920, 0.75, { t, gloss: 1, luzAl: 0.3, risa: 0.5 + 0.4 * su(tr(t, Tdivino, Tdivino + 0.3)) });
-  const gx = mez(360, 600, abraza), gy = mez(1000, 1430, abraza), ang = mez(-0.35, 0.25, abraza);
+  mama(g, 680, 900, 0.75, { t, gloss: 1, luzAl: 0.3, risa: 0.5 + 0.4 * su(tr(t, Tdivino, Tdivino + 0.3)) });
+  const gx = mez(330, 600, abraza), gy = mez(900, 1430, abraza), ang = mez(0, 0.25, abraza);
   g.save(); g.translate(gx, gy); g.rotate(ang + Math.sin(t * 1.6) * 0.03);
-  gloss(g, 0, 0, 0.42, { nombre: "innata", cara: abraza > 0.5 ? "marca" : "espejo", abierto: 0.45 * (1 - abraza), luz: 0.7 * (1 - abraza), t, colorTapa: "cromo" });
+  gloss(g, 0, 0, 0.42, { nombre: "innata", cara: abraza > 0.5 ? "marca" : "espejo", abierto: 0.45 * (1 - abraza), luz: 0.8 * (1 - abraza), t, colorTapa: "cromo" });
   g.restore();
   sinVista(g);
   destello(g, 330, 1060, pulso(t, Tdivino + 0.05, 0.3), 280);

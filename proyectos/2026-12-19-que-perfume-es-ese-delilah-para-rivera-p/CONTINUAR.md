@@ -9,7 +9,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Que el socio apruebe la escena 3 en su portal.
+- Que el socio apruebe la escena 4 en su portal.
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
@@ -20,8 +20,8 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 - [ ] 5. Escena por escena (cada una, su borrador aprobado):
   - [x] escena 1 (el hook)
   - [x] escena 2 (señor y chica)
-  - [ ] escena 3 (temprano y Delilah): en el portal, esperando al socio
-  - [ ] escena 4 (precio)
+  - [x] escena 3 (temprano y Delilah)
+  - [ ] escena 4 (precio, 03-precio.js): en el portal, esperando al socio
   - [ ] escena 5 (cierre)
 - [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)

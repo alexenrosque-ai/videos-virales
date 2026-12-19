@@ -4,9 +4,9 @@
   "subtitulos": "arriba",
   "frases": [
     { "texto": "¿Qué perfume es ese? Me lo preguntaron tres veces antes de llegar al piso cinco.", "clave": "tres", "hook": true },
-    { "texto": "Piso dos: la señora de las bolsas se me acercó a olerme.", "clave": "olerme", "hook": true },
-    { "texto": "Piso tres: el señor de corbata dejó de mirar el celular.", "clave": "celular" },
-    { "texto": "Piso cuatro: la chica de los audífonos se los quitó para preguntarme.", "clave": "audífonos" },
+    { "texto": "Piso dos: el muchacho de camiseta negra se me acercó a olerme.", "clave": "olerme", "hook": true },
+    { "texto": "Piso tres: el señor de camisa a rayas dejó de mirar el celular.", "clave": "celular" },
+    { "texto": "Piso cuatro: el de la camisa de puntos se quitó las gafas para preguntarme.", "clave": "gafas" },
     { "texto": "Y eso que me lo había echado desde temprano.", "clave": "temprano" },
     { "texto": "Se llama Delilah, y lo que más me preguntan es por su olor... y por lo que dura.", "clave": "Delilah" },
     { "texto": "Lo tengo en Rivera PARFUM, a 220.000, con envío gratis a todo el país.", "clave": "gratis", "dicho": "Lo tengo en Rivera Parfum, a doscientos veinte mil, con envío gratis a todo el país." },

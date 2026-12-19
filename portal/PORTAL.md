@@ -53,6 +53,14 @@ https://claude.ai/artifact/UXXjJJ2xbMd9E6y4kpYxNA: para el socio, **solo** pedid
 `node portal/fuente/armar-socio.cjs` (falla si se le cuela la palabra Innata). Sus avisos empiezan por «[Portal Socio]».
 - Se trabaja igual que arriba, pero con la `url` del portal del socio en `ArtifactData` y al publicar
   (`file_path` `portal-socio/index.html`, `root` `portal-socio`, `files` `{"media/…": "media/…"}`).
+- **Proyectos** (`proyectos/<id>`, id `proy-…`): el socio primero crea su producto: `{ nombre, que, quien, oferta,
+  cierre, marca, color, notas, ideasEstado, ideas: [{titulo, gancho}], turno, dice, trabajando }`. Con
+  `ideasEstado == "pedidas"` (al crearlo, o con «Otras 5 ideas») le toca a Claude: 5 ideas de video para ese producto,
+  distintas de las que ya tiene (`packs/100-temas.md` y `guia/` para el gancho; solo con lo que dice la ficha), y
+  `update` con `ideas` (las nuevas **al final** de las que ya había), `ideasEstado: "listas"`, `turno: "equipo"`,
+  `trabajando` borrado. `titulo`: el video en pocas palabras; `gancho`: el primer segundo, en una frase.
+- Al elegir una idea (o escribir la suya) se crea un pedido normal, `tipo: "producto"`, con `deProyecto` (el id del
+  proyecto) e `ideaVideo` (la idea elegida): su guion sale de esa idea.
 - Sus videos siguen las reglas de «Los pedidos de producto nuevo»: nada de Innata en el video, la miniatura ni las
   descripciones.
 - Nunca se copia al portal del socio nada del portal de Innata. El portal de Innata (solo su dueño) tiene un enlace

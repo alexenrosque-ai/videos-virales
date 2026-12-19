@@ -125,6 +125,18 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
 /* pedidos */
 .pedidos { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
 .lista { display: grid; gap: 10px; }
+.izq { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.izq > h2 { font-family: var(--display); font-weight: 400; font-size: 26px; margin-top: 8px; }
+.proyecto { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 10px; }
+.proyecto h3 { font-size: 19px; }
+.proyecto .que { margin: 0; color: var(--muted); font-size: 14px; }
+.ideas { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ideas li { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: grid; gap: 6px; background: var(--bg); }
+.ideas li b { font-size: 15px; }
+.ideas li p { margin: 0; font-size: 13px; color: var(--muted); }
+.ideas li .boton { justify-self: start; }
+.propia { display: grid; gap: 6px; }
+.propia textarea { width: 100%; min-height: 60px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; resize: vertical; }
 .pedido { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 10px; text-align: left; cursor: pointer; }
 .pedido[data-turno="equipo"] { border-left: 4px solid var(--rosa); }
 .pedido h3 { font-size: 17px; }
@@ -229,7 +241,12 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
 
   <div id="vista-pedidos" hidden>
     <div class="pedidos">
-      <section class="lista" id="lista" aria-label="Pedidos"></section>
+      <div class="izq">
+        <h2 id="h-proyectos" hidden>Tus productos</h2>
+        <section class="lista" id="proyectos" aria-label="Productos" hidden></section>
+        <h2 id="h-videos" hidden>Tus videos</h2>
+        <section class="lista" id="lista" aria-label="Pedidos"></section>
+      </div>
       <form class="nuevo" id="nuevo">
         <h2>Pedir un video</h2>
         <div class="opciones" role="radiogroup" aria-label="Qué video">
@@ -542,7 +559,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     return ["claude", p.dice ? "Claude: " + p.dice : "En cola para Claude"];
   }
   // la barra de «Claude está trabajando», mientras le toca a Claude
-  function trabaja(p) {
+  function trabaja(p, col = "pedidos") {
     const w = el("div", { class: "trabaja", role: "status" });
     const fallo = !p.trabajando && p.aviso && p.aviso !== "ok";
     const txt = p.trabajando ? "Claude está trabajando" + (p.dice ? ": " + p.dice : "…") : fallo ? `El aviso no le llegó a Claude (${POR_QUE[p.aviso] || "no se pudo avisar"}).` : "Claude recibió el aviso y empieza en un momento…";
@@ -553,7 +570,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     b.onclick = async (e) => {
       e.stopPropagation(); b.disabled = true; m.textContent = "Avisando…";
       const ok = await avisaClaude(b, p.avisoTexto || `«${(p.titulo || "").slice(0, 120)}» (pedido ${p.id}): le toca a Claude.`);
-      try { await db.doc("pedidos/" + p.id).update({ aviso: ok ? "ok" : ultimoAviso }); } catch {}
+      try { await db.doc(col + "/" + p.id).update({ aviso: ok ? "ok" : ultimoAviso }); } catch {}
       m.textContent = ok ? "Listo: Claude ya recibió el aviso." : `Tampoco llegó (${POR_QUE[ultimoAviso] || ultimoAviso}). Escríbele «revisa el portal» en su chat.`;
       b.disabled = false;
     };
@@ -572,7 +589,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     const vivos = pedidos.filter((p) => p.etapa !== "cancelado");
     $("globo").textContent = String(vivos.filter((p) => p.turno === "equipo" && p.etapa !== "entregado").length || "");
     if (!db) { l.append(el("div", { class: "vacio-lista" }, conectado ? "Inicia sesión para ver y hacer pedidos." : "Cargando pedidos…")); return; }
-    if (!vivos.length) { l.append(el("div", { class: "vacio-lista" }, "Todavía no hay pedidos. Pide el primero con el formulario: Claude te enviará el guion aquí para que lo apruebes.")); return; }
+    if (!vivos.length) { l.append(el("div", { class: "vacio-lista" }, SOCIO ? "Aún no hay videos. Elige una idea de tu producto y Claude te enviará aquí el guion para aprobarlo." : "Todavía no hay pedidos. Pide el primero con el formulario: Claude te enviará el guion aquí para que lo apruebes.")); return; }
     const orden = [...vivos].sort((a, b) => (a.turno === "equipo") - (b.turno === "equipo") || 0).reverse();
     orden.sort((a, b) => (a.etapa === "entregado") - (b.etapa === "entregado"));
     for (const p of orden) {
@@ -596,15 +613,16 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     if (v) s.value = v;
   }
 
-  async function crearPedido({ tipo, dia, cal: calId, idea, notas, producto }, msg) {
+  async function crearPedido({ tipo, dia, cal: calId, idea, notas, producto, deProyecto, ideaVideo }, msg) {
     const c = calDe(calId);
     if (!db) return null;
     const d = tipo === "dia" ? c.dias.find((x) => x.n === dia) : null;
     const id = user ? await user.id() : null;
     const ahora = new Date().toISOString();
-    if (tipo === "producto") idea = [producto.nombre + ": " + producto.que, producto.quien && "Para: " + producto.quien, producto.oferta && "Oferta: " + producto.oferta, producto.cierre && "Cierre: " + producto.cierre, producto.marca && "Marca: " + producto.marca, "Tipo de video: " + producto.estilo].filter(Boolean).join("\n");
+    if (tipo === "producto") idea = [producto.nombre + ": " + producto.que, producto.quien && "Para: " + producto.quien, producto.oferta && "Oferta: " + producto.oferta, producto.cierre && "Cierre: " + producto.cierre, producto.marca && "Marca: " + producto.marca, producto.estilo && "Tipo de video: " + producto.estilo, ideaVideo && "Idea del video: " + ideaVideo].filter(Boolean).join("\n");
     const cuerpo = { titulo: d ? d.tema : tipo === "producto" ? producto.nombre.slice(0, 140) : (idea || "").slice(0, 140), tipo, dia: d ? d.n : null, cal: d ? c.id : null, idea: idea || "", notas: notas || "", creado: ahora, actualizado: ahora, etapa: "guion", turno: "claude", dice: "" };
     if (tipo === "producto") cuerpo.producto = producto;
+    if (deProyecto) { cuerpo.deProyecto = deProyecto; cuerpo.ideaVideo = String(ideaVideo || "").slice(0, 600); cuerpo.titulo = String(ideaVideo || producto.nombre).split(" — ")[0].slice(0, 140); }
     if (id) cuerpo.por = id;
     msg.textContent = "Enviando…";
     const boton = document.activeElement;
@@ -650,6 +668,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
       if (pr.nombre.length < 2) { msg.textContent = "Escribe el nombre del producto."; $("p-nombre").focus(); return; }
       if (pr.que.length < 10) { msg.textContent = "Cuenta qué es el producto y qué lo hace especial."; $("p-que").focus(); return; }
       $("n-enviar").disabled = true;
+      if (SOCIO) { const ok = await crearProyecto(pr, notas, msg); $("n-enviar").disabled = false; if (ok) { limpiaProducto(); $("n-notas").value = ""; } return; }
       const id = await crearPedido({ tipo: "producto", producto: pr, notas }, msg);
       $("n-enviar").disabled = false;
       if (id) { limpiaProducto(); $("n-notas").value = ""; abrirPedido(id); }
@@ -816,6 +835,87 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
   $("dlg-pedido").addEventListener("close", () => { if (sinEscenas) { sinEscenas(); sinEscenas = null; } abiertoPedido = null; $("dlg-pedido").querySelectorAll("video").forEach((v) => v.pause()); });
   $("dlg-pedido").addEventListener("click", (e) => { if (e.target === $("dlg-pedido")) $("dlg-pedido").close(); });
 
+  // ======== los proyectos del socio ========
+  // proyectos/<id>: { nombre, que, quien, oferta, cierre, marca, color, estilo, notas, por, creado, actualizado,
+  //   ideasEstado: "pedidas"|"listas", ideas: [{titulo, gancho}], turno: "claude"|"equipo", dice, aviso }
+  let proyectos = [];
+  async function crearProyecto(pr, notas, msg) {
+    if (!db) { msg.textContent = "Inicia sesión para crear el proyecto."; return false; }
+    const ahora = new Date().toISOString(), uid = user ? await user.id() : null;
+    const ref = db.collection("proyectos").doc("proy-" + Date.now().toString(36));
+    const cuerpo = { ...pr, notas: notas || "", creado: ahora, actualizado: ahora, ideasEstado: "pedidas", ideas: [], turno: "claude", dice: "" };
+    if (uid) cuerpo.por = uid;
+    msg.textContent = "Creando el proyecto…";
+    const texto = `Nuevo proyecto: «${pr.nombre.slice(0, 120)}» (proyecto ${ref.id}). Pide 5 ideas de video. Qué es: ${pr.que.slice(0, 600)}`;
+    const aviso = avisaClaude(null, texto);
+    try {
+      await ref.set(cuerpo);
+      const ok = await aviso;
+      try { await ref.update({ aviso: ok ? "ok" : ultimoAviso, avisoTexto: ok ? "" : texto }); } catch {}
+      msg.textContent = "Proyecto creado: Claude te enviará aquí 5 ideas de video." + avisoTexto(ok);
+      return true;
+    } catch (e) { msg.textContent = e?.code === "invalid_argument" ? "No tienes permiso para crear proyectos." : "No se pudo crear. Inténtalo de nuevo."; return false; }
+  }
+  async function pideIdeas(pr, m) {
+    m.textContent = "Pidiendo ideas…";
+    const texto = `«${(pr.nombre || "").slice(0, 120)}» (proyecto ${pr.id}): pide otras 5 ideas de video.`;
+    const aviso = avisaClaude(null, texto);
+    try {
+      await db.doc("proyectos/" + pr.id).update({ ideasEstado: "pedidas", turno: "claude", dice: "", actualizado: new Date().toISOString() });
+      const ok = await aviso;
+      try { await db.doc("proyectos/" + pr.id).update({ aviso: ok ? "ok" : ultimoAviso, avisoTexto: ok ? "" : texto }); } catch {}
+      m.textContent = "Listo: las ideas llegarán aquí." + avisoTexto(ok);
+    } catch { m.textContent = "No se pudo pedir. Inténtalo de nuevo."; }
+  }
+  const productoDe = (pr) => { const o = {}; for (const k of ["nombre", "que", "quien", "oferta", "cierre", "marca", "color", "estilo"]) if (typeof pr[k] === "string" && pr[k]) o[k] = pr[k]; return o; };
+  async function haceVideo(pr, idea, m) {
+    m.textContent = "Enviando…";
+    const id = await crearPedido({ tipo: "producto", producto: productoDe(pr), notas: pr.notas || "", deProyecto: pr.id, ideaVideo: idea }, m);
+    if (id) abrirPedido(id);
+  }
+  function pintaProyectos() {
+    if (!SOCIO) return;
+    const w = $("proyectos"); w.replaceChildren();
+    $("h-proyectos").hidden = $("h-videos").hidden = w.hidden = false;
+    if (!db) { w.append(el("div", { class: "vacio-lista" }, conectado ? "Inicia sesión para ver tus productos." : "Cargando…")); return; }
+    if (!proyectos.length) { w.append(el("div", { class: "vacio-lista" }, "Crea tu primer producto con el formulario: Claude te enviará aquí 5 ideas de video para elegir.")); return; }
+    const puede = !!db && puedeEscribir;
+    for (const pr of [...proyectos].sort((a, b) => String(b.creado).localeCompare(String(a.creado)))) {
+      const c = el("article", { class: "proyecto" });
+      c.append(el("span", { class: "tipo" }, "Producto"), el("h3", {}, pr.nombre || "(sin nombre)"));
+      if (pr.que) c.append(el("p", { class: "que" }, String(pr.que).slice(0, 240)));
+      const ideas = Array.isArray(pr.ideas) ? pr.ideas.filter((x) => x && x.titulo) : [];
+      const usadas = new Set(pedidos.filter((p) => p.deProyecto === pr.id).map((p) => String(p.ideaVideo || "").split(" — ")[0]));
+      if (pr.ideasEstado === "pedidas") c.append(trabaja({ ...pr, titulo: pr.nombre, dice: pr.dice || "pensando 5 ideas de video" }, "proyectos"));
+      if (ideas.length) {
+        const ul = el("ul", { class: "ideas" });
+        ideas.forEach((idea) => {
+          const li = el("li"); li.append(el("b", {}, String(idea.titulo)));
+          if (idea.gancho) li.append(el("p", {}, String(idea.gancho)));
+          const ya = usadas.has(String(idea.titulo));
+          const b = el("button", { class: ya ? "boton claro" : "boton" }, ya ? "Ya pedido" : "Hacer este video"), m = el("span", { class: "quien" });
+          b.disabled = !puede || ya;
+          b.onclick = async () => { b.disabled = true; await haceVideo(pr, String(idea.titulo) + (idea.gancho ? " — " + String(idea.gancho) : ""), m); };
+          li.append(b, m); ul.append(li);
+        });
+        c.append(el("span", { class: "quien" }, "Elige una idea y Claude te escribe el guion:"), ul);
+      }
+      const fila = el("div", { style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap" });
+      if (pr.ideasEstado !== "pedidas") {
+        const b = el("button", { class: "boton claro" }, ideas.length ? "Otras 5 ideas" : "Pedir 5 ideas"), m = el("span", { class: "quien" });
+        b.disabled = !puede; b.onclick = async () => { b.disabled = true; await pideIdeas(pr, m); };
+        fila.append(b, m);
+      }
+      const det = el("details", { class: "propia" }); det.append(el("summary", { class: "quien", style: "cursor:pointer" }, "Tengo mi propia idea"));
+      const ta = el("textarea", { placeholder: "Cuenta la idea del video en una o dos frases", maxlength: "600" }), bp = el("button", { class: "boton", style: "justify-self:start" }, "Pedir este video"), mp = el("span", { class: "quien" });
+      bp.disabled = !puede;
+      bp.onclick = async () => { const t = ta.value.trim(); if (t.length < 8) { mp.textContent = "Escribe la idea en una frase."; return; } bp.disabled = true; await haceVideo(pr, t, mp); bp.disabled = false; ta.value = ""; };
+      det.append(ta, bp, mp);
+      c.append(fila, det);
+      w.append(c);
+    }
+  }
+
   // las dos vistas, por el #
   function vista() {
     const ped = SOCIO || location.hash === "#pedidos";
@@ -827,10 +927,13 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
   function todo() {
     if (SOCIO) {
       cabeza(); for (const e of [$("cifras"), $("barra"), document.querySelector(".nav"), $("vista-calendario")]) e.style.display = "none";
-      for (const id of ["op-dia", "op-idea"]) $(id).hidden = true;
+      document.querySelector("#nuevo .opciones").style.display = "none";
       document.querySelector("#campo-prod .ayuda").textContent = "Claude solo dirá en el video lo que escribas aquí.";
       $("n-notas").placeholder = "Por ejemplo: más corto, con humor, para publicar el viernes";
-      ponModo("prod"); lista(); vista(); return;
+      document.querySelector("#nuevo h2").textContent = "Nuevo producto";
+      $("n-enviar").textContent = "Crear proyecto";
+      for (const e of [$("p-estilo"), document.querySelector('label[for="p-estilo"]')]) e.style.display = "none";
+      ponModo("prod"); pintaProyectos(); lista(); vista(); return;
     }
     cabeza(); cabecera(); filtros(); mes(); otros(); lista(); selectorDias(); vista();
   }
@@ -847,7 +950,8 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     const w = user ? await user.can("data.write") : null;
     puedeEscribir = w !== false;
     let espera = setTimeout(() => { aviso.textContent = "No se pudo cargar el estado del equipo todavía; lo que ves puede no estar al día."; aviso.dataset.tono = "mal"; }, 10000);
-    if (SOCIO) { clearTimeout(espera); aviso.textContent = puedeEscribir ? "Pide un video con el formulario. Aquí verás cada paso para aprobarlo." : "Solo lectura: puedes ver los pedidos y sus videos."; }
+    if (SOCIO) db.collection("proyectos").onSnapshot((snap) => { proyectos = snap.docs.filter((d) => d.exists).map((d) => ({ id: d.id, ...d.data() })); pintaProyectos(); }, () => { $("proyectos").replaceChildren(el("div", { class: "vacio-lista" }, "Se perdió la conexión. Recarga la página.")); });
+    if (SOCIO) { clearTimeout(espera); aviso.textContent = puedeEscribir ? "Crea tu producto con el formulario: Claude te propone ideas de video y tú apruebas cada paso." : "Solo lectura: puedes ver los pedidos y sus videos."; }
     else db.collection("dias").onSnapshot((snap) => {
       for (const k of Object.keys(equipo)) delete equipo[k];
       for (const doc of snap.docs) if (doc.exists) equipo[doc.id] = doc.data();
@@ -856,7 +960,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     }, () => { clearTimeout(espera); aviso.textContent = "Se perdió la conexión con el estado del equipo. Recarga la página para volver a intentarlo."; aviso.dataset.tono = "mal"; });
     db.collection("pedidos").onSnapshot((snap) => {
       pedidos = snap.docs.filter((d) => d.exists).map((d) => ({ id: d.id, ...d.data() })).filter((p) => !SOCIO || p.tipo === "producto");
-      lista(); selectorDias();
+      lista(); selectorDias(); pintaProyectos();
       if (abiertoPedido) pintaPedido();
     }, () => { $("lista").replaceChildren(el("div", { class: "vacio-lista" }, "Se perdió la conexión con los pedidos. Recarga la página.")); });
     lista();

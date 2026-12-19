@@ -1,0 +1,17 @@
+{
+  "titulo": "Mi mamá y mi pedido",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "voz": { "id": "86V9x9hrQds83qf7zaGn" },
+  "frases": [
+    { "texto": "«Mija, llegó un paquete… y no pagué envío».", "clave": "envío", "hook": true },
+    { "texto": "Mi mamá, en la puerta, mirando la caja con desconfianza.", "clave": "desconfianza", "hook": true },
+    { "texto": "«Es que el envío es gratis, ma. Es mi gloss con luz».", "clave": "gratis" },
+    { "texto": "Cinco minutos después, ya lo tenía puesto, mirándose en el espejo de la tapa.", "clave": "espejo" },
+    { "texto": "«Ah no, este tono me queda divino. Este es mío».", "clave": "mío" },
+    { "texto": "«Pide el tuyo, que vienen cinco tonos».", "clave": "cinco" },
+    { "texto": "«Pues pido dos: uno para mí y otro para su tía».", "clave": "tía" },
+    { "texto": "El lip gloss de Innata, con envío gratis a toda Colombia.", "clave": "gratis" },
+    { "texto": "Envíaselo a tu mamá, o etiquétala aquí.", "clave": "mamá" }
+  ]
+}

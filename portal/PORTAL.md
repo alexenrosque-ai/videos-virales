@@ -17,7 +17,7 @@ chat). Todo lo demás (`AGENTS.md`, `METODO.md`, `aprendido.md`, `preferencias.m
 ## Los datos
 
 - `pedidos/<id>`: un pedido.
-  - `titulo`, `tipo` (`"dia"` o `"idea"`), `dia` (número del calendario o null), `cal` (el id del calendario, de
+  - `titulo`, `tipo` (`"dia"`, `"idea"` o `"producto"`), `dia` (número del calendario o null), `cal` (el id del calendario, de
     `portal/fuente/calendarios.json`; si falta, es el primero, `2026-12`), `idea`, `notas` (indicaciones).
   - `aviso`: `"ok"` si el aviso a Claude llegó; si no, el motivo (y `avisoTexto`, lo que decía).
   - `etapa`: `guion` → `escenas` → `final` → `entregado` (o `cancelado`: no se toca).
@@ -30,6 +30,20 @@ chat). Todo lo demás (`AGENTS.md`, `METODO.md`, `aprendido.md`, `preferencias.m
 - `pedidos/<id>/escenas/<n>`: `{ n, nombre, hasta, video, version, estado: "pendiente"|"aprobada"|"cambios", cambios }`.
 - `dias/d<n>` (primer calendario) o `dias/<id del calendario>-d<n>` (los demás): el estado de cada día (`por-hacer`,
   `produccion`, `listo`, `publicado`), `nota`, `por`, `cuando`.
+
+## Los pedidos de producto nuevo (`tipo: "producto"`, id `prod-…`)
+
+Un video para un producto que **no es de Innata** (de otra marca o de un cliente). El pedido trae `producto`:
+`{ nombre, que, quien, oferta, cierre, marca, color, estilo }` (todo texto; `color`, si viene, en `#rrggbb`).
+- El video sigue el método de siempre (`METODO.md`, estilo 2D), pero **sin nada de Innata**: ni su marca de agua, ni
+  «El brillo con el que naciste», ni su cierre, ni sus piezas de producto (el gloss, la mantequilla). El producto se
+  dibuja nuevo en el `mundo.js` del proyecto, con lo que cuenta el pedido.
+- Solo se dice lo que escribió el equipo en `que`, `oferta` y `cierre`: nada de inventar cifras, promesas ni
+  beneficios. Si falta algo que el guion necesita, se dice en el `dice` y en el guion se deja fuera.
+- El cierre: `cierre` si lo trae; si no, el de `preferencias.md` adaptado al producto. La marca de agua, si hay `marca`,
+  su nombre; si no, ninguna. El color de la miniatura y de los acentos: `color` si viene; si no, uno que vaya con el
+  producto (no el de Innata). Las descripciones, con su @ si viene en `marca`; si no, sin cuenta.
+- `estilo` es el tipo de video que pidieron («Que lo decida Claude»: el que mejor le vaya).
 
 ## Los calendarios
 

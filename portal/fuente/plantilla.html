@@ -138,8 +138,12 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
 .nuevo { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 12px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); }
 .nuevo h2 { font-family: var(--display); font-weight: 400; font-size: 28px; }
 .nuevo label { font-size: 13px; font-weight: 600; }
-.nuevo select, .nuevo textarea, .cambios textarea { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.nuevo select, .nuevo textarea, .nuevo input[type="text"], .cambios textarea { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
 .nuevo textarea { min-height: 80px; resize: vertical; }
+.nuevo [hidden] { display: none !important; }
+.nuevo .fila-color { display: flex; gap: 10px; align-items: center; }
+.nuevo input[type="color"] { width: 44px; height: 34px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: 2px; }
+.nuevo .ayuda { font-size: 12px; color: var(--muted, inherit); opacity: .8; margin: -2px 0 0; }
 .opciones { display: flex; gap: 6px; }
 .vacio-lista { border: 1px dashed var(--line); border-radius: 14px; padding: 26px; color: var(--muted); text-align: center; }
 .guion { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
@@ -230,6 +234,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
         <div class="opciones" role="radiogroup" aria-label="Qué video">
           <button type="button" class="chip" id="op-dia" aria-pressed="true">Del calendario</button>
           <button type="button" class="chip" id="op-idea" aria-pressed="false">Idea nueva</button>
+          <button type="button" class="chip" id="op-prod" aria-pressed="false">Producto nuevo</button>
         </div>
         <div id="campo-dia" style="display:grid;gap:6px">
           <label for="n-dia">Día</label>
@@ -238,6 +243,31 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
         <div id="campo-idea" style="display:grid;gap:6px" hidden>
           <label for="n-idea">La idea</label>
           <textarea id="n-idea" placeholder="Por ejemplo: ¿por qué los labios se agrietan con el frío?"></textarea>
+        </div>
+        <div id="campo-prod" style="display:grid;gap:6px" hidden>
+          <p class="ayuda">Para cualquier producto o marca, aunque no sea de Innata. Claude solo dirá lo que escribas aquí.</p>
+          <label for="p-nombre">El producto</label>
+          <input type="text" id="p-nombre" maxlength="120" placeholder="Por ejemplo: Termo Frío 24h, de la marca Nevada">
+          <label for="p-que">Qué es y qué lo hace especial</label>
+          <textarea id="p-que" placeholder="Por ejemplo: un termo de acero que mantiene el agua fría 24 horas; no suda ni gotea; viene en 6 colores"></textarea>
+          <label for="p-quien">Para quién es</label>
+          <input type="text" id="p-quien" maxlength="200" placeholder="Por ejemplo: gente que va al gimnasio o trabaja en la calle">
+          <label for="p-oferta">Precio u oferta (opcional)</label>
+          <input type="text" id="p-oferta" maxlength="200" placeholder="Por ejemplo: $59.900, envío gratis, pago contraentrega">
+          <label for="p-cierre">Qué debe hacer quien lo vea (opcional)</label>
+          <input type="text" id="p-cierre" maxlength="200" placeholder="Por ejemplo: comentar «quiero», escribir al WhatsApp, entrar al link del perfil">
+          <label for="p-marca">La marca y su cuenta (opcional)</label>
+          <input type="text" id="p-marca" maxlength="120" placeholder="Por ejemplo: Nevada · @nevada.co">
+          <label for="p-color">Color de la marca (opcional)</label>
+          <div class="fila-color"><input type="color" id="p-color" value="#2d6cdf"><label style="font-weight:400"><input type="checkbox" id="p-concolor"> Usar este color</label></div>
+          <label for="p-estilo">Qué tipo de video</label>
+          <select id="p-estilo">
+            <option value="Que lo decida Claude">Que lo decida Claude</option>
+            <option value="Explicativo: cómo funciona y por qué sirve">Explicativo: cómo funciona y por qué sirve</option>
+            <option value="Humor: una situación que todos han vivido">Humor: una situación que todos han vivido</option>
+            <option value="Antes y después: el problema y la solución">Antes y después: el problema y la solución</option>
+            <option value="Lanzamiento: llega algo nuevo">Lanzamiento: llega algo nuevo</option>
+          </select>
         </div>
         <label for="n-notas">Indicaciones (opcional)</label>
         <textarea id="n-notas" placeholder="Por ejemplo: que salga la tapa negra, más corto, para publicar el viernes"></textarea>
@@ -527,6 +557,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     const f = el("div", { style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap" }); f.append(b, m); w.append(f);
     return w;
   }
+  const etiquetaTipo = (p) => p.tipo === "dia" ? `${calDe(p.cal).nombre} · día ${p.dia}` : p.tipo === "producto" ? "Producto nuevo" : "Idea nueva";
   const leTocaAClaude = (p) => p.turno === "claude" && p.etapa !== "entregado" && p.etapa !== "cancelado";
   function pasos(p) {
     const w = el("div", { class: "pasos" }), i = ORDEN.indexOf(p.etapa);
@@ -544,7 +575,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     for (const p of orden) {
       const [t, txt] = turnoTexto(p);
       const b = el("button", { class: "pedido", "data-turno": t });
-      b.append(el("span", { class: "tipo", "data-t": p.tipo === "dia" ? "Promo" : "" }, p.tipo === "dia" ? `${calDe(p.cal).nombre} · día ${p.dia}` : "Idea nueva"), el("h3", {}, p.titulo || "(sin título)"), pasos(p), leTocaAClaude(p) ? trabaja(p) : el("span", { class: "turno", "data-t": t }, txt));
+      b.append(el("span", { class: "tipo", "data-t": p.tipo === "dia" ? "Promo" : "" }, etiquetaTipo(p)), el("h3", {}, p.titulo || "(sin título)"), pasos(p), leTocaAClaude(p) ? trabaja(p) : el("span", { class: "turno", "data-t": t }, txt));
       b.onclick = () => abrirPedido(p.id);
       l.append(b);
     }
@@ -562,20 +593,22 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     if (v) s.value = v;
   }
 
-  async function crearPedido({ tipo, dia, cal: calId, idea, notas }, msg) {
+  async function crearPedido({ tipo, dia, cal: calId, idea, notas, producto }, msg) {
     const c = calDe(calId);
     if (!db) return null;
     const d = tipo === "dia" ? c.dias.find((x) => x.n === dia) : null;
     const id = user ? await user.id() : null;
     const ahora = new Date().toISOString();
-    const cuerpo = { titulo: d ? d.tema : (idea || "").slice(0, 140), tipo, dia: d ? d.n : null, cal: d ? c.id : null, idea: idea || "", notas: notas || "", creado: ahora, actualizado: ahora, etapa: "guion", turno: "claude", dice: "" };
+    if (tipo === "producto") idea = [producto.nombre + ": " + producto.que, producto.quien && "Para: " + producto.quien, producto.oferta && "Oferta: " + producto.oferta, producto.cierre && "Cierre: " + producto.cierre, producto.marca && "Marca: " + producto.marca, "Tipo de video: " + producto.estilo].filter(Boolean).join("\n");
+    const cuerpo = { titulo: d ? d.tema : tipo === "producto" ? producto.nombre.slice(0, 140) : (idea || "").slice(0, 140), tipo, dia: d ? d.n : null, cal: d ? c.id : null, idea: idea || "", notas: notas || "", creado: ahora, actualizado: ahora, etapa: "guion", turno: "claude", dice: "" };
+    if (tipo === "producto") cuerpo.producto = producto;
     if (id) cuerpo.por = id;
     msg.textContent = "Enviando…";
     const boton = document.activeElement;
-    const resumenNuevo = `Nuevo pedido: ${d ? "día " + d.n + " del calendario «" + c.nombre + "» (" + c.id + ", «" + d.tema + "»)" : "idea nueva («" + (idea || "").slice(0, 300) + "»)"}${notas ? ". Indicaciones: " + notas.slice(0, 600) : ""}.`;
+    const resumenNuevo = `Nuevo pedido: ${d ? "día " + d.n + " del calendario «" + c.nombre + "» (" + c.id + ", «" + d.tema + "»)" : tipo === "producto" ? "producto nuevo, no de Innata («" + (idea || "").slice(0, 600) + "»)" : "idea nueva («" + (idea || "").slice(0, 300) + "»)"}${notas ? ". Indicaciones: " + notas.slice(0, 600) : ""}.`;
     const aviso = avisaClaude(boton, resumenNuevo);
     try {
-      const ref = db.collection("pedidos").doc(tipo === "dia" ? (c.id === CALS[0].id ? "" : c.id + "-") + "dia-" + d.n + "-" + Date.now().toString(36) : "idea-" + Date.now().toString(36));
+      const ref = db.collection("pedidos").doc(tipo === "dia" ? (c.id === CALS[0].id ? "" : c.id + "-") + "dia-" + d.n + "-" + Date.now().toString(36) : (tipo === "producto" ? "prod-" : "idea-") + Date.now().toString(36));
       await ref.set(cuerpo);
       if (d) { const prev = equipo[clave(c, d.n)] || {}; await db.doc("dias/" + clave(c, d.n)).set({ ...prev, estado: "produccion", cuando: ahora, ...(id ? { por: id } : {}) }); }
       const ok = await aviso;
@@ -590,13 +623,35 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
 
   // el formulario
   let modo = "dia";
-  $("op-dia").onclick = () => { modo = "dia"; $("op-dia").setAttribute("aria-pressed", "true"); $("op-idea").setAttribute("aria-pressed", "false"); $("campo-dia").hidden = false; $("campo-idea").hidden = true; };
-  $("op-idea").onclick = () => { modo = "idea"; $("op-idea").setAttribute("aria-pressed", "true"); $("op-dia").setAttribute("aria-pressed", "false"); $("campo-dia").hidden = true; $("campo-idea").hidden = false; };
+  function ponModo(m) {
+    modo = m;
+    for (const [k, campo] of [["dia", "campo-dia"], ["idea", "campo-idea"], ["prod", "campo-prod"]]) { $("op-" + k).setAttribute("aria-pressed", String(k === m)); $(campo).hidden = k !== m; }
+  }
+  $("op-dia").onclick = () => ponModo("dia");
+  $("op-idea").onclick = () => ponModo("idea");
+  $("op-prod").onclick = () => ponModo("prod");
+  const leeProducto = () => {
+    const v = (id) => $(id).value.trim();
+    const pr = { nombre: v("p-nombre"), que: v("p-que"), quien: v("p-quien"), oferta: v("p-oferta"), cierre: v("p-cierre"), marca: v("p-marca"), estilo: $("p-estilo").value };
+    if ($("p-concolor").checked) pr.color = $("p-color").value;
+    return pr;
+  };
+  const limpiaProducto = () => { for (const id of ["p-nombre", "p-que", "p-quien", "p-oferta", "p-cierre", "p-marca"]) $(id).value = ""; $("p-concolor").checked = false; $("p-estilo").selectedIndex = 0; };
   $("nuevo").addEventListener("submit", async (e) => {
     e.preventDefault();
     const msg = $("n-msg"), notas = $("n-notas").value.trim();
     if (modo === "idea" && $("n-idea").value.trim().length < 8) { msg.textContent = "Escribe la idea en una frase."; return; }
     if (modo === "dia" && !$("n-dia").value) { msg.textContent = "Elige un día."; return; }
+    if (modo === "prod") {
+      const pr = leeProducto();
+      if (pr.nombre.length < 2) { msg.textContent = "Escribe el nombre del producto."; $("p-nombre").focus(); return; }
+      if (pr.que.length < 10) { msg.textContent = "Cuenta qué es el producto y qué lo hace especial."; $("p-que").focus(); return; }
+      $("n-enviar").disabled = true;
+      const id = await crearPedido({ tipo: "producto", producto: pr, notas }, msg);
+      $("n-enviar").disabled = false;
+      if (id) { limpiaProducto(); $("n-notas").value = ""; abrirPedido(id); }
+      return;
+    }
     $("n-enviar").disabled = true;
     const [calSel, diaSel] = $("n-dia").value.split("|");
     const id = await crearPedido(modo === "dia" ? { tipo: "dia", cal: calSel, dia: Number(diaSel), notas } : { tipo: "idea", idea: $("n-idea").value.trim(), notas }, msg);
@@ -656,12 +711,19 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     c.querySelectorAll("video").forEach((v) => videos.set(v.getAttribute("src"), v));
     c.replaceChildren();
     const top = el("div", { class: "top", style: "display:flex;justify-content:space-between;gap:12px" });
-    const tit = el("div"); tit.append(el("div", { class: "tipo" }, p.tipo === "dia" ? `${calDe(p.cal).nombre} · día ${p.dia}` : "Idea nueva"), el("h2", { id: "p-titulo", style: "font-family:var(--display);font-weight:400;font-size:32px;line-height:1.05" }, p.titulo || ""));
+    const tit = el("div"); tit.append(el("div", { class: "tipo" }, etiquetaTipo(p)), el("h2", { id: "p-titulo", style: "font-family:var(--display);font-weight:400;font-size:32px;line-height:1.05" }, p.titulo || ""));
     const x = el("button", { class: "cerrar", "aria-label": "Cerrar" }, "✕"); x.onclick = () => $("dlg-pedido").close();
     top.append(tit, x); c.append(top, pasos(p));
     const [t, txt] = turnoTexto(p); c.append(leTocaAClaude(p) ? trabaja(p) : el("span", { class: "turno", "data-t": t }, txt));
     c.append(el("p", { class: "quien", id: "p-estado", "aria-live": "polite", style: "margin:0" }, mensajePedido));
     if (p.notas) { const n = el("div", { class: "dato" }); n.append(el("h3", {}, "Indicaciones del pedido"), el("p", {}, p.notas)); c.append(n); }
+    if (p.tipo === "producto" && p.producto) {
+      const pr = p.producto, n = el("div", { class: "dato" }); n.append(el("h3", {}, "El producto"));
+      for (const [k, t] of [["nombre", "Producto"], ["que", "Qué es"], ["quien", "Para quién"], ["oferta", "Precio u oferta"], ["cierre", "Qué debe hacer quien lo vea"], ["marca", "Marca"], ["estilo", "Tipo de video"]])
+        if (pr[k]) { const q = el("p", {}); q.append(el("b", {}, t + ": "), document.createTextNode(String(pr[k]))); n.append(q); }
+      if (typeof pr.color === "string" && /^#[0-9a-fA-F]{6}$/.test(pr.color)) { const q = el("p", {}); q.append(el("b", {}, "Color: "), el("span", { style: `display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;background:${pr.color}` }), document.createTextNode(" " + pr.color)); n.append(q); }
+      c.append(n);
+    }
     if (p.tipo === "idea" && p.idea) { const n = el("div", { class: "dato" }); n.append(el("h3", {}, "La idea"), el("p", {}, p.idea)); c.append(n); }
     const puede = !!db && puedeEscribir, esperaEquipo = p.turno === "equipo";
 

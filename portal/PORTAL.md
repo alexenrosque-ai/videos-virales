@@ -67,6 +67,12 @@ https://claude.ai/artifact/UXXjJJ2xbMd9E6y4kpYxNA: para el socio, **solo** pedid
   instante (queda `aviso: "sin-comentarios"`). Al dueño del portal, al abrirlo, le sale arriba «Pasarle a Claude los
   avisos pendientes»: un toque y llega un solo aviso «[Portal Socio] Avisos del socio: …» con todos. Al revisar el portal
   del socio se trabaja todo lo que tenga `turno == "claude"`, haya llegado el aviso o no.
+- **La señal automática del socio:** cuando el socio pide o aprueba algo y no puede comentar, su página guarda el
+  cambio con `aviso: "pagina"` y se vuelve a guardar a sí misma (la página lleva su propia fuente). Eso despierta esta
+  sesión como «el portal del socio se volvió a guardar». Al recibirlo: lee `pedidos` y `proyectos` del portal del socio
+  y trabaja todo lo que tenga `turno == "claude"` (el texto del aviso está en `avisoTexto`). La próxima vez que publiques
+  el portal del socio, la versión guardada por la página es igual a la tuya: publícala igual.
+  Si `node portal/fuente/armar-socio.cjs` cambia, la fuente embebida se rehace sola.
 - Nunca se copia al portal del socio nada del portal de Innata. El portal de Innata (solo su dueño) tiene un enlace
   «Ver el portal del socio →» (`portal/fuente/socio.json`).
 

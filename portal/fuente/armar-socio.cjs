@@ -13,6 +13,12 @@ html = html.replace("Para cualquier producto o marca, aunque no sea de Innata. C
 const quedan = html.match(/.{0,40}innata.{0,40}/gi);
 if (quedan) { console.error("El portal del socio aún menciona Innata:\n" + quedan.join("\n")); process.exit(1); }
 const m = html.match(/<script>\n([\s\S]*)<\/script>\s*$/); new Function(m[1]);
+// la página lleva su propia fuente, para volver a guardarse a sí misma (la señal a Claude cuando el socio aprueba algo)
+const MARCA = "__FUENTE__";
+html = html.replace("\n<script>\n(() => {", () => `\n<script type="application/json" id="fuente-pagina">${MARCA}</script>\n<script>\n(() => {`);
+if (html.split(MARCA).length !== 2) { console.error("La marca de la fuente no está una sola vez"); process.exit(1); }
+const fuente = JSON.stringify(html).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+html = html.replace(MARCA, () => fuente);
 fs.mkdirSync(p.join(OUT, "media"), { recursive: true });
 fs.writeFileSync(p.join(OUT, "index.html"), html);
 console.log("portal-socio/index.html listo");

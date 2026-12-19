@@ -534,19 +534,43 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
   (async () => { try { comentarios = await window.claude?.use?.("comments"); } catch { comentarios = null; } })();
   // se ancla a la pestaña «Pedidos y revisiones», que nunca se redibuja (el botón pulsado sí, al guardarse el cambio)
   let ultimoAviso = "";
+  // en el portal del socio, si el aviso por comentario no se puede (un invitado de fuera), la página se vuelve a guardar
+  // a sí misma: eso le llega a Claude como señal al instante. Se guarda cuando el cambio ya está escrito (aviso "pagina").
+  let artefacto = null, senalPendiente = false, senalTimer = null;
+  if (SOCIO) (async () => { try { artefacto = await window.claude?.use?.("artifact"); } catch { artefacto = null; } })();
+  const porPagina = () => { if (!SOCIO || !artefacto || !document.getElementById("fuente-pagina")) return false; senalPendiente = true; ultimoAviso = "pagina"; return true; };
   async function avisaClaude(_boton, texto) {
     const c = comentarios;
-    if (!c) { ultimoAviso = "sin-comentarios"; return false; }
+    if (!c) { if (porPagina()) return false; ultimoAviso = "sin-comentarios"; return false; }
     try {
       const anchor = await c.anchorFor($("tab-pedidos"));
       const puede = await c.canSendToClaude();
-      if (puede !== "available") { ultimoAviso = puede; return false; }
+      if (puede !== "available") { if (porPagina()) return false; ultimoAviso = puede; return false; }
       await c.sendToClaude({ anchor, text: (SOCIO ? "[Portal Socio] " : "[Portal Innata] ") + texto + " Revisa el portal (portal/PORTAL.md) y haz el paso que toque." });
       ultimoAviso = "ok"; return true;
     } catch (e) { ultimoAviso = e?.code || "error"; return false; }
   }
   const POR_QUE = { writers_only: "solo llega al instante si eres Editor del portal", no_session: "la conversación de Claude no está abierta", off: "el aviso instantáneo no está disponible aquí", consent_required: "falta tu permiso para comentar", "sin-comentarios": "el aviso instantáneo no está disponible aquí" };
-  const avisoTexto = (ok) => ok ? " Claude ya recibió el aviso." : ` Claude lo verá en la próxima revisión (${POR_QUE[ultimoAviso] || "no se pudo avisar al instante"}).`;
+  const PIEL = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>';
+  function senal() {
+    // se llama desde los snapshots: cuando el cambio con aviso "pagina" ya está guardado, la página se guarda a sí misma
+    if (!senalPendiente) return;
+    const hay = [...proyectos, ...pedidos].some((x) => x.aviso === "pagina" && x.turno === "claude");
+    if (!hay) return;
+    senalPendiente = false; clearTimeout(senalTimer);
+    senalTimer = setTimeout(async () => {
+      const f = document.getElementById("fuente-pagina");
+      try {
+        const src = JSON.parse(f.textContent);
+        const html = PIEL + "\n" + src.replace("__FUEN" + "TE__", () => f.textContent) + "<!-- aviso " + new Date().toISOString() + " -->\n</body></html>";
+        await artefacto.publish(html);
+      } catch (e) {
+        if (e?.code === "conflict") return; // otra vista guardó a la vez: la señal ya salió
+        for (const [c, x] of [...proyectos.map((x) => ["proyectos", x]), ...pedidos.map((x) => ["pedidos", x])]) if (x.aviso === "pagina" && x.turno === "claude") { try { await db.doc(c + "/" + x.id).update({ aviso: "sin-comentarios" }); } catch {} }
+      }
+    }, 1500);
+  }
+  const avisoTexto = (ok) => ok || ultimoAviso === "pagina" ? " Claude ya recibió el aviso." : ` Claude lo verá en la próxima revisión (${POR_QUE[ultimoAviso] || "no se pudo avisar al instante"}).`;
 
   const media = (p) => (typeof p === "string" && /^media\/[A-Za-z0-9._-]+$/.test(p) ? p : null);
 
@@ -562,7 +586,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
   // la barra de «Claude está trabajando», mientras le toca a Claude
   function trabaja(p, col = "pedidos") {
     const w = el("div", { class: "trabaja", role: "status" });
-    const fallo = !p.trabajando && p.aviso && p.aviso !== "ok";
+    const fallo = !p.trabajando && p.aviso && p.aviso !== "ok" && p.aviso !== "pagina";
     if (fallo && SOCIO && !esDueno) { w.append(el("span", {}, "Recibido. Claude lo empieza en cuanto se le pase el aviso.")); w.append(el("i", { "aria-hidden": "true" })); return w; }
     const txt = p.trabajando ? "Claude está trabajando" + (p.dice ? ": " + p.dice : "…") : fallo ? `El aviso no le llegó a Claude (${POR_QUE[p.aviso] || "no se pudo avisar"}).` : "Claude recibió el aviso y empieza en un momento…";
     w.append(el("span", {}, txt));
@@ -843,8 +867,9 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
   let proyectos = [], esDueno = false;
   // el socio (invitado de fuera) no puede avisar a Claude al instante: el dueño del portal le pasa sus avisos con un toque
   function pendientesSocio() {
+    senal();
     const w = $("pend-socio"); if (!SOCIO || !esDueno) { w.hidden = true; return; }
-    const pend = [...proyectos.map((x) => ["proyectos", x]), ...pedidos.map((x) => ["pedidos", x])].filter(([, x]) => x.turno === "claude" && !x.trabajando && x.aviso && x.aviso !== "ok" && x.etapa !== "entregado" && x.etapa !== "cancelado");
+    const pend = [...proyectos.map((x) => ["proyectos", x]), ...pedidos.map((x) => ["pedidos", x])].filter(([, x]) => x.turno === "claude" && !x.trabajando && x.aviso && x.aviso !== "ok" && x.aviso !== "pagina" && x.etapa !== "entregado" && x.etapa !== "cancelado");
     w.replaceChildren(); w.hidden = !pend.length; w.style.display = pend.length ? "grid" : "none";
     if (!pend.length) return;
     const b = el("button", { class: "boton" }, `Pasarle a Claude ${pend.length === 1 ? "el aviso pendiente" : "los " + pend.length + " avisos pendientes"}`), m = el("span", { class: "quien" });

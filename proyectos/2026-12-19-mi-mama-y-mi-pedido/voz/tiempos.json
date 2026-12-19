@@ -1,0 +1,701 @@
+{
+  "firma": "4c7254a9d308",
+  "duracion": 31.6,
+  "frases": [
+    {
+      "n": 1,
+      "texto": "«Mija, llegó un paquete… y no pagué envío».",
+      "clave": "envío",
+      "inicio": 0,
+      "fin": 3.2
+    },
+    {
+      "n": 2,
+      "texto": "Mi mamá, en la puerta, mirando la caja con desconfianza.",
+      "clave": "desconfianza",
+      "inicio": 3.68,
+      "fin": 7.2
+    },
+    {
+      "n": 3,
+      "texto": "«Es que el envío es gratis, ma. Es mi gloss con luz».",
+      "clave": "gratis",
+      "inicio": 7.52,
+      "fin": 10.32
+    },
+    {
+      "n": 4,
+      "texto": "Cinco minutos después, ya lo tenía puesto, mirándose en el espejo de la tapa.",
+      "clave": "espejo",
+      "inicio": 10.72,
+      "fin": 15.12
+    },
+    {
+      "n": 5,
+      "texto": "«Ah no, este tono me queda divino. Este es mío».",
+      "clave": "mío",
+      "inicio": 15.44,
+      "fin": 18.96
+    },
+    {
+      "n": 6,
+      "texto": "«Pide el tuyo, que vienen cinco tonos».",
+      "clave": "cinco",
+      "inicio": 19.28,
+      "fin": 21.2
+    },
+    {
+      "n": 7,
+      "texto": "«Pues pido dos: uno para mí y otro para su tía».",
+      "clave": "tía",
+      "inicio": 21.44,
+      "fin": 24.4
+    },
+    {
+      "n": 8,
+      "texto": "El lip gloss de Innata, con envío gratis a toda Colombia.",
+      "clave": "gratis",
+      "inicio": 24.8,
+      "fin": 28.32
+    },
+    {
+      "n": 9,
+      "texto": "Envíaselo a tu mamá, o etiquétala aquí.",
+      "clave": "mamá",
+      "inicio": 28.44,
+      "fin": 30.8
+    }
+  ],
+  "palabras": [
+    {
+      "texto": "«Mija,",
+      "inicio": 0,
+      "fin": 0.64,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "llegó",
+      "inicio": 0.693,
+      "fin": 0.88,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "un",
+      "inicio": 0.92,
+      "fin": 0.96,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "paquete…",
+      "inicio": 1.04,
+      "fin": 2.08,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 2.12,
+      "fin": 2.16,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "no",
+      "inicio": 2.24,
+      "fin": 2.32,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "pagué",
+      "inicio": 2.4,
+      "fin": 2.64,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "envío».",
+      "inicio": 2.76,
+      "fin": 3.2,
+      "frase": 1,
+      "clave": true
+    },
+    {
+      "texto": "Mi",
+      "inicio": 3.68,
+      "fin": 3.84,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "mamá,",
+      "inicio": 3.88,
+      "fin": 4.4,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 4.44,
+      "fin": 4.48,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 4.56,
+      "fin": 4.64,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "puerta,",
+      "inicio": 4.72,
+      "fin": 5.28,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "mirando",
+      "inicio": 5.36,
+      "fin": 5.68,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 5.72,
+      "fin": 5.76,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "caja",
+      "inicio": 5.92,
+      "fin": 6.16,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "con",
+      "inicio": 6.24,
+      "fin": 6.32,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "desconfianza.",
+      "inicio": 6.4,
+      "fin": 7.2,
+      "frase": 2,
+      "clave": true
+    },
+    {
+      "texto": "«Es",
+      "inicio": 7.52,
+      "fin": 7.68,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 7.72,
+      "fin": 7.76,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 7.8,
+      "fin": 7.84,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "envío",
+      "inicio": 7.92,
+      "fin": 8.08,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "es",
+      "inicio": 8.12,
+      "fin": 8.16,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "gratis,",
+      "inicio": 8.24,
+      "fin": 8.72,
+      "frase": 3,
+      "clave": true
+    },
+    {
+      "texto": "ma.",
+      "inicio": 8.84,
+      "fin": 9.2,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "Es",
+      "inicio": 9.24,
+      "fin": 9.28,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "mi",
+      "inicio": 9.36,
+      "fin": 9.44,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "gloss",
+      "inicio": 9.48,
+      "fin": 9.68,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "con",
+      "inicio": 9.76,
+      "fin": 9.84,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "luz».",
+      "inicio": 9.92,
+      "fin": 10.32,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "Cinco",
+      "inicio": 10.72,
+      "fin": 10.96,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "minutos",
+      "inicio": 11.04,
+      "fin": 11.36,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "después,",
+      "inicio": 11.44,
+      "fin": 12.08,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "ya",
+      "inicio": 12.16,
+      "fin": 12.24,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "lo",
+      "inicio": 12.28,
+      "fin": 12.32,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "tenía",
+      "inicio": 12.4,
+      "fin": 12.64,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "puesto,",
+      "inicio": 12.8,
+      "fin": 13.36,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "mirándose",
+      "inicio": 13.44,
+      "fin": 13.84,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 13.88,
+      "fin": 13.92,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 13.96,
+      "fin": 14,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "espejo",
+      "inicio": 14.08,
+      "fin": 14.48,
+      "frase": 4,
+      "clave": true
+    },
+    {
+      "texto": "de",
+      "inicio": 14.52,
+      "fin": 14.56,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 14.64,
+      "fin": 14.72,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "tapa.",
+      "inicio": 14.8,
+      "fin": 15.12,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "«Ah",
+      "inicio": 15.44,
+      "fin": 15.68,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "no,",
+      "inicio": 15.84,
+      "fin": 16.32,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "este",
+      "inicio": 16.44,
+      "fin": 16.56,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "tono",
+      "inicio": 16.64,
+      "fin": 16.8,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "me",
+      "inicio": 16.88,
+      "fin": 16.96,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "queda",
+      "inicio": 17.08,
+      "fin": 17.2,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "divino.",
+      "inicio": 17.28,
+      "fin": 18.16,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "Este",
+      "inicio": 18.24,
+      "fin": 18.48,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "es",
+      "inicio": 18.56,
+      "fin": 18.64,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "mío».",
+      "inicio": 18.72,
+      "fin": 18.96,
+      "frase": 5,
+      "clave": true
+    },
+    {
+      "texto": "«Pide",
+      "inicio": 19.28,
+      "fin": 19.44,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 19.48,
+      "fin": 19.52,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "tuyo,",
+      "inicio": 19.6,
+      "fin": 20,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 20.04,
+      "fin": 20.08,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "vienen",
+      "inicio": 20.12,
+      "fin": 20.4,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "cinco",
+      "inicio": 20.48,
+      "fin": 20.64,
+      "frase": 6,
+      "clave": true
+    },
+    {
+      "texto": "tonos».",
+      "inicio": 20.72,
+      "fin": 21.2,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "«Pues",
+      "inicio": 21.44,
+      "fin": 21.6,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "pido",
+      "inicio": 21.68,
+      "fin": 21.92,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "dos:",
+      "inicio": 22.04,
+      "fin": 22.48,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "uno",
+      "inicio": 22.56,
+      "fin": 22.64,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "para",
+      "inicio": 22.72,
+      "fin": 22.96,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "mí",
+      "inicio": 23.04,
+      "fin": 23.2,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 23.44,
+      "fin": 23.52,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "otro",
+      "inicio": 23.6,
+      "fin": 23.76,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "para",
+      "inicio": 23.84,
+      "fin": 23.92,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "su",
+      "inicio": 24,
+      "fin": 24.08,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "tía».",
+      "inicio": 24.16,
+      "fin": 24.4,
+      "frase": 7,
+      "clave": true
+    },
+    {
+      "texto": "El",
+      "inicio": 24.8,
+      "fin": 24.88,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "lip",
+      "inicio": 24.96,
+      "fin": 25.12,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "gloss",
+      "inicio": 25.16,
+      "fin": 25.36,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 25.4,
+      "fin": 25.44,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "Innata,",
+      "inicio": 25.52,
+      "fin": 26.08,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "con",
+      "inicio": 26.16,
+      "fin": 26.24,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "envío",
+      "inicio": 26.32,
+      "fin": 26.56,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "gratis",
+      "inicio": 26.64,
+      "fin": 27.04,
+      "frase": 8,
+      "clave": true
+    },
+    {
+      "texto": "a",
+      "inicio": 27.08,
+      "fin": 27.12,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "toda",
+      "inicio": 27.28,
+      "fin": 27.44,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "Colombia.",
+      "inicio": 27.52,
+      "fin": 28.32,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "Envíaselo",
+      "inicio": 28.44,
+      "fin": 28.88,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "a",
+      "inicio": 28.907,
+      "fin": 28.933,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "tu",
+      "inicio": 28.96,
+      "fin": 29.04,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "mamá,",
+      "inicio": 29.08,
+      "fin": 29.6,
+      "frase": 9,
+      "clave": true
+    },
+    {
+      "texto": "o",
+      "inicio": 29.64,
+      "fin": 29.68,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "etiquétala",
+      "inicio": 29.76,
+      "fin": 30.24,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "aquí.",
+      "inicio": 30.32,
+      "fin": 30.8,
+      "frase": 9,
+      "clave": false
+    }
+  ]
+}

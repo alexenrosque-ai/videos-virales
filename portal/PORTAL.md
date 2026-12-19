@@ -63,6 +63,10 @@ https://claude.ai/artifact/UXXjJJ2xbMd9E6y4kpYxNA: para el socio, **solo** pedid
   proyecto) e `ideaVideo` (la idea elegida): su guion sale de esa idea.
 - Sus videos siguen las reglas de «Los pedidos de producto nuevo»: nada de Innata en el video, la miniatura ni las
   descripciones.
+- **Los avisos del socio:** el socio es un invitado de fuera de la organización y su página no puede avisar a Claude al
+  instante (queda `aviso: "sin-comentarios"`). Al dueño del portal, al abrirlo, le sale arriba «Pasarle a Claude los
+  avisos pendientes»: un toque y llega un solo aviso «[Portal Socio] Avisos del socio: …» con todos. Al revisar el portal
+  del socio se trabaja todo lo que tenga `turno == "claude"`, haya llegado el aviso o no.
 - Nunca se copia al portal del socio nada del portal de Innata. El portal de Innata (solo su dueño) tiene un enlace
   «Ver el portal del socio →» (`portal/fuente/socio.json`).
 

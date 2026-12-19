@@ -212,6 +212,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
       <div class="barra" id="barra" aria-hidden="true"></div>
       <div class="aviso" id="aviso">Cargando el estado del equipo…</div>
       <a class="aviso" id="a-socio" hidden target="_blank" rel="noopener">Ver el portal del socio →</a>
+      <div id="pend-socio" hidden style="display:grid;gap:6px;justify-items:end"></div>
     </div>
   </header>
 
@@ -562,6 +563,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
   function trabaja(p, col = "pedidos") {
     const w = el("div", { class: "trabaja", role: "status" });
     const fallo = !p.trabajando && p.aviso && p.aviso !== "ok";
+    if (fallo && SOCIO && !esDueno) { w.append(el("span", {}, "Recibido. Claude lo empieza en cuanto se le pase el aviso.")); w.append(el("i", { "aria-hidden": "true" })); return w; }
     const txt = p.trabajando ? "Claude está trabajando" + (p.dice ? ": " + p.dice : "…") : fallo ? `El aviso no le llegó a Claude (${POR_QUE[p.aviso] || "no se pudo avisar"}).` : "Claude recibió el aviso y empieza en un momento…";
     w.append(el("span", {}, txt));
     if (!fallo) { w.append(el("i", { "aria-hidden": "true" })); return w; }
@@ -838,7 +840,24 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
   // ======== los proyectos del socio ========
   // proyectos/<id>: { nombre, que, quien, oferta, cierre, marca, color, estilo, notas, por, creado, actualizado,
   //   ideasEstado: "pedidas"|"listas", ideas: [{titulo, gancho}], turno: "claude"|"equipo", dice, aviso }
-  let proyectos = [];
+  let proyectos = [], esDueno = false;
+  // el socio (invitado de fuera) no puede avisar a Claude al instante: el dueño del portal le pasa sus avisos con un toque
+  function pendientesSocio() {
+    const w = $("pend-socio"); if (!SOCIO || !esDueno) { w.hidden = true; return; }
+    const pend = [...proyectos.map((x) => ["proyectos", x]), ...pedidos.map((x) => ["pedidos", x])].filter(([, x]) => x.turno === "claude" && !x.trabajando && x.aviso && x.aviso !== "ok" && x.etapa !== "entregado" && x.etapa !== "cancelado");
+    w.replaceChildren(); w.hidden = !pend.length; w.style.display = pend.length ? "grid" : "none";
+    if (!pend.length) return;
+    const b = el("button", { class: "boton" }, `Pasarle a Claude ${pend.length === 1 ? "el aviso pendiente" : "los " + pend.length + " avisos pendientes"}`), m = el("span", { class: "quien" });
+    b.onclick = async () => {
+      b.disabled = true; m.textContent = "Avisando…";
+      const texto = "Avisos del socio: " + pend.map(([c, x]) => x.avisoTexto || `«${String(x.nombre || x.titulo || "").slice(0, 100)}» (${c === "proyectos" ? "proyecto" : "pedido"} ${x.id})`).join(" | ").slice(0, 3000);
+      const ok = await avisaClaude(null, texto);
+      if (ok) for (const [c, x] of pend) { try { await db.doc(c + "/" + x.id).update({ aviso: "ok", avisoTexto: "" }); } catch {} }
+      m.textContent = ok ? "Listo: Claude ya recibió el aviso." : `No llegó (${POR_QUE[ultimoAviso] || ultimoAviso}).`;
+      b.disabled = false;
+    };
+    w.append(b, m);
+  }
   async function crearProyecto(pr, notas, msg) {
     if (!db) { msg.textContent = "Inicia sesión para crear el proyecto."; return false; }
     const ahora = new Date().toISOString(), uid = user ? await user.id() : null;
@@ -950,7 +969,8 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     const w = user ? await user.can("data.write") : null;
     puedeEscribir = w !== false;
     let espera = setTimeout(() => { aviso.textContent = "No se pudo cargar el estado del equipo todavía; lo que ves puede no estar al día."; aviso.dataset.tono = "mal"; }, 10000);
-    if (SOCIO) db.collection("proyectos").onSnapshot((snap) => { proyectos = snap.docs.filter((d) => d.exists).map((d) => ({ id: d.id, ...d.data() })); pintaProyectos(); }, () => { $("proyectos").replaceChildren(el("div", { class: "vacio-lista" }, "Se perdió la conexión. Recarga la página.")); });
+    if (SOCIO) { try { esDueno = !!(user && await user.isOwner()); } catch {} }
+    if (SOCIO) db.collection("proyectos").onSnapshot((snap) => { proyectos = snap.docs.filter((d) => d.exists).map((d) => ({ id: d.id, ...d.data() })); pintaProyectos(); pendientesSocio(); }, () => { $("proyectos").replaceChildren(el("div", { class: "vacio-lista" }, "Se perdió la conexión. Recarga la página.")); });
     if (SOCIO) { clearTimeout(espera); aviso.textContent = puedeEscribir ? "Crea tu producto con el formulario: Claude te propone ideas de video y tú apruebas cada paso." : "Solo lectura: puedes ver los pedidos y sus videos."; }
     else db.collection("dias").onSnapshot((snap) => {
       for (const k of Object.keys(equipo)) delete equipo[k];
@@ -960,7 +980,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     }, () => { clearTimeout(espera); aviso.textContent = "Se perdió la conexión con el estado del equipo. Recarga la página para volver a intentarlo."; aviso.dataset.tono = "mal"; });
     db.collection("pedidos").onSnapshot((snap) => {
       pedidos = snap.docs.filter((d) => d.exists).map((d) => ({ id: d.id, ...d.data() })).filter((p) => !SOCIO || p.tipo === "producto");
-      lista(); selectorDias(); pintaProyectos();
+      lista(); selectorDias(); pintaProyectos(); pendientesSocio();
       if (abiertoPedido) pintaPedido();
     }, () => { $("lista").replaceChildren(el("div", { class: "vacio-lista" }, "Se perdió la conexión con los pedidos. Recarga la página.")); });
     lista();

@@ -9,7 +9,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Que el socio apruebe la escena 1 en su portal.
+- Que el socio apruebe la escena 3 en su portal.
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
@@ -18,7 +18,11 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 - [x] 3. La voz (una sola vez, con el guion cerrado)
 - [x] 4. El plan → plan.md, con sus escenas
 - [ ] 5. Escena por escena (cada una, su borrador aprobado):
-  - [ ] escena 1 (el hook): subida al portal (e1 v1), esperando al socio
+  - [x] escena 1 (el hook)
+  - [x] escena 2 (señor y chica)
+  - [ ] escena 3 (temprano y Delilah): en el portal, esperando al socio
+  - [ ] escena 4 (precio)
+  - [ ] escena 5 (cierre)
 - [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
 - [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,

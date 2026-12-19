@@ -192,7 +192,7 @@ export function globo(g, x, y, txt, s = 1, cola = [0, 1], tam = 46) {
 
 // El frasco de Delilah: vidrio rosa facetado, cuello dorado y tapa en forma de flor, con su etiqueta «Delilah».
 // (x, y): el centro del frasco; esc 1 = ~520 px de alto; spray (0..1): la nube que sale de la boquilla.
-export function frasco(g, x, y, esc = 1, { ang = 0, brillo = 0, spray = 0, t = 0 } = {}) {
+export function frasco(g, x, y, esc = 1, { ang = 0, brillo = 0, spray = 0, t = 0, dir = -1 } = {}) {
   g.save(); g.translate(x, y); g.rotate(ang); g.scale(esc, esc);
   // la sombra
   g.fillStyle = "rgba(0,0,0,0.3)"; g.beginPath(); g.ellipse(0, 200, 170, 26, 0, 0, Math.PI * 1.98); g.fill();
@@ -229,7 +229,7 @@ export function frasco(g, x, y, esc = 1, { ang = 0, brillo = 0, spray = 0, t = 0
   if (brillo > 0.01) k.brillo(g, x + 60 * esc, y - 40 * esc, 260 * esc, "blanca", 0.5 * brillo);
   if (spray > 0.01) {
     g.save(); g.globalCompositeOperation = "lighter";
-    for (let i = 0; i < 40; i++) { const s = (i / 40), px = x - 70 * esc - s * 420 * esc, py = y - 190 * esc + (Math.sin(i * 12.9) * 0.5) * s * 220 * esc;
+    for (let i = 0; i < 40; i++) { const s = (i / 40), px = x + dir * (70 * esc + s * 420 * esc), py = y - 190 * esc + (Math.sin(i * 12.9) * 0.5) * s * 220 * esc;
       g.fillStyle = `rgba(255,220,235,${0.5 * spray * (1 - s)})`; g.beginPath(); g.arc(px, py, (6 + 20 * s) * esc, 0, Math.PI * 1.98); g.fill(); }
     g.restore();
   }
@@ -242,4 +242,21 @@ export function velo(g, al = 0.45) {
   const vg = g.createLinearGradient(0, 180, 0, 660);
   vg.addColorStop(0, `rgba(14,6,10,${al})`); vg.addColorStop(0.6, `rgba(14,6,10,${al * 0.7})`); vg.addColorStop(1, "rgba(14,6,10,0)");
   g.fillStyle = vg; g.fillRect(0, 160, 1080, 520); g.restore();
+}
+
+// Un reloj de pared redondo: (h) la hora en horas (7 = las 7); al pasar el tiempo, las agujas giran.
+export function reloj(g, x, y, r, h, al = 1) {
+  if (al <= 0.01) return;
+  g.save(); g.globalAlpha *= al; g.translate(x, y);
+  g.shadowColor = "rgba(0,0,0,0.35)"; g.shadowBlur = 20; g.shadowOffsetY = 8;
+  g.fillStyle = "#f6efe6"; g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 1.98); g.fill();
+  g.shadowColor = "rgba(0,0,0,0)";
+  g.strokeStyle = `rgb(${ORO})`; g.lineWidth = r * 0.09; g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 1.98); g.stroke();
+  g.strokeStyle = "#5a3a40"; g.lineWidth = r * 0.04; g.lineCap = "round";
+  for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; g.beginPath(); g.moveTo(Math.sin(a) * r * 0.78, -Math.cos(a) * r * 0.78); g.lineTo(Math.sin(a) * r * 0.88, -Math.cos(a) * r * 0.88); g.stroke(); }
+  const ah = (h / 12) * Math.PI * 2, am = (h % 1) * Math.PI * 2;
+  g.lineWidth = r * 0.08; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.sin(ah) * r * 0.5, -Math.cos(ah) * r * 0.5); g.stroke();
+  g.lineWidth = r * 0.05; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.sin(am) * r * 0.75, -Math.cos(am) * r * 0.75); g.stroke();
+  g.fillStyle = "#7c1f44"; g.beginPath(); g.arc(0, 0, r * 0.07, 0, Math.PI * 1.98); g.fill();
+  g.restore();
 }

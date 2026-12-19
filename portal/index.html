@@ -102,6 +102,14 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
 .dato p { margin: 0; }
 .fotos { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
 .fotos img { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: var(--sunk); }
+.chat { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 4px; }
+.chat[open] { gap: 8px; }
+.chat-lista { display: grid; gap: 6px; }
+.chat textarea { width: 100%; min-height: 72px; box-sizing: border-box; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); }
+.burbuja { padding: 8px 12px; border-radius: 14px; max-width: 92%; background: var(--sunk); }
+.burbuja[data-de="tu"] { justify-self: end; background: var(--rosa-suave); }
+.burbuja b { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.burbuja p { margin: 2px 0 0; white-space: pre-wrap; }
 .descargas { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
 .descargas a.boton { text-decoration: none; display: inline-block; }
 .subir-fotos { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
@@ -570,7 +578,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     // que varias vistas lo hagan a la vez.
     if (!SOCIO || !artefacto || !db || senalTimer || !document.getElementById("fuente-pagina")) return;
     const ahora = Date.now();
-    const toca = (x) => x.aviso === "pagina" && x.turno === "claude" && !x.trabajando && (x.senalN || 0) < 4 && (!x.senalEn || ahora - Date.parse(x.senalEn) > 90000);
+    const toca = (x) => x.aviso === "pagina" && (x.turno === "claude" || x.mensajeNuevo) && !x.trabajando && (x.senalN || 0) < 4 && (!x.senalEn || ahora - Date.parse(x.senalEn) > 90000);
     if (![...proyectos, ...pedidos].some(toca)) return;
     senalTimer = setTimeout(async () => {
       const docs = [...proyectos.map((x) => ["proyectos", x]), ...pedidos.map((x) => ["pedidos", x])].filter(([, x]) => toca(x));
@@ -784,6 +792,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     top.append(tit, x); c.append(top, pasos(p));
     const [t, txt] = turnoTexto(p); c.append(leTocaAClaude(p) ? trabaja(p) : el("span", { class: "turno", "data-t": t }, txt));
     c.append(el("p", { class: "quien", id: "p-estado", "aria-live": "polite", style: "margin:0" }, mensajePedido));
+    if (SOCIO) c.append(chatBox("pedidos", p, !!db && puedeEscribir));
     if (p.notas) { const n = el("div", { class: "dato" }); n.append(el("h3", {}, "Indicaciones del pedido"), el("p", {}, p.notas)); c.append(n); }
     if (p.tipo === "producto" && p.producto) {
       const pr = p.producto, n = el("div", { class: "dato" }); n.append(el("h3", {}, "El producto"));
@@ -892,6 +901,40 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
   //   ideasEstado: "pedidas"|"listas", ideas: [{titulo, gancho}], turno: "claude"|"equipo", dice, aviso }
   let proyectos = [], esDueno = false;
 
+  // «Mensaje para Claude»: una conversación corta en cada producto y cada pedido (campo chat del documento:
+  // [{ de: "socio"|"claude", texto, en }]); al enviar queda mensajeNuevo: true y Claude recibe la señal.
+  const borradores = {};
+  function chatBox(col, x, puede, abierto) {
+    const ruta = col + "/" + x.id, chat = Array.isArray(x.chat) ? x.chat.filter((c) => c && typeof c.texto === "string").slice(-40) : [];
+    const det = el("details", { class: "chat" }); if (abierto || chat.length || borradores[ruta]) det.open = true;
+    det.append(el("summary", { class: "quien", style: "cursor:pointer;font-weight:700" }, chat.length ? `Mensajes con Claude (${chat.length})` : "Mensaje para Claude"));
+    const lista = el("div", { class: "chat-lista" });
+    for (const c of chat) { const b = el("div", { class: "burbuja", "data-de": c.de === "claude" ? "claude" : "tu" }); b.append(el("b", {}, c.de === "claude" ? "Claude" : "Tú"), el("p", {}, String(c.texto).slice(0, 2000))); lista.append(b); }
+    if (x.mensajeNuevo) lista.append(el("p", { class: "quien" }, "Claude ya recibió tu mensaje y te responderá aquí."));
+    const ta = el("textarea", { placeholder: "Escríbele a Claude: un cambio, una idea, una pregunta…", maxlength: "1000" });
+    ta.value = borradores[ruta] || ""; ta.oninput = () => { borradores[ruta] = ta.value; };
+    const b = el("button", { class: "boton", type: "button" }, "Enviar a Claude"), m = el("span", { class: "quien" });
+    b.disabled = !puede;
+    b.onclick = async () => {
+      const t = ta.value.trim(); if (t.length < 2) { m.textContent = "Escribe tu mensaje."; return; }
+      b.disabled = true; m.textContent = "Enviando…";
+      const resumen = `Mensaje del socio en «${String(x.nombre || x.titulo || "").slice(0, 100)}» (${col === "proyectos" ? "proyecto" : "pedido"} ${x.id}): ${t.slice(0, 1000)}`;
+      const aviso = avisaClaude(null, resumen);
+      try {
+        const ahora = new Date().toISOString(), nuevo = [...chat, { de: "socio", texto: t.slice(0, 1000), en: ahora }].slice(-40);
+        delete borradores[ruta];
+        await db.doc(ruta).update({ chat: nuevo, mensajeNuevo: true, actualizado: ahora });
+        const ok = await aviso;
+        try { await db.doc(ruta).update({ aviso: ok ? "ok" : ultimoAviso, ...(ok ? {} : { senalN: 0, senalEn: "" }), avisoTexto: ok ? "" : resumen }); } catch {}
+        ta.value = ""; m.textContent = "Enviado." + avisoTexto(ok);
+      } catch (e) { borradores[ruta] = t; m.textContent = e?.code === "invalid_argument" ? "No tienes permiso para escribir." : "No se pudo enviar. Inténtalo de nuevo."; }
+      b.disabled = false;
+    };
+    det.append(lista, ta, el("div", { style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap" }));
+    det.lastChild.append(b, m);
+    return det;
+  }
+
   // descargar el video y la miniatura (en alta calidad si están: final.hd y final.flyerHD)
   let descargas = null;
   const nombreArchivo = (p, ext) => (String(p.titulo || "video").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "video") + ext;
@@ -961,7 +1004,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
   function pendientesSocio() {
     senal();
     const w = $("pend-socio"); if (!SOCIO || !esDueno) { w.hidden = true; return; }
-    const pend = [...proyectos.map((x) => ["proyectos", x]), ...pedidos.map((x) => ["pedidos", x])].filter(([, x]) => x.turno === "claude" && !x.trabajando && x.aviso && x.aviso !== "ok" && x.aviso !== "pagina" && x.etapa !== "entregado" && x.etapa !== "cancelado");
+    const pend = [...proyectos.map((x) => ["proyectos", x]), ...pedidos.map((x) => ["pedidos", x])].filter(([, x]) => (x.turno === "claude" || x.mensajeNuevo) && !x.trabajando && x.aviso && x.aviso !== "ok" && x.aviso !== "pagina" && x.etapa !== "entregado" && x.etapa !== "cancelado");
     w.replaceChildren(); w.hidden = !pend.length; w.style.display = pend.length ? "grid" : "none";
     if (!pend.length) return;
     const b = el("button", { class: "boton" }, `Pasarle a Claude ${pend.length === 1 ? "el aviso pendiente" : "los " + pend.length + " avisos pendientes"}`), m = el("span", { class: "quien" });
@@ -1051,6 +1094,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
       bp.onclick = async () => { const t = ta.value.trim(); if (t.length < 8) { mp.textContent = "Escribe la idea en una frase."; return; } bp.disabled = true; await haceVideo(pr, t, mp); bp.disabled = false; ta.value = ""; };
       det.append(ta, bp, mp);
       c.append(fila, det);
+      if (SOCIO) c.append(chatBox("proyectos", pr, puede));
       w.append(c);
     }
   }

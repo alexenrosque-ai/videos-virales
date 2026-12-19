@@ -76,7 +76,7 @@ https://claude.ai/artifact/UXXjJJ2xbMd9E6y4kpYxNA: para el socio, **solo** pedid
   Si el socio aprobó algo y no llegó el aviso (el portal tiene una versión nueva que no publicaste tú), vuelve a
   vigilarlo: `ArtifactComments` `watch` con `on: false` y luego otra vez `watch` con su `url`.
 - **La señal no es fiable (comprobado):** la página del socio se guarda sola, pero esa versión no siempre despierta esta
-  sesión. Por eso, mientras el socio tenga algo por aprobar, se deja una revisión corta con `send_later` cada 4 minutos
+  sesión. Por eso, mientras el socio tenga algo por aprobar, se deja una revisión corta con `send_later` cada minuto (lo mínimo que permite)
   (si sigue esperando, se programa la siguiente; si pasan 2 horas sin que haga nada, se deja de programar y queda la
   revisión de cada hora). La página reintenta la señal cada 90 s (`senalEn`, `senalN`, hasta 4 veces).
 - Nunca se copia al portal del socio nada del portal de Innata. El portal de Innata (solo su dueño) tiene un enlace

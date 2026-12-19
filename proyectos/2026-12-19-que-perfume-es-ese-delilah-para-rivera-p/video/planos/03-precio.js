@@ -47,7 +47,7 @@ export function dibuja(g, t) {
   terciopelo(g, t);
   // el frasco se corre a la izquierda
   const corre = su(tr(t, T7, T7 + 0.7));
-  const fx = mez(540, 270, corre), fy = mez(1230, 1300, corre), fe = mez(1.7, 1.3, corre);
+  const fx = mez(540, 270, corre), fy = mez(1150, 1270, corre), fe = mez(1.7, 1.3, corre);
   aroma(g, t, fx, fy - 20, mez(2.2, 1.2, corre), 520, -1);
   frasco(g, fx, fy, fe, { ang: -0.06 * corre, brillo: pulso(t, Triv, 0.5), t });
 

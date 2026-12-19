@@ -2,6 +2,12 @@
 // «¿Qué perfume es ese?», el frasco de Delilah y la marca de agua de Rivera PARFUM. Producto nuevo: nada de Innata.
 import * as k from "#kit";
 import { chica } from "#piezas/chica-perfil.js";
+import { cargarProducto, fotoProducto } from "#piezas/foto-producto.js";
+import { existsSync } from "node:fs";
+
+// El frasco real (la foto que subió el socio, recortada): si está, frasco() dibuja ese en vez del dibujado.
+const FOTO_URL = new URL("./fotos/frasco.png", import.meta.url);
+const FOTO = existsSync(FOTO_URL) ? await cargarProducto(FOTO_URL) : null;
 
 const { mez, azar } = k;
 export const ROSA = "232,120,160", ORO = "236,196,140";
@@ -193,6 +199,17 @@ export function globo(g, x, y, txt, s = 1, cola = [0, 1], tam = 46) {
 // El frasco de Delilah: vidrio rosa facetado, cuello dorado y tapa en forma de flor, con su etiqueta «Delilah».
 // (x, y): el centro del frasco; esc 1 = ~520 px de alto; spray (0..1): la nube que sale de la boquilla.
 export function frasco(g, x, y, esc = 1, { ang = 0, brillo = 0, spray = 0, t = 0, dir = -1 } = {}) {
+  if (FOTO) {
+    // el de la foto: base donde estaba la del dibujado, del mismo alto (de la flor a la base)
+    fotoProducto(g, FOTO, x, y + 190 * esc, 470 * esc, { t, ang, destello: brillo > 0.01 ? Math.min(0.99, brillo) : 0, brillo: brillo > 0.01 ? "255,210,225" : null, brilloAl: 0.5 * brillo });
+    if (spray > 0.01) {
+      g.save(); g.globalCompositeOperation = "lighter";
+      for (let i = 0; i < 40; i++) { const s2 = (i / 40), px = x + dir * (70 * esc + s2 * 420 * esc), py = y - 230 * esc + (Math.sin(i * 12.9) * 0.5) * s2 * 220 * esc;
+        g.fillStyle = `rgba(255,220,235,${0.5 * spray * (1 - s2)})`; g.beginPath(); g.arc(px, py, (6 + 20 * s2) * esc, 0, Math.PI * 1.98); g.fill(); }
+      g.restore();
+    }
+    return;
+  }
   g.save(); g.translate(x, y); g.rotate(ang); g.scale(esc, esc);
   // la sombra
   g.fillStyle = "rgba(0,0,0,0.3)"; g.beginPath(); g.ellipse(0, 200, 170, 26, 0, 0, Math.PI * 1.98); g.fill();

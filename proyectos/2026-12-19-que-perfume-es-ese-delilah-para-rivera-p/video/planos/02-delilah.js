@@ -63,11 +63,11 @@ export function dibuja(g, t) {
     // el aroma alrededor del frasco, a los dos lados
     aroma(g, t, 540, 1250, 2.2 * gira, 560, -1);
     aroma(g, t + 1.3, 540, 1180, 2.2 * gira, 560, 1);
-    frasco(g, 540, mez(1300, 1230, crece), mez(0.6, 1.7, crece), { brillo: pulso(t, Tdel + 0.15, 0.4), t });
+    frasco(g, 540, mez(1260, 1150, crece), mez(0.6, 1.7, crece), { brillo: pulso(t, Tdel + 0.15, 0.4), t });
     // el reloj que corre
     const rel = su(tr(t, Tdura - 0.35, Tdura + 0.1));
-    reloj(g, 230, 800, 110, 7 + 16 * su(tr(t, Tdura - 0.2, Tfin + 0.2)), rel);
-    if (rel > 0.01) k.pastilla(g, 800, 800, "y dura", "", "255,210,225", rel, 60);
+    reloj(g, 200, 650, 110, 7 + 16 * su(tr(t, Tdura - 0.2, Tfin + 0.2)), rel);
+    if (rel > 0.01) k.pastilla(g, 850, 650, "y dura", "", "255,210,225", rel, 60);
   }
   golpeLuz(g, t, T5, "255,226,170", 0.35);
   velo(g, 0.5);

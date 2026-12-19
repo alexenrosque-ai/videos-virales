@@ -16,5 +16,5 @@ Lo que el creador irá aprobando, una a una (de 8 a 20 s cada una; la primera es
 
 | Escena | Frases | Planos | Acaba en (s) | Aprobada |
 |---|---|---|---|---|
-| 1 (el hook) | 1–4 | 01-puerta, 02-espejo | 15.44 | pendiente (v1 en el portal) |
-| 2 | 5–9 | (por hacer) | 30.80 | |
+| 1 (el hook) | 1–4 | 01-puerta, 02-espejo | 15.44 | sí |
+| 2 | 5–9 | 03-mio, 04-tonos, 05-dos, 06-cierre | 30.80 | pendiente (v1 en el portal) |

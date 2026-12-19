@@ -435,7 +435,7 @@ export function caja(g, x, y, s = 1, { abre = 0, sello = 0, ang = 0, t = 0 } = {
   if (sello > 0.01) {
     g.save(); g.globalAlpha = Math.min(1, sello * 1.5); g.translate(-10, 50); g.rotate(-0.15); const e = mez(2.2, 1, sello) * 0.95; g.scale(e, e);
     g.strokeStyle = "#e8357a"; g.lineWidth = 9; k.redondo(g, -175, -48, 350, 96, 14); g.stroke();
-    g.fillStyle = "#e8357a"; g.font = "900 54px Figtree"; g.fillText("ENVÍO GRATIS", 0, 4);
+    g.fillStyle = "#e8357a"; g.font = "900 46px Figtree"; g.fillText("ENVÍO GRATIS", 0, 4);
     g.restore();
   }
   g.restore();

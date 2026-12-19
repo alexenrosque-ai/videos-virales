@@ -108,6 +108,8 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
 .rapidos { display: flex; gap: 6px; flex-wrap: wrap; }
 #general { margin-bottom: 14px; }
 .chat textarea { width: 100%; min-height: 72px; box-sizing: border-box; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); }
+.editar { display: grid; gap: 8px; }
+.editar textarea { width: 100%; min-height: 72px; box-sizing: border-box; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); }
 .burbuja { padding: 8px 12px; border-radius: 14px; max-width: 92%; background: var(--sunk); }
 .burbuja[data-de="tu"] { justify-self: end; background: var(--rosa-suave); }
 .burbuja b { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
@@ -871,6 +873,9 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
       c.append(sf);
     }
 
+    // editar un video ya entregado (socio): sus imágenes y qué cambiar; vuelve a escenas con turno de Claude
+    if (SOCIO && p.etapa === "entregado") c.append(editarVideo(p, puede));
+
     // cancelar
     if (p.etapa !== "entregado" && puede) {
       const can = el("button", { class: "boton claro", style: "justify-self:start" }, "Cancelar este pedido"), conf = el("span", { class: "quien" });
@@ -1023,6 +1028,38 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
       b.disabled = false;
     };
     w.append(inp, b, m); return w;
+  }
+  // «Editar este video»: en un pedido entregado, el socio sube las imágenes que quiere en el video (imagenes: [{id}])
+  // y escribe qué cambiar; el pedido vuelve a «escenas» con turno de Claude, que rehace las escenas y las sube para aprobar.
+  function editarVideo(p, puede) {
+    const w = el("section", { class: "dato editar" });
+    w.append(el("h3", {}, "Editar este video"), el("p", { class: "quien" }, "Sube las imágenes que quieres que salgan en el video y escribe qué cambiar. Claude rehace las escenas y te las manda aquí para aprobar."));
+    const im = fotosDe({ fotos: p.imagenes });
+    if (im.length) w.append(tiraFotos(im, "Imagen para el video"));
+    if (assets) w.append(botonFotos((nuevas) => db.doc("pedidos/" + p.id).update({ imagenes: [...fotosDe({ fotos: pedidos.find((x) => x.id === p.id)?.imagenes }), ...nuevas].slice(0, 12), actualizado: new Date().toISOString() }), puede,
+      { boton: "Agregar imágenes para el video", uno: "Imagen agregada. Ahora escribe qué cambiar y pide la edición.", varias: "Imágenes agregadas. Ahora escribe qué cambiar y pide la edición." }));
+    const ruta = "editar/" + p.id, ta = el("textarea", { placeholder: "Por ejemplo: usa mi foto 1 como la protagonista, pon la imagen 2 en la escena del precio…", maxlength: "1000" });
+    ta.value = borradores[ruta] || ""; ta.oninput = () => { borradores[ruta] = ta.value; };
+    const b = el("button", { class: "boton", type: "button" }, "Pedir la edición"), m = el("span", { class: "quien" });
+    b.disabled = !puede;
+    b.onclick = async () => {
+      const t = ta.value.trim(); if (t.length < 2) { m.textContent = "Escribe qué quieres cambiar."; return; }
+      b.disabled = true; m.textContent = "Enviando…";
+      const x = pedidos.find((y) => y.id === p.id) || p, n = fotosDe({ fotos: x.imagenes }).length;
+      const resumen = `Editar el video «${String(x.titulo || "").slice(0, 100)}» (pedido ${x.id}), ${n} imagen(es): ${t.slice(0, 1000)}`;
+      const aviso = avisaClaude(null, resumen);
+      try {
+        const ahora = new Date().toISOString(), chat = Array.isArray(x.chat) ? x.chat.filter((c) => c && typeof c.texto === "string") : [];
+        delete borradores[ruta];
+        await db.doc("pedidos/" + x.id).update({ chat: [...chat, { de: "socio", texto: "Editar el video: " + t.slice(0, 1000), en: ahora }].slice(-40), mensajeNuevo: true, fotosNuevas: n > 0, edicion: { texto: t.slice(0, 1000), en: ahora, imagenes: n }, etapa: "escenas", turno: "claude", dice: "preparando la edición", actualizado: ahora });
+        const ok = await aviso;
+        try { await db.doc("pedidos/" + x.id).update({ aviso: ok ? "ok" : ultimoAviso, ...(ok ? {} : { senalN: 0, senalEn: "" }), avisoTexto: ok ? "" : resumen }); } catch {}
+        ta.value = ""; m.textContent = "Listo: Claude ya está con la edición." + avisoTexto(ok);
+      } catch (e) { borradores[ruta] = t; m.textContent = e?.code === "invalid_argument" ? "No tienes permiso para pedirlo." : "No se pudo enviar. Inténtalo de nuevo."; b.disabled = false; }
+    };
+    w.append(ta, el("div", { style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap" }));
+    w.lastChild.append(b, m);
+    return w;
   }
   // el socio (invitado de fuera) no puede avisar a Claude al instante: el dueño del portal le pasa sus avisos con un toque
   function pendientesSocio() {

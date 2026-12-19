@@ -123,6 +123,12 @@ proyecto), y el documento lleva `fotosNuevas: true`.
   `personajes: [{ id }]` del proyecto, también con `fotosNuevas: true`. Descárgalas igual (sin recortar) y dibuja a los
   personajes del video en el estilo 2D, parecidos a ellas (pelo, piel, ropa, rasgos): nunca la foto pegada. Si no está
   claro quién es quién, pregúntaselo en el chat del proyecto.
+- **«Editar este video»** (en un pedido entregado): el socio sube imágenes a `imagenes: [{ id }]` del pedido y escribe
+  qué cambiar. El pedido queda con `edicion: { texto, en, imagenes }`, `etapa: "escenas"`, `turno: "claude"`,
+  `mensajeNuevo` (y `fotosNuevas` si hay imágenes). Descarga las imágenes, haz lo que pide (un producto se recorta con
+  `recortar.py`; una persona se dibuja parecida en 2D; un logo o una captura va tal cual), rehaz solo las escenas que
+  cambian y súbelas como versión nueva con `estado: "pendiente"`. Contéstale en el chat del pedido. Al aprobarlas,
+  sonido si hace falta, final nuevo (`--sobrescribir`) y nueva subida del final, `hd` y `flyerHD`.
 
 ## Los calendarios
 

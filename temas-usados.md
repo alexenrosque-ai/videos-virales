@@ -26,3 +26,4 @@ Los temas que ya tienen video, uno por línea (fecha · tema · carpeta en salid
 - Mi mamá y mi pedido (idea pedida desde el Portal Innata) — 2026-12-19
 - Mi mamá y el perfume para el pelo (idea pedida desde el Portal Innata) — 2026-12-19
 - Mi mamá y la mantequilla con brillos (idea pedida desde el Portal Innata) — 2026-12-19
+- ¿Qué perfume es ese? (Delilah, Rivera PARFUM, portal del socio) · 2026-12-19

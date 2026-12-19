@@ -9,7 +9,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Que el socio apruebe el final en su portal (final v1). Si sube la foto del perfume, rehacer con el frasco real (piezas/foto-producto.js) las escenas donde sale.
+- Entregado (el socio aprobó el final en su portal). Si sube la foto del perfume, se puede rehacer con el frasco real.
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
@@ -23,9 +23,9 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
   - [x] escena 3 (temprano y Delilah)
   - [x] escena 4 (precio, 03-precio.js)
   - [x] escena 5 (cierre, 04-cierre.js)
-- [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
+- [x] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
-- [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
+- [x] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
       propuesto
 
 ## Para seguir en un chat nuevo

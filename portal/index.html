@@ -581,7 +581,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     // que varias vistas lo hagan a la vez.
     if (!SOCIO || !artefacto || !db || senalTimer || !document.getElementById("fuente-pagina")) return;
     const ahora = Date.now();
-    const toca = (x) => x.aviso === "pagina" && (x.turno === "claude" || x.mensajeNuevo) && !x.trabajando && (x.senalN || 0) < 4 && (!x.senalEn || ahora - Date.parse(x.senalEn) > 90000);
+    const toca = (x) => x.aviso === "pagina" && (x.turno === "claude" || x.mensajeNuevo || x.fotosNuevas) && !x.trabajando && (x.senalN || 0) < 4 && (!x.senalEn || ahora - Date.parse(x.senalEn) > 90000);
     if (![...proyectos, ...pedidos, ...general].some(toca)) return;
     senalTimer = setTimeout(async () => {
       const docs = [...proyectos.map((x) => ["proyectos", x]), ...pedidos.map((x) => ["pedidos", x]), ...general.map((x) => ["general", x])].filter(([, x]) => toca(x));
@@ -1007,18 +1007,19 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     }
     return out;
   }
-  function tiraFotos(fotos) { const d = el("div", { class: "fotos" }); for (const f of fotos) d.append(el("img", { src: "/_blob/" + f.id, alt: "Foto del producto", loading: "lazy" })); return d; }
+  function tiraFotos(fotos, alt) { const d = el("div", { class: "fotos" }); for (const f of fotos) d.append(el("img", { src: "/_blob/" + f.id, alt: alt || "Foto del producto", loading: "lazy" })); return d; }
   // el botón «Agregar fotos»: guardar(fotosNuevas) las guarda donde toque
-  function botonFotos(guardar, puede) {
+  function botonFotos(guardar, puede, txt) {
+    txt = txt || { boton: "Agregar fotos del producto", uno: "Foto agregada: Claude la usará en el video.", varias: "Fotos agregadas: Claude las usará en el video." };
     const w = el("div", { class: "subir-fotos" });
     if (!assets) return w;
-    const inp = el("input", { type: "file", accept: "image/png,image/jpeg,image/webp", multiple: "" }), b = el("button", { class: "boton claro", type: "button" }, "Agregar fotos del producto"), m = el("span", { class: "quien" });
+    const inp = el("input", { type: "file", accept: "image/png,image/jpeg,image/webp", multiple: "" }), b = el("button", { class: "boton claro", type: "button" }, txt.boton), m = el("span", { class: "quien" });
     b.disabled = !puede; b.onclick = () => inp.click();
     inp.onchange = async () => {
       if (!inp.files?.length) return;
       b.disabled = true;
       const nuevas = await subeFotos(inp.files, m); inp.value = "";
-      if (nuevas.length) { try { await guardar(nuevas); m.textContent = nuevas.length === 1 ? "Foto agregada: Claude la usará en el video." : "Fotos agregadas: Claude las usará en el video."; } catch { m.textContent = "No se pudieron guardar las fotos. Inténtalo de nuevo."; } }
+      if (nuevas.length) { try { await guardar(nuevas); m.textContent = nuevas.length === 1 ? txt.uno : txt.varias; } catch { m.textContent = "No se pudieron guardar las fotos. Inténtalo de nuevo."; } }
       b.disabled = false;
     };
     w.append(inp, b, m); return w;
@@ -1027,7 +1028,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
   function pendientesSocio() {
     senal();
     const w = $("pend-socio"); if (!SOCIO || !esDueno) { w.hidden = true; return; }
-    const pend = [...proyectos.map((x) => ["proyectos", x]), ...pedidos.map((x) => ["pedidos", x]), ...general.map((x) => ["general", x])].filter(([, x]) => (x.turno === "claude" || x.mensajeNuevo) && !x.trabajando && x.aviso && x.aviso !== "ok" && x.aviso !== "pagina" && x.etapa !== "entregado" && x.etapa !== "cancelado");
+    const pend = [...proyectos.map((x) => ["proyectos", x]), ...pedidos.map((x) => ["pedidos", x]), ...general.map((x) => ["general", x])].filter(([, x]) => (x.turno === "claude" || x.mensajeNuevo || x.fotosNuevas) && !x.trabajando && x.aviso && x.aviso !== "ok" && x.aviso !== "pagina" && x.etapa !== "entregado" && x.etapa !== "cancelado");
     w.replaceChildren(); w.hidden = !pend.length; w.style.display = pend.length ? "grid" : "none";
     if (!pend.length) return;
     const b = el("button", { class: "boton" }, `Pasarle a Claude ${pend.length === 1 ? "el aviso pendiente" : "los " + pend.length + " avisos pendientes"}`), m = el("span", { class: "quien" });
@@ -1089,6 +1090,12 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
       const fp = fotosDe(pr);
       if (fp.length) c.append(tiraFotos(fp));
       if (assets) c.append(botonFotos((nuevas) => db.doc("proyectos/" + pr.id).update({ fotos: [...fotosDe(proyectos.find((x) => x.id === pr.id)), ...nuevas].slice(0, 12), fotosNuevas: true, actualizado: new Date().toISOString() }), puede));
+      // las fotos de los personajes: Claude dibuja a los personajes del video parecidos a ellas
+      const fper = fotosDe({ fotos: pr.personajes });
+      if (fper.length || assets) c.append(el("p", { class: "quien", style: "font-weight:700;margin-top:10px" }, "Fotos de los personajes"));
+      if (fper.length) c.append(tiraFotos(fper, "Foto de un personaje"));
+      if (assets) c.append(botonFotos((nuevas) => db.doc("proyectos/" + pr.id).update({ personajes: [...fotosDe({ fotos: proyectos.find((x) => x.id === pr.id)?.personajes }), ...nuevas].slice(0, 12), fotosNuevas: true, aviso: "pagina", senalN: 0, senalEn: "", avisoTexto: `Fotos de personajes nuevas en «${String(pr.nombre || "").slice(0, 80)}» (proyecto ${pr.id}).`, actualizado: new Date().toISOString() }), puede,
+        { boton: "Agregar fotos de los personajes", uno: "Foto agregada: Claude dibujará a ese personaje parecido.", varias: "Fotos agregadas: Claude dibujará a los personajes parecidos." }));
       const ideas = Array.isArray(pr.ideas) ? pr.ideas.filter((x) => x && x.titulo) : [];
       const usadas = new Set(pedidos.filter((p) => p.deProyecto === pr.id).map((p) => String(p.ideaVideo || "").split(" — ")[0]));
       if (pr.ideasEstado === "pedidas") c.append(trabaja({ ...pr, titulo: pr.nombre, dice: pr.dice || "pensando 5 ideas de video" }, "proyectos"));

@@ -119,6 +119,10 @@ proyecto), y el documento lleva `fotosNuevas: true`.
   no sirve (borrosa, cortada, con mucho fondo encima), dibuja uno lo más parecido y díselo al socio en `dice`.
 - Si llegan con un video a medias, rehaz con la foto real las escenas ya aprobadas donde sale el producto y súbelas
   otra vez para que las apruebe (nueva `version` de la escena, `estado: "pendiente"`).
+- **Fotos de los personajes** («Agregar fotos de los personajes», en la tarjeta del proyecto): quedan en
+  `personajes: [{ id }]` del proyecto, también con `fotosNuevas: true`. Descárgalas igual (sin recortar) y dibuja a los
+  personajes del video en el estilo 2D, parecidos a ellas (pelo, piel, ropa, rasgos): nunca la foto pegada. Si no está
+  claro quién es quién, pregúntaselo en el chat del proyecto.
 
 ## Los calendarios
 

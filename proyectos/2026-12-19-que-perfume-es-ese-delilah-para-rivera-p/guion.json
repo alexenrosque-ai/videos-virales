@@ -3,7 +3,7 @@
   "idioma": "es",
   "subtitulos": "arriba",
   "frases": [
-    { "texto": "¿Qué perfume es ese? Me lo preguntaron tres veces antes de llegar al piso cinco.", "clave": "tres veces", "hook": true },
+    { "texto": "¿Qué perfume es ese? Me lo preguntaron tres veces antes de llegar al piso cinco.", "clave": "tres", "hook": true },
     { "texto": "Piso dos: la señora de las bolsas se me acercó a olerme.", "clave": "olerme", "hook": true },
     { "texto": "Piso tres: el señor de corbata dejó de mirar el celular.", "clave": "celular" },
     { "texto": "Piso cuatro: la chica de los audífonos se los quitó para preguntarme.", "clave": "audífonos" },

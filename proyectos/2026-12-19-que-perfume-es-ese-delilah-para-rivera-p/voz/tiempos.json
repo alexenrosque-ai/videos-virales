@@ -1,0 +1,876 @@
+{
+  "firma": "bd882efa17db",
+  "duracion": 37.6,
+  "frases": [
+    {
+      "n": 1,
+      "texto": "¿Qué perfume es ese? Me lo preguntaron tres veces antes de llegar al piso cinco.",
+      "clave": "tres veces",
+      "inicio": 0,
+      "fin": 5.12
+    },
+    {
+      "n": 2,
+      "texto": "Piso dos: la señora de las bolsas se me acercó a olerme.",
+      "clave": "olerme",
+      "inicio": 5.16,
+      "fin": 8.68
+    },
+    {
+      "n": 3,
+      "texto": "Piso tres: el señor de corbata dejó de mirar el celular.",
+      "clave": "celular",
+      "inicio": 8.96,
+      "fin": 12.4
+    },
+    {
+      "n": 4,
+      "texto": "Piso cuatro: la chica de los audífonos se los quitó para preguntarme.",
+      "clave": "audífonos",
+      "inicio": 12.88,
+      "fin": 16.8
+    },
+    {
+      "n": 5,
+      "texto": "Y eso que me lo había echado desde temprano.",
+      "clave": "temprano",
+      "inicio": 16.96,
+      "fin": 19.32
+    },
+    {
+      "n": 6,
+      "texto": "Se llama Delilah, y lo que más me preguntan es por su olor... y por lo que dura.",
+      "clave": "Delilah",
+      "inicio": 19.76,
+      "fin": 24.64
+    },
+    {
+      "n": 7,
+      "texto": "Lo tengo en Rivera PARFUM, a 220.000, con envío gratis a todo el país.",
+      "clave": "gratis",
+      "inicio": 25.2,
+      "fin": 30
+    },
+    {
+      "n": 8,
+      "texto": "Así que la próxima vez que te pregunten en el ascensor, ya sabes qué contestar.",
+      "clave": "ascensor",
+      "inicio": 30.08,
+      "fin": 34.08
+    },
+    {
+      "n": 9,
+      "texto": "Escríbeme al WhatsApp y te envío el catálogo actualizado.",
+      "clave": "WhatsApp",
+      "inicio": 34.12,
+      "fin": 36.8
+    }
+  ],
+  "palabras": [
+    {
+      "texto": "¿Qué",
+      "inicio": 0,
+      "fin": 0.16,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "perfume",
+      "inicio": 0.28,
+      "fin": 0.56,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "es",
+      "inicio": 0.64,
+      "fin": 0.72,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "ese?",
+      "inicio": 0.88,
+      "fin": 1.12,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "Me",
+      "inicio": 1.52,
+      "fin": 1.6,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "lo",
+      "inicio": 1.68,
+      "fin": 1.72,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "preguntaron",
+      "inicio": 1.76,
+      "fin": 2.32,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "tres",
+      "inicio": 2.4,
+      "fin": 2.64,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "veces",
+      "inicio": 2.72,
+      "fin": 3.04,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "antes",
+      "inicio": 3.12,
+      "fin": 3.36,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 3.4,
+      "fin": 3.44,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "llegar",
+      "inicio": 3.493,
+      "fin": 3.68,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "al",
+      "inicio": 3.72,
+      "fin": 3.76,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "piso",
+      "inicio": 3.84,
+      "fin": 4.08,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "cinco.",
+      "inicio": 4.16,
+      "fin": 5.12,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "Piso",
+      "inicio": 5.16,
+      "fin": 5.36,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "dos:",
+      "inicio": 5.44,
+      "fin": 6.16,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 6.2,
+      "fin": 6.24,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "señora",
+      "inicio": 6.32,
+      "fin": 6.56,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 6.64,
+      "fin": 6.68,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "las",
+      "inicio": 6.72,
+      "fin": 6.8,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "bolsas",
+      "inicio": 6.88,
+      "fin": 7.2,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 7.24,
+      "fin": 7.28,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "me",
+      "inicio": 7.36,
+      "fin": 7.44,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "acercó",
+      "inicio": 7.48,
+      "fin": 7.84,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "a",
+      "inicio": 7.88,
+      "fin": 7.92,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "olerme.",
+      "inicio": 8.08,
+      "fin": 8.68,
+      "frase": 2,
+      "clave": true
+    },
+    {
+      "texto": "Piso",
+      "inicio": 8.96,
+      "fin": 9.2,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "tres:",
+      "inicio": 9.28,
+      "fin": 10,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 10.04,
+      "fin": 10.08,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "señor",
+      "inicio": 10.16,
+      "fin": 10.36,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 10.4,
+      "fin": 10.48,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "corbata",
+      "inicio": 10.56,
+      "fin": 11.04,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "dejó",
+      "inicio": 11.12,
+      "fin": 11.36,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 11.4,
+      "fin": 11.44,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "mirar",
+      "inicio": 11.52,
+      "fin": 11.76,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 11.8,
+      "fin": 11.84,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "celular.",
+      "inicio": 11.92,
+      "fin": 12.4,
+      "frase": 3,
+      "clave": true
+    },
+    {
+      "texto": "Piso",
+      "inicio": 12.88,
+      "fin": 13.12,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "cuatro:",
+      "inicio": 13.2,
+      "fin": 13.92,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 14,
+      "fin": 14.08,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "chica",
+      "inicio": 14.16,
+      "fin": 14.32,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 14.36,
+      "fin": 14.4,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "los",
+      "inicio": 14.48,
+      "fin": 14.56,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "audífonos",
+      "inicio": 14.64,
+      "fin": 15.12,
+      "frase": 4,
+      "clave": true
+    },
+    {
+      "texto": "se",
+      "inicio": 15.2,
+      "fin": 15.28,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "los",
+      "inicio": 15.36,
+      "fin": 15.44,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "quitó",
+      "inicio": 15.56,
+      "fin": 15.76,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "para",
+      "inicio": 15.84,
+      "fin": 16,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "preguntarme.",
+      "inicio": 16.08,
+      "fin": 16.8,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "Y",
+      "inicio": 16.96,
+      "fin": 17.04,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "eso",
+      "inicio": 17.12,
+      "fin": 17.28,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 17.32,
+      "fin": 17.36,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "me",
+      "inicio": 17.4,
+      "fin": 17.44,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "lo",
+      "inicio": 17.52,
+      "fin": 17.547,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "había",
+      "inicio": 17.573,
+      "fin": 17.76,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "echado",
+      "inicio": 17.84,
+      "fin": 18.08,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "desde",
+      "inicio": 18.16,
+      "fin": 18.32,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "temprano.",
+      "inicio": 18.44,
+      "fin": 19.32,
+      "frase": 5,
+      "clave": true
+    },
+    {
+      "texto": "Se",
+      "inicio": 19.76,
+      "fin": 19.84,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "llama",
+      "inicio": 19.88,
+      "fin": 20.08,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "Delilah,",
+      "inicio": 20.2,
+      "fin": 20.8,
+      "frase": 6,
+      "clave": true
+    },
+    {
+      "texto": "y",
+      "inicio": 20.88,
+      "fin": 20.96,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "lo",
+      "inicio": 21.04,
+      "fin": 21.12,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 21.24,
+      "fin": 21.36,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "más",
+      "inicio": 21.4,
+      "fin": 21.52,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "me",
+      "inicio": 21.6,
+      "fin": 21.68,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "preguntan",
+      "inicio": 21.76,
+      "fin": 22.16,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "es",
+      "inicio": 22.24,
+      "fin": 22.32,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "por",
+      "inicio": 22.4,
+      "fin": 22.48,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "su",
+      "inicio": 22.56,
+      "fin": 22.64,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "olor...",
+      "inicio": 22.8,
+      "fin": 23.6,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 23.68,
+      "fin": 23.76,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "por",
+      "inicio": 23.92,
+      "fin": 24,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "lo",
+      "inicio": 24.08,
+      "fin": 24.12,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 24.16,
+      "fin": 24.24,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "dura.",
+      "inicio": 24.32,
+      "fin": 24.64,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "Lo",
+      "inicio": 25.2,
+      "fin": 25.28,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "tengo",
+      "inicio": 25.32,
+      "fin": 25.44,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 25.52,
+      "fin": 25.56,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "Rivera",
+      "inicio": 25.6,
+      "fin": 25.84,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "PARFUM,",
+      "inicio": 25.92,
+      "fin": 26.48,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "a",
+      "inicio": 26.52,
+      "fin": 26.56,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "220.000,",
+      "inicio": 26.64,
+      "fin": 27.84,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "con",
+      "inicio": 27.88,
+      "fin": 27.92,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "envío",
+      "inicio": 28,
+      "fin": 28.24,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "gratis",
+      "inicio": 28.44,
+      "fin": 28.64,
+      "frase": 7,
+      "clave": true
+    },
+    {
+      "texto": "a",
+      "inicio": 28.72,
+      "fin": 28.84,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "todo",
+      "inicio": 28.96,
+      "fin": 29.12,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 29.16,
+      "fin": 29.2,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "país.",
+      "inicio": 29.28,
+      "fin": 30,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "Así",
+      "inicio": 30.08,
+      "fin": 30.2,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 30.24,
+      "fin": 30.32,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 30.36,
+      "fin": 30.4,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "próxima",
+      "inicio": 30.48,
+      "fin": 30.8,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "vez",
+      "inicio": 30.88,
+      "fin": 30.96,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 31,
+      "fin": 31.04,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "te",
+      "inicio": 31.12,
+      "fin": 31.2,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "pregunten",
+      "inicio": 31.28,
+      "fin": 31.6,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 31.68,
+      "fin": 31.76,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 31.8,
+      "fin": 31.84,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "ascensor,",
+      "inicio": 31.92,
+      "fin": 32.56,
+      "frase": 8,
+      "clave": true
+    },
+    {
+      "texto": "ya",
+      "inicio": 32.64,
+      "fin": 32.72,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "sabes",
+      "inicio": 32.8,
+      "fin": 33.04,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "qué",
+      "inicio": 33.08,
+      "fin": 33.12,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "contestar.",
+      "inicio": 33.2,
+      "fin": 34.08,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "Escríbeme",
+      "inicio": 34.12,
+      "fin": 34.48,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "al",
+      "inicio": 34.52,
+      "fin": 34.56,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "WhatsApp",
+      "inicio": 34.64,
+      "fin": 35.04,
+      "frase": 9,
+      "clave": true
+    },
+    {
+      "texto": "y",
+      "inicio": 35.08,
+      "fin": 35.12,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "te",
+      "inicio": 35.16,
+      "fin": 35.2,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "envío",
+      "inicio": 35.28,
+      "fin": 35.44,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 35.48,
+      "fin": 35.52,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "catálogo",
+      "inicio": 35.6,
+      "fin": 35.92,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "actualizado.",
+      "inicio": 36.04,
+      "fin": 36.8,
+      "frase": 9,
+      "clave": false
+    }
+  ]
+}

@@ -73,6 +73,8 @@ https://claude.ai/artifact/UXXjJJ2xbMd9E6y4kpYxNA: para el socio, **solo** pedid
   y trabaja todo lo que tenga `turno == "claude"` (el texto del aviso está en `avisoTexto`). La próxima vez que publiques
   el portal del socio, la versión guardada por la página es igual a la tuya: publícala igual.
   Si `node portal/fuente/armar-socio.cjs` cambia, la fuente embebida se rehace sola.
+  Si el socio aprobó algo y no llegó el aviso (el portal tiene una versión nueva que no publicaste tú), vuelve a
+  vigilarlo: `ArtifactComments` `watch` con `on: false` y luego otra vez `watch` con su `url`.
 - Nunca se copia al portal del socio nada del portal de Innata. El portal de Innata (solo su dueño) tiene un enlace
   «Ver el portal del socio →» (`portal/fuente/socio.json`).
 

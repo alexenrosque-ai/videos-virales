@@ -1,0 +1,599 @@
+{
+  "firma": "bd882efa17db",
+  "proveedor": "elevenlabs",
+  "ajustes": {
+    "id": "htFfPSZGJwjBv1CL0aMD",
+    "modelo": "eleven_v4",
+    "estabilidad": 0.35,
+    "similitud": 0.7,
+    "estilo": 0,
+    "velocidad": 1
+  },
+  "palabras": [
+    {
+      "texto": "¿Qué",
+      "inicio": 0,
+      "fin": 0.16
+    },
+    {
+      "texto": "perfume",
+      "inicio": 0.28,
+      "fin": 0.56
+    },
+    {
+      "texto": "es",
+      "inicio": 0.64,
+      "fin": 0.72
+    },
+    {
+      "texto": "ese?",
+      "inicio": 0.88,
+      "fin": 1.12
+    },
+    {
+      "texto": "Me",
+      "inicio": 1.52,
+      "fin": 1.6
+    },
+    {
+      "texto": "lo",
+      "inicio": 1.68,
+      "fin": 1.72
+    },
+    {
+      "texto": "preguntaron",
+      "inicio": 1.76,
+      "fin": 2.32
+    },
+    {
+      "texto": "tres",
+      "inicio": 2.4,
+      "fin": 2.64
+    },
+    {
+      "texto": "veces",
+      "inicio": 2.72,
+      "fin": 3.04
+    },
+    {
+      "texto": "antes",
+      "inicio": 3.12,
+      "fin": 3.36
+    },
+    {
+      "texto": "de",
+      "inicio": 3.4,
+      "fin": 3.44
+    },
+    {
+      "texto": "llegar",
+      "inicio": 3.493,
+      "fin": 3.68
+    },
+    {
+      "texto": "al",
+      "inicio": 3.72,
+      "fin": 3.76
+    },
+    {
+      "texto": "piso",
+      "inicio": 3.84,
+      "fin": 4.08
+    },
+    {
+      "texto": "cinco.",
+      "inicio": 4.16,
+      "fin": 5.12
+    },
+    {
+      "texto": "Piso",
+      "inicio": 5.16,
+      "fin": 5.36
+    },
+    {
+      "texto": "dos:",
+      "inicio": 5.44,
+      "fin": 6.16
+    },
+    {
+      "texto": "la",
+      "inicio": 6.2,
+      "fin": 6.24
+    },
+    {
+      "texto": "señora",
+      "inicio": 6.32,
+      "fin": 6.56
+    },
+    {
+      "texto": "de",
+      "inicio": 6.64,
+      "fin": 6.68
+    },
+    {
+      "texto": "las",
+      "inicio": 6.72,
+      "fin": 6.8
+    },
+    {
+      "texto": "bolsas",
+      "inicio": 6.88,
+      "fin": 7.2
+    },
+    {
+      "texto": "se",
+      "inicio": 7.24,
+      "fin": 7.28
+    },
+    {
+      "texto": "me",
+      "inicio": 7.36,
+      "fin": 7.44
+    },
+    {
+      "texto": "acercó",
+      "inicio": 7.48,
+      "fin": 7.84
+    },
+    {
+      "texto": "a",
+      "inicio": 7.88,
+      "fin": 7.92
+    },
+    {
+      "texto": "olerme.",
+      "inicio": 8.08,
+      "fin": 8.68
+    },
+    {
+      "texto": "Piso",
+      "inicio": 8.96,
+      "fin": 9.2
+    },
+    {
+      "texto": "tres:",
+      "inicio": 9.28,
+      "fin": 10
+    },
+    {
+      "texto": "el",
+      "inicio": 10.04,
+      "fin": 10.08
+    },
+    {
+      "texto": "señor",
+      "inicio": 10.16,
+      "fin": 10.36
+    },
+    {
+      "texto": "de",
+      "inicio": 10.4,
+      "fin": 10.48
+    },
+    {
+      "texto": "corbata",
+      "inicio": 10.56,
+      "fin": 11.04
+    },
+    {
+      "texto": "dejó",
+      "inicio": 11.12,
+      "fin": 11.36
+    },
+    {
+      "texto": "de",
+      "inicio": 11.4,
+      "fin": 11.44
+    },
+    {
+      "texto": "mirar",
+      "inicio": 11.52,
+      "fin": 11.76
+    },
+    {
+      "texto": "el",
+      "inicio": 11.8,
+      "fin": 11.84
+    },
+    {
+      "texto": "celular.",
+      "inicio": 11.92,
+      "fin": 12.4
+    },
+    {
+      "texto": "Piso",
+      "inicio": 12.88,
+      "fin": 13.12
+    },
+    {
+      "texto": "cuatro:",
+      "inicio": 13.2,
+      "fin": 13.92
+    },
+    {
+      "texto": "la",
+      "inicio": 14,
+      "fin": 14.08
+    },
+    {
+      "texto": "chica",
+      "inicio": 14.16,
+      "fin": 14.32
+    },
+    {
+      "texto": "de",
+      "inicio": 14.36,
+      "fin": 14.4
+    },
+    {
+      "texto": "los",
+      "inicio": 14.48,
+      "fin": 14.56
+    },
+    {
+      "texto": "audífonos",
+      "inicio": 14.64,
+      "fin": 15.12
+    },
+    {
+      "texto": "se",
+      "inicio": 15.2,
+      "fin": 15.28
+    },
+    {
+      "texto": "los",
+      "inicio": 15.36,
+      "fin": 15.44
+    },
+    {
+      "texto": "quitó",
+      "inicio": 15.56,
+      "fin": 15.76
+    },
+    {
+      "texto": "para",
+      "inicio": 15.84,
+      "fin": 16
+    },
+    {
+      "texto": "preguntarme.",
+      "inicio": 16.08,
+      "fin": 16.8
+    },
+    {
+      "texto": "Y",
+      "inicio": 16.96,
+      "fin": 17.04
+    },
+    {
+      "texto": "eso",
+      "inicio": 17.12,
+      "fin": 17.28
+    },
+    {
+      "texto": "que",
+      "inicio": 17.32,
+      "fin": 17.36
+    },
+    {
+      "texto": "me",
+      "inicio": 17.4,
+      "fin": 17.44
+    },
+    {
+      "texto": "lo",
+      "inicio": 17.52,
+      "fin": 17.547
+    },
+    {
+      "texto": "había",
+      "inicio": 17.573,
+      "fin": 17.76
+    },
+    {
+      "texto": "echado",
+      "inicio": 17.84,
+      "fin": 18.08
+    },
+    {
+      "texto": "desde",
+      "inicio": 18.16,
+      "fin": 18.32
+    },
+    {
+      "texto": "temprano.",
+      "inicio": 18.44,
+      "fin": 19.32
+    },
+    {
+      "texto": "Se",
+      "inicio": 19.76,
+      "fin": 19.84
+    },
+    {
+      "texto": "llama",
+      "inicio": 19.88,
+      "fin": 20.08
+    },
+    {
+      "texto": "Delilah,",
+      "inicio": 20.2,
+      "fin": 20.8
+    },
+    {
+      "texto": "y",
+      "inicio": 20.88,
+      "fin": 20.96
+    },
+    {
+      "texto": "lo",
+      "inicio": 21.04,
+      "fin": 21.12
+    },
+    {
+      "texto": "que",
+      "inicio": 21.24,
+      "fin": 21.36
+    },
+    {
+      "texto": "más",
+      "inicio": 21.4,
+      "fin": 21.52
+    },
+    {
+      "texto": "me",
+      "inicio": 21.6,
+      "fin": 21.68
+    },
+    {
+      "texto": "preguntan",
+      "inicio": 21.76,
+      "fin": 22.16
+    },
+    {
+      "texto": "es",
+      "inicio": 22.24,
+      "fin": 22.32
+    },
+    {
+      "texto": "por",
+      "inicio": 22.4,
+      "fin": 22.48
+    },
+    {
+      "texto": "su",
+      "inicio": 22.56,
+      "fin": 22.64
+    },
+    {
+      "texto": "olor...",
+      "inicio": 22.8,
+      "fin": 23.6
+    },
+    {
+      "texto": "y",
+      "inicio": 23.68,
+      "fin": 23.76
+    },
+    {
+      "texto": "por",
+      "inicio": 23.92,
+      "fin": 24
+    },
+    {
+      "texto": "lo",
+      "inicio": 24.08,
+      "fin": 24.12
+    },
+    {
+      "texto": "que",
+      "inicio": 24.16,
+      "fin": 24.24
+    },
+    {
+      "texto": "dura.",
+      "inicio": 24.32,
+      "fin": 24.64
+    },
+    {
+      "texto": "Lo",
+      "inicio": 25.2,
+      "fin": 25.28
+    },
+    {
+      "texto": "tengo",
+      "inicio": 25.32,
+      "fin": 25.44
+    },
+    {
+      "texto": "en",
+      "inicio": 25.52,
+      "fin": 25.56
+    },
+    {
+      "texto": "Rivera",
+      "inicio": 25.6,
+      "fin": 25.84
+    },
+    {
+      "texto": "Parfum,",
+      "inicio": 25.92,
+      "fin": 26.48
+    },
+    {
+      "texto": "a",
+      "inicio": 26.52,
+      "fin": 26.56
+    },
+    {
+      "texto": "doscientos",
+      "inicio": 26.64,
+      "fin": 27.12
+    },
+    {
+      "texto": "veinte",
+      "inicio": 27.2,
+      "fin": 27.44
+    },
+    {
+      "texto": "mil,",
+      "inicio": 27.52,
+      "fin": 27.84
+    },
+    {
+      "texto": "con",
+      "inicio": 27.88,
+      "fin": 27.92
+    },
+    {
+      "texto": "envío",
+      "inicio": 28,
+      "fin": 28.24
+    },
+    {
+      "texto": "gratis",
+      "inicio": 28.44,
+      "fin": 28.64
+    },
+    {
+      "texto": "a",
+      "inicio": 28.72,
+      "fin": 28.84
+    },
+    {
+      "texto": "todo",
+      "inicio": 28.96,
+      "fin": 29.12
+    },
+    {
+      "texto": "el",
+      "inicio": 29.16,
+      "fin": 29.2
+    },
+    {
+      "texto": "país.",
+      "inicio": 29.28,
+      "fin": 30
+    },
+    {
+      "texto": "Así",
+      "inicio": 30.08,
+      "fin": 30.2
+    },
+    {
+      "texto": "que",
+      "inicio": 30.24,
+      "fin": 30.32
+    },
+    {
+      "texto": "la",
+      "inicio": 30.36,
+      "fin": 30.4
+    },
+    {
+      "texto": "próxima",
+      "inicio": 30.48,
+      "fin": 30.8
+    },
+    {
+      "texto": "vez",
+      "inicio": 30.88,
+      "fin": 30.96
+    },
+    {
+      "texto": "que",
+      "inicio": 31,
+      "fin": 31.04
+    },
+    {
+      "texto": "te",
+      "inicio": 31.12,
+      "fin": 31.2
+    },
+    {
+      "texto": "pregunten",
+      "inicio": 31.28,
+      "fin": 31.6
+    },
+    {
+      "texto": "en",
+      "inicio": 31.68,
+      "fin": 31.76
+    },
+    {
+      "texto": "el",
+      "inicio": 31.8,
+      "fin": 31.84
+    },
+    {
+      "texto": "ascensor,",
+      "inicio": 31.92,
+      "fin": 32.56
+    },
+    {
+      "texto": "ya",
+      "inicio": 32.64,
+      "fin": 32.72
+    },
+    {
+      "texto": "sabes",
+      "inicio": 32.8,
+      "fin": 33.04
+    },
+    {
+      "texto": "qué",
+      "inicio": 33.08,
+      "fin": 33.12
+    },
+    {
+      "texto": "contestar.",
+      "inicio": 33.2,
+      "fin": 34.08
+    },
+    {
+      "texto": "Escríbeme",
+      "inicio": 34.12,
+      "fin": 34.48
+    },
+    {
+      "texto": "al",
+      "inicio": 34.52,
+      "fin": 34.56
+    },
+    {
+      "texto": "WhatsApp",
+      "inicio": 34.64,
+      "fin": 35.04
+    },
+    {
+      "texto": "y",
+      "inicio": 35.08,
+      "fin": 35.12
+    },
+    {
+      "texto": "te",
+      "inicio": 35.16,
+      "fin": 35.2
+    },
+    {
+      "texto": "envío",
+      "inicio": 35.28,
+      "fin": 35.44
+    },
+    {
+      "texto": "el",
+      "inicio": 35.48,
+      "fin": 35.52
+    },
+    {
+      "texto": "catálogo",
+      "inicio": 35.6,
+      "fin": 35.92
+    },
+    {
+      "texto": "actualizado.",
+      "inicio": 36.04,
+      "fin": 36.8
+    }
+  ]
+}

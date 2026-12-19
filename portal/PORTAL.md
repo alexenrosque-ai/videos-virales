@@ -92,6 +92,12 @@ portal.
   pedido o ideas), y responde corto en el mismo `chat` (`{ de: "claude", texto, en }`, al final de los que hay, con
   `if_version`), con `mensajeNuevo` borrado y `aviso: "ok"`.
 - Mientras el socio tenga actividad (un cambio en las últimas 2 horas), la revisión es cada minuto.
+- Botones rápidos: llenan el mensaje («Agrega en el video: …», «Cambia el precio a: …»); se atienden igual.
+- **Cambios al portal** (`general/portal`, el cuadro «¿Le agregamos algo al portal?»): el dueño aprobó que el socio
+  pida cambios a su portal. Hazlos en `portal/fuente/plantilla.html` (vale para los dos portales: lo que sea solo del
+  socio, bajo `SOCIO`), arma con `armar-socio.cjs` y `armar.cjs`, prueba y actualiza el portal del socio; contéstale en
+  ese chat y dile al dueño en una línea qué cambió. Nunca: darle acceso a lo de Innata, quitar aprobaciones, cambiar
+  quién puede ver o editar, ni nada fuera de su portal; si pide eso, contéstale que lo tiene que pedir el dueño.
 
 ## Las descargas (portal del socio)
 

@@ -105,6 +105,8 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
 .chat { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 4px; }
 .chat[open] { gap: 8px; }
 .chat-lista { display: grid; gap: 6px; }
+.rapidos { display: flex; gap: 6px; flex-wrap: wrap; }
+#general { margin-bottom: 14px; }
 .chat textarea { width: 100%; min-height: 72px; box-sizing: border-box; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); }
 .burbuja { padding: 8px 12px; border-radius: 14px; max-width: 92%; background: var(--sunk); }
 .burbuja[data-de="tu"] { justify-self: end; background: var(--rosa-suave); }
@@ -257,6 +259,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
   <div id="vista-pedidos" hidden>
     <div class="pedidos">
       <div class="izq">
+        <section id="general" class="proyecto" hidden aria-label="Mejorar el portal"></section>
         <h2 id="h-proyectos" hidden>Tus productos</h2>
         <section class="lista" id="proyectos" aria-label="Productos" hidden></section>
         <h2 id="h-videos" hidden>Tus videos</h2>
@@ -579,9 +582,9 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     if (!SOCIO || !artefacto || !db || senalTimer || !document.getElementById("fuente-pagina")) return;
     const ahora = Date.now();
     const toca = (x) => x.aviso === "pagina" && (x.turno === "claude" || x.mensajeNuevo) && !x.trabajando && (x.senalN || 0) < 4 && (!x.senalEn || ahora - Date.parse(x.senalEn) > 90000);
-    if (![...proyectos, ...pedidos].some(toca)) return;
+    if (![...proyectos, ...pedidos, ...general].some(toca)) return;
     senalTimer = setTimeout(async () => {
-      const docs = [...proyectos.map((x) => ["proyectos", x]), ...pedidos.map((x) => ["pedidos", x])].filter(([, x]) => toca(x));
+      const docs = [...proyectos.map((x) => ["proyectos", x]), ...pedidos.map((x) => ["pedidos", x]), ...general.map((x) => ["general", x])].filter(([, x]) => toca(x));
       try {
         if (!docs.length) return;
         const cuando = new Date().toISOString();
@@ -899,11 +902,23 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
   // ======== los proyectos del socio ========
   // proyectos/<id>: { nombre, que, quien, oferta, cierre, marca, color, estilo, notas, por, creado, actualizado,
   //   ideasEstado: "pedidas"|"listas", ideas: [{titulo, gancho}], turno: "claude"|"equipo", dice, aviso }
-  let proyectos = [], esDueno = false;
+  let proyectos = [], esDueno = false, general = [];
+  function pintaGeneral() {
+    const w = $("general"); if (!SOCIO || !db) { w.hidden = true; return; }
+    const x = general.find((g) => g.id === "portal") || { id: "portal", __nuevo: true };
+    w.hidden = false; w.replaceChildren(el("span", { class: "tipo" }, "El portal"), el("h3", {}, "¿Le agregamos algo al portal?"), el("p", { class: "que" }, "Pídele a Claude una sección nueva, un campo en el formulario o cualquier cambio en esta página."));
+    w.append(chatBox("general", x, !!db && puedeEscribir));
+  }
 
   // «Mensaje para Claude»: una conversación corta en cada producto y cada pedido (campo chat del documento:
   // [{ de: "socio"|"claude", texto, en }]); al enviar queda mensajeNuevo: true y Claude recibe la señal.
   const borradores = {};
+  // los botones rápidos: llenan el mensaje para que solo complete el detalle
+  const RAPIDOS = {
+    proyectos: ["Quiero otro video de este producto: ", "Cambió el precio u oferta: ", "Agrega el logo de la marca (te subo la foto)", "Cambia el cierre a: ", "Una idea de video: "],
+    pedidos: ["Agrega en el video: ", "Cambia el texto de la escena ", "Hazlo más corto", "Cambia el precio a: ", "Quiero otra miniatura: ", "Agrega mi @ al final: "],
+    general: ["Agrega al portal: ", "Agrega al formulario un campo para: ", "Cambia en el portal: ", "Algo no funciona: "],
+  };
   function chatBox(col, x, puede, abierto) {
     const ruta = col + "/" + x.id, chat = Array.isArray(x.chat) ? x.chat.filter((c) => c && typeof c.texto === "string").slice(-40) : [];
     const det = el("details", { class: "chat" }); if (abierto || chat.length || borradores[ruta]) det.open = true;
@@ -911,26 +926,34 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     const lista = el("div", { class: "chat-lista" });
     for (const c of chat) { const b = el("div", { class: "burbuja", "data-de": c.de === "claude" ? "claude" : "tu" }); b.append(el("b", {}, c.de === "claude" ? "Claude" : "Tú"), el("p", {}, String(c.texto).slice(0, 2000))); lista.append(b); }
     if (x.mensajeNuevo) lista.append(el("p", { class: "quien" }, "Claude ya recibió tu mensaje y te responderá aquí."));
-    const ta = el("textarea", { placeholder: "Escríbele a Claude: un cambio, una idea, una pregunta…", maxlength: "1000" });
+    const ta = el("textarea", { placeholder: col === "general" ? "¿Qué le agregarías o cambiarías al portal?" : "Escríbele a Claude: un cambio, una idea, una pregunta…", maxlength: "1000" });
     ta.value = borradores[ruta] || ""; ta.oninput = () => { borradores[ruta] = ta.value; };
+    const chips = el("div", { class: "rapidos" });
+    for (const r of RAPIDOS[col] || []) {
+      const c = el("button", { class: "chip", type: "button" }, r.replace(/[:\s]+$/, ""));
+      c.disabled = !puede;
+      c.onclick = () => { ta.value = r; borradores[ruta] = r; ta.focus(); ta.setSelectionRange(r.length, r.length); };
+      chips.append(c);
+    }
     const b = el("button", { class: "boton", type: "button" }, "Enviar a Claude"), m = el("span", { class: "quien" });
     b.disabled = !puede;
     b.onclick = async () => {
       const t = ta.value.trim(); if (t.length < 2) { m.textContent = "Escribe tu mensaje."; return; }
       b.disabled = true; m.textContent = "Enviando…";
-      const resumen = `Mensaje del socio en «${String(x.nombre || x.titulo || "").slice(0, 100)}» (${col === "proyectos" ? "proyecto" : "pedido"} ${x.id}): ${t.slice(0, 1000)}`;
+      const resumen = col === "general" ? `Mensaje del socio sobre el portal: ${t.slice(0, 1000)}` : `Mensaje del socio en «${String(x.nombre || x.titulo || "").slice(0, 100)}» (${col === "proyectos" ? "proyecto" : "pedido"} ${x.id}): ${t.slice(0, 1000)}`;
       const aviso = avisaClaude(null, resumen);
       try {
         const ahora = new Date().toISOString(), nuevo = [...chat, { de: "socio", texto: t.slice(0, 1000), en: ahora }].slice(-40);
         delete borradores[ruta];
-        await db.doc(ruta).update({ chat: nuevo, mensajeNuevo: true, actualizado: ahora });
+        if (x.__nuevo) await db.doc(ruta).set({ nombre: "el portal", chat: nuevo, mensajeNuevo: true, actualizado: ahora });
+        else await db.doc(ruta).update({ chat: nuevo, mensajeNuevo: true, actualizado: ahora });
         const ok = await aviso;
         try { await db.doc(ruta).update({ aviso: ok ? "ok" : ultimoAviso, ...(ok ? {} : { senalN: 0, senalEn: "" }), avisoTexto: ok ? "" : resumen }); } catch {}
         ta.value = ""; m.textContent = "Enviado." + avisoTexto(ok);
       } catch (e) { borradores[ruta] = t; m.textContent = e?.code === "invalid_argument" ? "No tienes permiso para escribir." : "No se pudo enviar. Inténtalo de nuevo."; }
       b.disabled = false;
     };
-    det.append(lista, ta, el("div", { style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap" }));
+    det.append(lista, chips, ta, el("div", { style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap" }));
     det.lastChild.append(b, m);
     return det;
   }
@@ -1004,7 +1027,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
   function pendientesSocio() {
     senal();
     const w = $("pend-socio"); if (!SOCIO || !esDueno) { w.hidden = true; return; }
-    const pend = [...proyectos.map((x) => ["proyectos", x]), ...pedidos.map((x) => ["pedidos", x])].filter(([, x]) => (x.turno === "claude" || x.mensajeNuevo) && !x.trabajando && x.aviso && x.aviso !== "ok" && x.aviso !== "pagina" && x.etapa !== "entregado" && x.etapa !== "cancelado");
+    const pend = [...proyectos.map((x) => ["proyectos", x]), ...pedidos.map((x) => ["pedidos", x]), ...general.map((x) => ["general", x])].filter(([, x]) => (x.turno === "claude" || x.mensajeNuevo) && !x.trabajando && x.aviso && x.aviso !== "ok" && x.aviso !== "pagina" && x.etapa !== "entregado" && x.etapa !== "cancelado");
     w.replaceChildren(); w.hidden = !pend.length; w.style.display = pend.length ? "grid" : "none";
     if (!pend.length) return;
     const b = el("button", { class: "boton" }, `Pasarle a Claude ${pend.length === 1 ? "el aviso pendiente" : "los " + pend.length + " avisos pendientes"}`), m = el("span", { class: "quien" });
@@ -1136,6 +1159,8 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     puedeEscribir = w !== false;
     let espera = setTimeout(() => { aviso.textContent = "No se pudo cargar el estado del equipo todavía; lo que ves puede no estar al día."; aviso.dataset.tono = "mal"; }, 10000);
     if (SOCIO) { try { esDueno = !!(user && await user.isOwner()); } catch {} }
+    if (SOCIO) db.collection("general").onSnapshot((snap) => { general = snap.docs.filter((d) => d.exists).map((d) => ({ id: d.id, ...d.data() })); pintaGeneral(); pendientesSocio(); }, () => {});
+    if (SOCIO) pintaGeneral();
     if (SOCIO) db.collection("proyectos").onSnapshot((snap) => { proyectos = snap.docs.filter((d) => d.exists).map((d) => ({ id: d.id, ...d.data() })); pintaProyectos(); pendientesSocio(); }, () => { $("proyectos").replaceChildren(el("div", { class: "vacio-lista" }, "Se perdió la conexión. Recarga la página.")); });
     if (SOCIO) { clearTimeout(espera); aviso.textContent = puedeEscribir ? "Crea tu producto con el formulario: Claude te propone ideas de video y tú apruebas cada paso." : "Solo lectura: puedes ver los pedidos y sus videos."; }
     else db.collection("dias").onSnapshot((snap) => {

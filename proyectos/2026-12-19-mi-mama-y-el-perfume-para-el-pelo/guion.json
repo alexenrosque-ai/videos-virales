@@ -1,0 +1,15 @@
+{
+  "titulo": "Mi mamá y el perfume para el pelo",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "voz": { "id": "86V9x9hrQds83qf7zaGn" },
+  "frases": [
+    { "texto": "«Mija, ese pelo huele a fritanga y a rumba».", "clave": "fritanga", "hook": true },
+    { "texto": "Llegué de madrugada, y mi mamá me olió con cara de asco.", "clave": "asco", "hook": true },
+    { "texto": "«Ma, para eso viene el perfume para el cabello».", "clave": "perfume" },
+    { "texto": "«Ay, qué rico. Se lo echo al perro, al sofá y a su papá».", "clave": "papá" },
+    { "texto": "«¡Mamá, es para el pelo!».", "clave": "pelo" },
+    { "texto": "El perfume para el cabello, muy pronto en Innata.", "clave": "pronto" },
+    { "texto": "Envíaselo a tu mamá, o etiquétala aquí.", "clave": "mamá" }
+  ]
+}

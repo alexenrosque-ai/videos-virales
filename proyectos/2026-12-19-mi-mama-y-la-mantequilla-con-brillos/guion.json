@@ -1,0 +1,17 @@
+{
+  "titulo": "Mi mamá y la mantequilla con brillos",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "voz": { "id": "86V9x9hrQds83qf7zaGn" },
+  "frases": [
+    { "texto": "«Mija, ¿y esta mantequilla tan rara?».", "clave": "mantequilla", "hook": true },
+    { "texto": "Mi mamá, en la cocina, con el cuchillo y la arepa lista.", "clave": "arepa", "hook": true },
+    { "texto": "«¡Mamá, no! ¡Eso no es para la arepa!».", "clave": "no" },
+    { "texto": "«¿Y entonces por qué brilla?».", "clave": "brilla" },
+    { "texto": "«Es mantequilla corporal con brillos, para la piel».", "clave": "piel" },
+    { "texto": "«Ah, pues me la echo en los brazos y quedo como una reina».", "clave": "reina" },
+    { "texto": "«Se llama Combo Glow, y viene con el gloss con luz. Muy pronto en preventa».", "clave": "preventa" },
+    { "texto": "«Y a mí me lo regalan, ¿cierto?».", "clave": "regalan" },
+    { "texto": "Comenta «quiero», y te avisamos antes que a nadie.", "clave": "quiero" }
+  ]
+}

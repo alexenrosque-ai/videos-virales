@@ -80,3 +80,6 @@ export function dibuja(g, t) {
   velo(g, 0.5);
   marca(g);
 }
+
+// cuándo sale cada pin (para el sonido)
+export const pines = [0.22, 0.48, 0.74, 1.0].map((s) => { for (let t = Tgra - 0.1; t < Tfin; t += 0.01) if (su(tr(t, Tgra - 0.1, Tfin - 0.3)) >= s - 0.04) return t; return Tfin - 0.3; });

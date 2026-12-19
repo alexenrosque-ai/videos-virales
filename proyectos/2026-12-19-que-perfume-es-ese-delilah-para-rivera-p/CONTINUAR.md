@@ -9,7 +9,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Que el socio apruebe la escena 5 en su portal. Si sube la foto del perfume, rehacer con el frasco real (piezas/foto-producto.js) las escenas donde sale.
+- Que el socio apruebe el final en su portal (final v1). Si sube la foto del perfume, rehacer con el frasco real (piezas/foto-producto.js) las escenas donde sale.
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
@@ -17,12 +17,12 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 - [x] 2. El guion → guion.json, **aprobado por el creador**
 - [x] 3. La voz (una sola vez, con el guion cerrado)
 - [x] 4. El plan → plan.md, con sus escenas
-- [ ] 5. Escena por escena (cada una, su borrador aprobado):
+- [x] 5. Escena por escena (cada una, su borrador aprobado):
   - [x] escena 1 (el hook)
   - [x] escena 2 (señor y chica)
   - [x] escena 3 (temprano y Delilah)
   - [x] escena 4 (precio, 03-precio.js)
-  - [ ] escena 5 (cierre, 04-cierre.js): en el portal, esperando al socio
+  - [x] escena 5 (cierre, 04-cierre.js)
 - [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
 - [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,

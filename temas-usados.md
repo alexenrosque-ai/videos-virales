@@ -24,3 +24,4 @@ Los temas que ya tienen video, uno por línea (fecha · tema · carpeta en salid
 - Lo que nunca falta en mi bolso de rumba (idea pedida desde el Portal Innata) — 2026-12-18
 - Expectativa vs realidad en el baño de la rumba (idea pedida desde el Portal Innata) — 2026-12-18
 - Mi mamá y mi pedido (idea pedida desde el Portal Innata) — 2026-12-19
+- Mi mamá y el perfume para el pelo (idea pedida desde el Portal Innata) — 2026-12-19

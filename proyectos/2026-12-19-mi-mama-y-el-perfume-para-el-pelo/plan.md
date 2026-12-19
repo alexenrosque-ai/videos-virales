@@ -13,4 +13,5 @@ Lo que el creador irá aprobando, una a una (de 8 a 20 s cada una; la primera es
 
 | Escena | Frases | Planos | Acaba en (s) | Aprobada |
 |---|---|---|---|---|
-| 1 (el hook) | | | | |
+| 1 (el hook) | 1–3 | 01-madrugada | 10.40 | pendiente (v1 en el portal) |
+| 2 | 4–7 | (por hacer) | 22.32 | |

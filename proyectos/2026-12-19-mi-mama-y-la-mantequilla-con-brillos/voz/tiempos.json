@@ -1,0 +1,652 @@
+{
+  "firma": "d5e874f10dc2",
+  "duracion": 27.04,
+  "frases": [
+    {
+      "n": 1,
+      "texto": "«Mija, ¿y esta mantequilla tan rara?».",
+      "clave": "mantequilla",
+      "inicio": 0,
+      "fin": 2.64
+    },
+    {
+      "n": 2,
+      "texto": "Mi mamá, en la cocina, con el cuchillo y la arepa lista.",
+      "clave": "arepa",
+      "inicio": 2.72,
+      "fin": 6
+    },
+    {
+      "n": 3,
+      "texto": "«¡Mamá, no! ¡Eso no es para la arepa!».",
+      "clave": "no",
+      "inicio": 6.16,
+      "fin": 9.04
+    },
+    {
+      "n": 4,
+      "texto": "«¿Y entonces por qué brilla?».",
+      "clave": "brilla",
+      "inicio": 9.06,
+      "fin": 10.64
+    },
+    {
+      "n": 5,
+      "texto": "«Es mantequilla corporal con brillos, para la piel».",
+      "clave": "piel",
+      "inicio": 10.693,
+      "fin": 13.52
+    },
+    {
+      "n": 6,
+      "texto": "«Ah, pues me la echo en los brazos y quedo como una reina».",
+      "clave": "reina",
+      "inicio": 13.56,
+      "fin": 17.04
+    },
+    {
+      "n": 7,
+      "texto": "«Se llama Combo Glow, y viene con el gloss con luz. Muy pronto en preventa».",
+      "clave": "preventa",
+      "inicio": 17.093,
+      "fin": 21.6
+    },
+    {
+      "n": 8,
+      "texto": "«Y a mí me lo regalan, ¿cierto?».",
+      "clave": "regalan",
+      "inicio": 21.627,
+      "fin": 23.413
+    },
+    {
+      "n": 9,
+      "texto": "Comenta «quiero», y te avisamos antes que a nadie.",
+      "clave": "quiero",
+      "inicio": 23.467,
+      "fin": 26.24
+    }
+  ],
+  "palabras": [
+    {
+      "texto": "«Mija,",
+      "inicio": 0,
+      "fin": 0.64,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "¿y",
+      "inicio": 0.667,
+      "fin": 0.72,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "esta",
+      "inicio": 0.84,
+      "fin": 0.96,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "mantequilla",
+      "inicio": 1.04,
+      "fin": 1.52,
+      "frase": 1,
+      "clave": true
+    },
+    {
+      "texto": "tan",
+      "inicio": 1.6,
+      "fin": 1.76,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "rara?».",
+      "inicio": 1.92,
+      "fin": 2.64,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "Mi",
+      "inicio": 2.72,
+      "fin": 2.8,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "mamá,",
+      "inicio": 2.84,
+      "fin": 3.36,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 3.44,
+      "fin": 3.52,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 3.56,
+      "fin": 3.6,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "cocina,",
+      "inicio": 3.68,
+      "fin": 4.24,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "con",
+      "inicio": 4.28,
+      "fin": 4.32,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 4.4,
+      "fin": 4.48,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "cuchillo",
+      "inicio": 4.56,
+      "fin": 4.96,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 5,
+      "fin": 5.04,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 5.08,
+      "fin": 5.12,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "arepa",
+      "inicio": 5.2,
+      "fin": 5.44,
+      "frase": 2,
+      "clave": true
+    },
+    {
+      "texto": "lista.",
+      "inicio": 5.64,
+      "fin": 6,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "«¡Mamá,",
+      "inicio": 6.16,
+      "fin": 6.64,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "no!",
+      "inicio": 6.84,
+      "fin": 7.28,
+      "frase": 3,
+      "clave": true
+    },
+    {
+      "texto": "¡Eso",
+      "inicio": 7.307,
+      "fin": 7.52,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "no",
+      "inicio": 7.6,
+      "fin": 7.68,
+      "frase": 3,
+      "clave": true
+    },
+    {
+      "texto": "es",
+      "inicio": 7.76,
+      "fin": 7.92,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "para",
+      "inicio": 8,
+      "fin": 8.08,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 8.12,
+      "fin": 8.16,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "arepa!».",
+      "inicio": 8.24,
+      "fin": 9.04,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "«¿Y",
+      "inicio": 9.06,
+      "fin": 9.12,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "entonces",
+      "inicio": 9.24,
+      "fin": 9.52,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "por",
+      "inicio": 9.6,
+      "fin": 9.68,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "qué",
+      "inicio": 9.76,
+      "fin": 9.84,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "brilla?».",
+      "inicio": 9.92,
+      "fin": 10.64,
+      "frase": 4,
+      "clave": true
+    },
+    {
+      "texto": "«Es",
+      "inicio": 10.693,
+      "fin": 10.8,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "mantequilla",
+      "inicio": 10.907,
+      "fin": 11.28,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "corporal",
+      "inicio": 11.36,
+      "fin": 11.76,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "con",
+      "inicio": 11.84,
+      "fin": 12,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "brillos,",
+      "inicio": 12.04,
+      "fin": 12.64,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "para",
+      "inicio": 12.72,
+      "fin": 12.8,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 12.88,
+      "fin": 12.92,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "piel».",
+      "inicio": 12.96,
+      "fin": 13.52,
+      "frase": 5,
+      "clave": true
+    },
+    {
+      "texto": "«Ah,",
+      "inicio": 13.56,
+      "fin": 14.16,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "pues",
+      "inicio": 14.213,
+      "fin": 14.32,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "me",
+      "inicio": 14.36,
+      "fin": 14.4,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 14.48,
+      "fin": 14.56,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "echo",
+      "inicio": 14.64,
+      "fin": 14.72,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 14.76,
+      "fin": 14.8,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "los",
+      "inicio": 14.88,
+      "fin": 14.96,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "brazos",
+      "inicio": 15.04,
+      "fin": 15.32,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 15.36,
+      "fin": 15.44,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "quedo",
+      "inicio": 15.48,
+      "fin": 15.68,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "como",
+      "inicio": 15.76,
+      "fin": 15.92,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "una",
+      "inicio": 16.04,
+      "fin": 16.16,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "reina».",
+      "inicio": 16.24,
+      "fin": 17.04,
+      "frase": 6,
+      "clave": true
+    },
+    {
+      "texto": "«Se",
+      "inicio": 17.093,
+      "fin": 17.2,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "llama",
+      "inicio": 17.28,
+      "fin": 17.52,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "Combo",
+      "inicio": 17.68,
+      "fin": 18,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "Glow,",
+      "inicio": 18.08,
+      "fin": 18.48,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 18.52,
+      "fin": 18.56,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "viene",
+      "inicio": 18.64,
+      "fin": 18.88,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "con",
+      "inicio": 18.96,
+      "fin": 19.04,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 19.08,
+      "fin": 19.12,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "gloss",
+      "inicio": 19.2,
+      "fin": 19.44,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "con",
+      "inicio": 19.48,
+      "fin": 19.52,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "luz.",
+      "inicio": 19.6,
+      "fin": 20.16,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "Muy",
+      "inicio": 20.24,
+      "fin": 20.4,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "pronto",
+      "inicio": 20.44,
+      "fin": 20.64,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 20.72,
+      "fin": 20.8,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "preventa».",
+      "inicio": 20.88,
+      "fin": 21.6,
+      "frase": 7,
+      "clave": true
+    },
+    {
+      "texto": "«Y",
+      "inicio": 21.627,
+      "fin": 21.68,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "a",
+      "inicio": 21.707,
+      "fin": 21.733,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "mí",
+      "inicio": 21.76,
+      "fin": 21.84,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "me",
+      "inicio": 21.92,
+      "fin": 21.96,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "lo",
+      "inicio": 22,
+      "fin": 22.08,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "regalan,",
+      "inicio": 22.16,
+      "fin": 22.587,
+      "frase": 8,
+      "clave": true
+    },
+    {
+      "texto": "¿cierto?».",
+      "inicio": 22.613,
+      "fin": 23.413,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "Comenta",
+      "inicio": 23.467,
+      "fin": 23.76,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "«quiero»,",
+      "inicio": 23.84,
+      "fin": 24.24,
+      "frase": 9,
+      "clave": true
+    },
+    {
+      "texto": "y",
+      "inicio": 24.28,
+      "fin": 24.32,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "te",
+      "inicio": 24.4,
+      "fin": 24.44,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "avisamos",
+      "inicio": 24.48,
+      "fin": 25.04,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "antes",
+      "inicio": 25.12,
+      "fin": 25.44,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 25.52,
+      "fin": 25.56,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "a",
+      "inicio": 25.6,
+      "fin": 25.64,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "nadie.",
+      "inicio": 25.68,
+      "fin": 26.24,
+      "frase": 9,
+      "clave": false
+    }
+  ]
+}

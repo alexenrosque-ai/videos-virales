@@ -42,9 +42,9 @@ export function dibuja(g, t) {
   ascensor(g, t, null);
   // la gente
   const inclina = su(tr(t, Tacerco - 0.2, Tacerco + 0.4)), huele = su(tr(t, Toler - 0.1, Toler + 0.25));
-  persona(g, t, CHICA.x, CHICA.y, CHICA.esc, "chica", { quita: su(tr(t, Tquito - 0.15, Tquito + 0.35)), sorpresa: su(tr(t, Tpreg - 0.2, Tpreg + 0.2)) });
+  persona(g, t, CHICA.x, CHICA.y, CHICA.esc, "puntos", { quita: su(tr(t, Tquito - 0.15, Tquito + 0.35)), sorpresa: su(tr(t, Tpreg - 0.2, Tpreg + 0.2)) });
   persona(g, t, SENOR.x, SENOR.y, SENOR.esc, "senor", { mira: su(tr(t, Tdejo - 0.1, Tdejo + 0.35)), sorpresa: su(tr(t, Tdejo + 0.2, Tcel + 0.2)) });
-  persona(g, t, SENORA.x, SENORA.y, SENORA.esc, "senora", { inclina, huele });
+  persona(g, t, SENORA.x, SENORA.y, SENORA.esc, "camiseta", { inclina, huele });
   // el aroma: de ella hacia la izquierda; cada vez llega más lejos
   const largo = mez(mez(mez(560, 900, su(tr(t, T2, Tacerco))), 1350, su(tr(t, T3, Tdejo))), 1800, su(tr(t, T4, Tquito)));
   aroma(g, t, ELLA.x - 120, ELLA.y + 220, 0.9, largo);

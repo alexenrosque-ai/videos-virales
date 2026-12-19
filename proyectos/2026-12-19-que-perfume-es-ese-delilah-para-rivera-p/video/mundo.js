@@ -1,9 +1,10 @@
 // Lo que comparten los planos: el ascensor, ella (con su vestido), la gente del ascensor, el aroma, los globos de
 // «¿Qué perfume es ese?», el frasco de Delilah y la marca de agua de Rivera PARFUM. Producto nuevo: nada de Innata.
 import * as k from "#kit";
-import { chica } from "#piezas/chica-perfil.js";
+import { mujer } from "./ella-socio.js";
 import { cargarProducto, fotoProducto } from "#piezas/foto-producto.js";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { loadImage } from "@napi-rs/canvas";
 
 // El frasco real (la foto que subió el socio, recortada): si está, frasco() dibuja ese en vez del dibujado.
 const FOTO_URL = new URL("./fotos/frasco.png", import.meta.url);
@@ -12,9 +13,19 @@ const FOTO = existsSync(FOTO_URL) ? await cargarProducto(FOTO_URL) : null;
 const { mez, azar } = k;
 export const ROSA = "232,120,160", ORO = "236,196,140";
 
-// La marca de agua: «Rivera PARFUM», semitransparente, abajo en el centro.
+// El logo de Rivera PARFUM (el que subió el socio, recortado), arriba en el centro en todo el video, con su sombra.
+// Si no está el recorte, la marca de agua de texto de antes, abajo.
+const LOGO_URL = new URL("./fotos/logo-recorte.png", import.meta.url);
+const LOGO = existsSync(LOGO_URL) ? await loadImage(readFileSync(LOGO_URL)) : null;
 export function marca(g, al = 0.3) {
-  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = al; g.textAlign = "center";
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+  if (LOGO) {
+    const w = 380, h = (w * LOGO.height) / LOGO.width, x = 540 - w / 2, y = 52;
+    g.shadowColor = "rgba(0,0,0,0.75)"; g.shadowBlur = 18; g.shadowOffsetY = 4;
+    g.drawImage(LOGO, x, y, w, h);
+    g.restore(); return;
+  }
+  g.globalAlpha = al; g.textAlign = "center";
   g.shadowColor = "rgba(0,0,0,0.4)"; g.shadowBlur = 6;
   g.fillStyle = "#fff4ea"; g.font = "italic 400 54px 'Instrument Serif', Georgia, serif"; g.fillText("Rivera", 540, 1580);
   g.font = "700 22px Figtree"; g.fillText("P A R F U M", 540, 1612);
@@ -58,52 +69,75 @@ export function indicador(g, x, y, piso, sube = 1, golpe = 0) {
   g.restore();
 }
 
-// Ella: la chica de perfil (mira a la izquierda) con hombros y un vestido rosa; (x, y) el centro de la cabeza.
+// Ella: la mujer de la imagen del socio, de perfil (mira a la izquierda): piel morena, pelo recogido, gafas de sol y
+// vestido sin mangas blanco y negro estampado; (x, y) el centro de la cabeza. o.gafas (0..1, 1 por defecto), o.bajaGafas.
 export function ella(g, t, x, y, esc, o = {}) {
-  chica(g, x, y, esc, { ...o, t, capa: "cara" });
+  const oo = { gafas: 1, ...o, t };
+  mujer(g, x, y, esc, { ...oo, capa: "cara" });
   const u = 620 * esc;
   g.save(); g.translate(x, y); g.scale(u, u);
-  // el cuello sale de la cara; los hombros y el vestido
-  const cg = g.createLinearGradient(-0.2, 0.25, 0.2, 0.6); cg.addColorStop(0, "#f2c9ac"); cg.addColorStop(1, "#c98e6e");
+  // el cuello, los hombros y los brazos (piel)
+  const cg = g.createLinearGradient(-0.3, 0.25, 0.4, 1.2); cg.addColorStop(0, "#a5714d"); cg.addColorStop(1, "#5c3520");
   g.fillStyle = cg; g.beginPath(); g.moveTo(-0.1, 0.25); g.lineTo(0.1, 0.2); g.lineTo(0.16, 0.62); g.lineTo(-0.12, 0.66); g.closePath(); g.fill();
-  const vg = g.createLinearGradient(-0.5, 0.6, 0.5, 1.6); vg.addColorStop(0, "#d8507f"); vg.addColorStop(1, "#7c1f44");
-  g.fillStyle = vg; g.beginPath();
-  g.moveTo(-0.5, 1.7); g.bezierCurveTo(-0.52, 1.0, -0.38, 0.66, -0.12, 0.6);
+  g.beginPath(); g.moveTo(-0.5, 1.7); g.bezierCurveTo(-0.52, 1.0, -0.38, 0.66, -0.12, 0.6);
   g.quadraticCurveTo(0.02, 0.7, 0.16, 0.58); g.bezierCurveTo(0.5, 0.64, 0.62, 1.0, 0.6, 1.7); g.closePath(); g.fill();
-  g.strokeStyle = "rgba(255,200,220,0.35)"; g.lineWidth = 0.012; g.beginPath(); g.moveTo(-0.12, 0.6); g.quadraticCurveTo(0.02, 0.7, 0.16, 0.58); g.stroke();
+  g.fillStyle = "rgba(255,220,190,0.18)"; g.beginPath(); g.ellipse(-0.3, 0.78, 0.1, 0.035, -0.5, 0, Math.PI * 1.98); g.fill();
+  // el vestido sin mangas: base clara con el estampado negro (filas de óvalos), ribete negro en el escote
+  const vestido = () => { g.beginPath(); g.moveTo(-0.42, 1.7); g.bezierCurveTo(-0.44, 1.2, -0.36, 0.92, -0.24, 0.72);
+    g.lineTo(-0.16, 0.64); g.quadraticCurveTo(0.02, 0.8, 0.14, 0.62); g.lineTo(0.3, 0.7); g.bezierCurveTo(0.46, 0.9, 0.52, 1.2, 0.52, 1.7); g.closePath(); };
+  vestido(); g.fillStyle = "#f1ece4"; g.fill();
+  g.save(); vestido(); g.clip();
+  g.fillStyle = "#151313";
+  for (let fila = 0; fila < 14; fila++) for (let col = 0; col < 14; col++) {
+    const px = -0.5 + col * 0.085 + (fila % 2) * 0.042, py = 0.62 + fila * 0.08;
+    g.beginPath(); g.ellipse(px, py, 0.026, 0.034, 0, 0, Math.PI * 1.98); g.fill();
+    g.fillStyle = "#f1ece4"; g.beginPath(); g.ellipse(px, py + 0.004, 0.009, 0.018, 0, 0, Math.PI * 1.98); g.fill(); g.fillStyle = "#151313";
+  }
+  const sv = g.createLinearGradient(-0.4, 0.6, 0.6, 1.6); sv.addColorStop(0, "rgba(255,255,255,0.08)"); sv.addColorStop(1, "rgba(30,10,20,0.45)");
+  g.fillStyle = sv; g.fillRect(-0.6, 0.5, 1.3, 1.3);
   g.restore();
-  chica(g, x, y, esc, { ...o, t, capa: "pelo" });
+  g.strokeStyle = "#151313"; g.lineWidth = 0.03; g.lineJoin = "round";
+  g.beginPath(); g.moveTo(-0.24, 0.72); g.lineTo(-0.16, 0.64); g.quadraticCurveTo(0.02, 0.8, 0.14, 0.62); g.lineTo(0.3, 0.7); g.stroke();
+  g.restore();
+  mujer(g, x, y, esc, { ...oo, capa: "pelo" });
 }
 
-// La gente del ascensor, de perfil mirando a la derecha (hacia ella). tipo: "senora" (pelo corto canoso, bolsas de
-// compras), "senor" (calvo con canas a los lados, saco y corbata, celular en la mano), "chica" (cola de caballo,
-// audífonos grandes). (x, y): el centro de la cabeza; esc 1 = cabeza de ~260 px.
-// o: inclina (0..1, se inclina hacia la derecha), huele (0..1, cierra los ojos y alza la nariz), mira (0..1: levanta la
-// vista del celular), quita (0..1: se quita los audífonos), sorpresa (0..1: cejas arriba y boca abierta).
-const PIELES = { senora: ["#e9b996", "#b97f5d"], senor: ["#d9a07a", "#9a6444"], chica: ["#a8714f", "#6e4430"] };
+// La gente del ascensor (los de la imagen del socio), de perfil mirando a la derecha (hacia ella). tipo: "camiseta"
+// (joven moreno, pelo corto rizado, gafas de sol, camiseta negra), "senor" (canoso, bigote, camisa a rayas celeste con
+// bolígrafo en el bolsillo, celular en la mano), "puntos" (joven moreno, pelo corto rizado, gafas de sol, camisa negra de
+// puntos blancos). (x, y): el centro de la cabeza; esc 1 = cabeza de ~260 px.
+// o: inclina (0..1, se inclina hacia la derecha), huele (0..1, alza la nariz), mira (0..1: levanta la vista del celular),
+// quita (0..1: se sube las gafas a la frente), sorpresa (0..1: cejas arriba y boca abierta).
+const PIELES = { camiseta: ["#8f5d3e", "#5a3622"], puntos: ["#9a6545", "#603a25"], senor: ["#e2b590", "#a97650"] };
 export function persona(g, t, x, y, esc, tipo, o = {}) {
   const { inclina = 0, huele = 0, mira = 0, quita = 0, sorpresa = 0 } = o;
   const [p1, p2] = PIELES[tipo];
+  const joven = tipo !== "senor";
   g.save(); g.translate(x, y); g.scale(esc, esc);
-  // el cuerpo (no se inclina tanto como la cabeza)
+  // el cuerpo
   g.save(); g.rotate(0.12 * inclina);
-  const ropa = { senora: ["#7f9a6e", "#465a3c"], senor: ["#2e3442", "#151a24"], chica: ["#f2b33d", "#b5781a"] }[tipo];
-  const rg = g.createLinearGradient(-150, 150, 150, 700); rg.addColorStop(0, ropa[0]); rg.addColorStop(1, ropa[1]);
   g.fillStyle = p2; g.fillRect(-34, 90, 68, 90);
-  g.fillStyle = rg; g.beginPath(); g.moveTo(-170, 900); g.bezierCurveTo(-180, 400, -130, 190, -20, 170); g.lineTo(60, 170);
-  g.bezierCurveTo(170, 190, 200, 400, 190, 900); g.closePath(); g.fill();
-  if (tipo === "senor") { // camisa y corbata
-    g.fillStyle = "#f1eee8"; g.beginPath(); g.moveTo(0, 170); g.lineTo(70, 172); g.lineTo(56, 330); g.closePath(); g.fill();
-    g.fillStyle = "#a3283a"; g.beginPath(); g.moveTo(30, 180); g.lineTo(54, 182); g.lineTo(62, 330); g.lineTo(42, 360); g.lineTo(24, 330); g.closePath(); g.fill();
+  const torso = () => { g.beginPath(); g.moveTo(-170, 900); g.bezierCurveTo(-180, 400, -130, 190, -20, 170); g.lineTo(60, 170);
+    g.bezierCurveTo(170, 190, 200, 400, 190, 900); g.closePath(); };
+  const ropa = { camiseta: ["#2a2a30", "#0e0e12"], puntos: ["#24242a", "#0c0c10"], senor: ["#dbe9f6", "#a9c3dc"] }[tipo];
+  const rg = g.createLinearGradient(-150, 150, 150, 700); rg.addColorStop(0, ropa[0]); rg.addColorStop(1, ropa[1]);
+  torso(); g.fillStyle = rg; g.fill();
+  g.save(); torso(); g.clip();
+  if (tipo === "puntos") { g.fillStyle = "rgba(245,242,236,0.9)"; for (let fy = 190; fy < 900; fy += 34) for (let fx = -180; fx < 200; fx += 34) { g.beginPath(); g.arc(fx + ((fy / 34) % 2) * 17, fy, 5, 0, Math.PI * 1.98); g.fill(); } }
+  if (tipo === "senor") { g.strokeStyle = "rgba(90,140,200,0.55)"; g.lineWidth = 5; for (let fx = -200; fx < 220; fx += 22) { g.beginPath(); g.moveTo(fx, 160); g.lineTo(fx + 10, 900); g.stroke(); } }
+  if (tipo === "camiseta") { g.strokeStyle = "rgba(255,255,255,0.08)"; g.lineWidth = 10; g.beginPath(); g.moveTo(-120, 320); g.quadraticCurveTo(0, 360, 150, 300); g.stroke(); }
+  g.restore();
+  if (tipo === "camiseta") { // el cuello en V
+    g.fillStyle = p2; g.beginPath(); g.moveTo(-10, 168); g.lineTo(62, 170); g.lineTo(30, 250); g.closePath(); g.fill(); }
+  if (tipo === "puntos" || tipo === "senor") { // el cuello de la camisa y los botones
+    g.fillStyle = tipo === "senor" ? "#eef5fc" : "#1a1a1f"; g.beginPath(); g.moveTo(-14, 166); g.lineTo(30, 175); g.lineTo(4, 230); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(30, 175); g.lineTo(72, 168); g.lineTo(60, 225); g.closePath(); g.fill();
+    g.fillStyle = tipo === "senor" ? "#ffffff" : "#e8e4de"; for (const by of [260, 340, 420, 500]) { g.beginPath(); g.arc(42, by, 6, 0, Math.PI * 1.98); g.fill(); }
   }
-  if (tipo === "senora") { // el brazo con las bolsas de compras
-    g.fillStyle = ropa[1]; k.redondo(g, 30, 220, 70, 260, 34); g.fill();
-    for (const [bx, c, h] of [[40, "#e8d2a8", 230], [110, "#c8455e", 200]]) {
-      g.fillStyle = c; k.redondo(g, bx, 470, 120, h, 10); g.fill();
-      g.strokeStyle = "rgba(60,30,20,0.8)"; g.lineWidth = 7; g.beginPath(); g.arc(bx + 60, 478, 34, Math.PI, 0); g.stroke();
-    }
-  }
-  if (tipo === "senor") { // la mano con el celular, delante del pecho
+  if (tipo === "senor") { // el bolsillo con su bolígrafo
+    g.strokeStyle = "rgba(80,110,150,0.6)"; g.lineWidth = 4; k.redondo(g, 70, 300, 70, 80, 6); g.stroke();
+    g.fillStyle = "#3b4a63"; g.fillRect(96, 270, 9, 50); g.fillStyle = "#c9ccd2"; g.fillRect(96, 266, 9, 10);
+    // la mano con el celular, delante del pecho
     const sube = mira;
     g.save(); g.translate(120, mez(330, 360, sube)); g.rotate(mez(-0.5, 0.2, sube));
     g.fillStyle = "#1a1d24"; k.redondo(g, -36, -70, 72, 130, 12); g.fill();
@@ -111,50 +145,56 @@ export function persona(g, t, x, y, esc, tipo, o = {}) {
     g.fillStyle = p1; k.redondo(g, -46, 20, 92, 60, 26); g.fill();
     g.restore();
   }
+  if (tipo === "camiseta") { // el brazo con la botella verde
+    g.fillStyle = p2; k.redondo(g, 40, 230, 66, 250, 30); g.fill();
+    g.fillStyle = "rgba(60,170,90,0.85)"; k.redondo(g, 50, 470, 48, 120, 14); g.fill();
+    g.fillStyle = "#e9f2ea"; g.fillRect(62, 452, 24, 22);
+    g.fillStyle = p1; k.redondo(g, 36, 480, 76, 50, 22); g.fill();
+  }
   g.restore();
-  // la cabeza: se inclina hacia ella; al oler, alza la nariz
+  // la cabeza
   g.save(); g.translate(20 * inclina, 0); g.rotate(0.22 * inclina - 0.16 * huele + (tipo === "senor" ? 0.32 * (1 - mira) : 0));
-  // pelo de atrás
-  if (tipo === "chica") { g.fillStyle = "#1c120d"; g.beginPath(); g.ellipse(-120, 40, 60, 150, 0.5 + 0.08 * Math.sin(t * 3), 0, Math.PI * 1.98); g.fill(); }
   const cara = g.createLinearGradient(-130, -130, 130, 130); cara.addColorStop(0, p1); cara.addColorStop(1, p2);
   g.fillStyle = cara; g.beginPath();
   g.moveTo(-110, -40); g.bezierCurveTo(-110, -140, -20, -150, 50, -125);
-  g.bezierCurveTo(100, -100, 118, -40, 122, 0);               // la frente
-  g.bezierCurveTo(150, 30, 150, 44, 124, 52);                // la nariz
-  g.bezierCurveTo(124, 70, 120, 90, 104, 104);               // la boca
-  g.bezierCurveTo(90, 135, 40, 145, 0, 130);                 // la barbilla
+  g.bezierCurveTo(100, -100, 118, -40, 122, 0);
+  g.bezierCurveTo(150, 30, 150, 44, 124, 52);
+  g.bezierCurveTo(124, 70, 120, 90, 104, 104);
+  g.bezierCurveTo(90, 135, 40, 145, 0, 130);
   g.bezierCurveTo(-60, 120, -110, 70, -110, -40); g.closePath(); g.fill();
-  // la oreja
   g.fillStyle = p2; g.beginPath(); g.ellipse(-30, 10, 22, 34, 0, 0, Math.PI * 1.98); g.fill();
-  // el ojo (cerrado si huele), la ceja (arriba si sorpresa)
-  g.strokeStyle = "#2a1a14"; g.lineWidth = 7; g.lineCap = "round";
+  // el ojo, la ceja
+  g.strokeStyle = "#1c100b"; g.lineWidth = 7; g.lineCap = "round";
   if (huele > 0.5) { g.beginPath(); g.arc(78, -10, 16, 0.2, Math.PI - 0.2); g.stroke(); }
-  else { g.fillStyle = "#2a1a14"; g.beginPath(); g.ellipse(80, -12, 9, 12 + 4 * sorpresa, 0, 0, Math.PI * 1.98); g.fill(); }
+  else { g.fillStyle = "#1c100b"; g.beginPath(); g.ellipse(80, -12, 9, 12 + 4 * sorpresa, 0, 0, Math.PI * 1.98); g.fill(); }
+  g.strokeStyle = tipo === "senor" ? "#9b948e" : "#1c100b";
   g.beginPath(); g.moveTo(56, -44 - 16 * sorpresa); g.quadraticCurveTo(80, -56 - 18 * sorpresa, 104, -44 - 12 * sorpresa); g.stroke();
-  // la boca
-  if (sorpresa > 0.3) { g.fillStyle = "#5a2420"; g.beginPath(); g.ellipse(108, 86, 8, 10 * sorpresa, 0, 0, Math.PI * 1.98); g.fill(); }
-  else { g.beginPath(); g.moveTo(98, 84); g.lineTo(114, 82); g.stroke(); }
+  // la boca (y el bigote del señor)
+  g.strokeStyle = "#3a1a14";
+  if (sorpresa > 0.3) { g.fillStyle = "#4a1c18"; g.beginPath(); g.ellipse(108, 88, 8, 10 * sorpresa, 0, 0, Math.PI * 1.98); g.fill(); }
+  else { g.beginPath(); g.moveTo(98, 86); g.quadraticCurveTo(108, 90, 116, 82); g.stroke(); }
+  if (tipo === "senor") { g.fillStyle = "#57514c"; g.beginPath(); g.moveTo(84, 64); g.quadraticCurveTo(110, 56, 130, 66); g.quadraticCurveTo(122, 80, 104, 76); g.quadraticCurveTo(90, 78, 84, 64); g.fill(); }
   // el pelo
-  if (tipo === "senora") {
-    g.fillStyle = "#cfc6c0"; g.beginPath(); g.moveTo(-118, 40); g.bezierCurveTo(-150, -120, -40, -190, 60, -150);
-    g.bezierCurveTo(110, -130, 120, -80, 100, -70); g.bezierCurveTo(40, -110, -20, -90, -60, -40); g.bezierCurveTo(-80, 0, -80, 30, -118, 40); g.fill();
-    for (let i = 0; i < 8; i++) { g.fillStyle = "#e3ddd8"; g.beginPath(); g.arc(-90 + i * 22, -110 - 20 * Math.sin(i), 24, 0, Math.PI * 1.98); g.fill(); }
-    g.strokeStyle = "#8a6a3a"; g.lineWidth = 4; g.beginPath(); g.ellipse(84, -12, 22, 18, 0, 0, Math.PI * 1.98); g.stroke(); // gafas
-  }
-  if (tipo === "senor") {
-    g.fillStyle = "#8d8782"; g.beginPath(); g.moveTo(-112, 30); g.bezierCurveTo(-120, -60, -90, -90, -60, -86); g.lineTo(-50, -30); g.bezierCurveTo(-70, -10, -80, 20, -112, 30); g.fill();
-    g.fillStyle = "rgba(255,255,255,0.25)"; g.beginPath(); g.ellipse(0, -120, 50, 14, -0.2, 0, Math.PI * 1.98); g.fill();
-  }
-  if (tipo === "chica") {
-    g.fillStyle = "#1c120d"; g.beginPath(); g.moveTo(-116, 30); g.bezierCurveTo(-140, -130, -10, -190, 80, -140);
-    g.bezierCurveTo(120, -110, 118, -70, 100, -60); g.bezierCurveTo(40, -100, -40, -80, -70, -30); g.closePath(); g.fill();
-    // los audífonos: diadema y orejeras; al quitárselos, bajan al cuello
-    const q = quita;
-    g.save(); g.translate(0, 150 * q); g.rotate(-0.2 * q);
-    g.strokeStyle = "#e8e2dc"; g.lineWidth = 16; g.beginPath(); g.arc(-20, 0, 130, Math.PI * 1.05, Math.PI * 1.95); g.stroke();
-    g.fillStyle = "#f4efe9"; k.redondo(g, -62, -26, 64, 84, 24); g.fill();
-    g.fillStyle = "#ff6fa8"; k.redondo(g, -56, -18, 52, 68, 20); g.fill();
+  if (joven) { // corto y rizado, rapado a los lados
+    g.fillStyle = "rgba(20,12,8,0.55)"; g.beginPath(); g.moveTo(-108, 20); g.bezierCurveTo(-118, -80, -60, -110, 0, -112); g.lineTo(-40, -40); g.bezierCurveTo(-60, -10, -80, 10, -108, 20); g.fill();
+    g.fillStyle = "#140b07";
+    for (let i = 0; i < 13; i++) { const a = -2.9 + i * 0.16; g.beginPath(); g.arc(-10 + Math.cos(a) * 112, -30 + Math.sin(a) * 110, 30, 0, Math.PI * 1.98); g.fill(); }
+    g.beginPath(); g.ellipse(-10, -100, 100, 48, -0.1, 0, Math.PI * 1.98); g.fill();
+    g.strokeStyle = "rgba(120,90,70,0.45)"; g.lineWidth = 3;
+    for (let i = 0; i < 10; i++) { const a = -2.8 + i * 0.18; g.beginPath(); g.arc(-10 + Math.cos(a) * 108, -34 + Math.sin(a) * 104, 12, 3.6, 5.4); g.stroke(); }
+    // las gafas de sol (quita: se las sube a la frente)
+    g.save(); g.translate(-6 * quita, -64 * quita); g.rotate(-0.12 * quita);
+    g.strokeStyle = "#0a0808"; g.lineWidth = 8; g.beginPath(); g.moveTo(60, -16); g.lineTo(-24, -8); g.stroke();
+    const lg = g.createLinearGradient(60, -40, 110, 10); lg.addColorStop(0, "#3a302e"); lg.addColorStop(1, "#060404");
+    g.fillStyle = lg; g.beginPath(); g.ellipse(86, -10, 30, 22, 0, 0, Math.PI * 1.98); g.fill();
+    g.fillStyle = "rgba(255,255,255,0.4)"; g.beginPath(); g.ellipse(76, -20, 10, 4, -0.5, 0, Math.PI * 1.98); g.fill();
     g.restore();
+  } else { // canoso, peinado hacia atrás
+    const hg = g.createLinearGradient(-110, -150, 80, -40); hg.addColorStop(0, "#9a948f"); hg.addColorStop(1, "#d8d3ce");
+    g.fillStyle = hg; g.beginPath(); g.moveTo(-114, 30); g.bezierCurveTo(-130, -110, -40, -170, 50, -146);
+    g.bezierCurveTo(100, -132, 116, -96, 104, -70); g.bezierCurveTo(60, -100, 0, -96, -50, -50); g.bezierCurveTo(-70, -20, -80, 20, -114, 30); g.fill();
+    g.strokeStyle = "rgba(90,85,80,0.5)"; g.lineWidth = 4;
+    for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(90 - i * 10, -110 + i * 4); g.quadraticCurveTo(0, -150 + i * 12, -90, -60 + i * 14); g.stroke(); }
   }
   g.restore();
   g.restore();

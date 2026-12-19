@@ -77,7 +77,7 @@ export function dibuja(g, t) {
   aroma(g, t, ELLA.x - 120, ELLA.y + 220, 0.8, 900);
   const guino = pulso(t, Tcont + 0.05, 0.55);
   const risa = Math.max(0.3 * su(tr(t, Tya - 0.2, Tya + 0.3)), guino);
-  ella(g, t, ELLA.x, ELLA.y, ELLA.esc, { risa, pelo: 0.5, luzAl: 0.25 });
+  ella(g, t, ELLA.x, ELLA.y, ELLA.esc, { risa, luzAl: 0.25, bajaGafas: su(tr(t, Tcont - 0.45, Tcont - 0.05)) });
   sinVista(g);
   // el indicador: llega al 5
   const ding = pulso(t, Tasc, 0.45);

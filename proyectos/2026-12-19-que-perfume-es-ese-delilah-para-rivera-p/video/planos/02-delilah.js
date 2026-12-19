@@ -50,7 +50,7 @@ export function dibuja(g, t) {
     cuarto(g, t);
     reloj(g, 820, 720, 90, 7 + 0.15 * tr(t, T5, Tdel), 1);
     const risa = 0.4 * su(tr(t, Techado + 0.3, Ttemprano));
-    ella(g, t, 700, 1080, 0.74, { risa, pelo: 0.4, luz: "255,220,170", luzAl: 0.45 });
+    ella(g, t, 700, 1080, 0.74, { risa, gafas: 0, luz: "255,220,170", luzAl: 0.45 });
     // el frasco, en su mano, rocía hacia su cuello
     const sube = entra(tr(t, T5, T5 + 0.5)), spray = pulso(t, Techado + 0.1, 0.5);
     frasco(g, mez(240, 300, sube), mez(1700, 1330, sube), 0.62, { ang: 0.15, spray, dir: 1, t });

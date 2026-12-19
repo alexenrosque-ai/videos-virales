@@ -45,6 +45,19 @@ Un video para un producto que **no es de Innata** (de otra marca o de un cliente
   producto (no el de Innata). Las descripciones, con su @ si viene en `marca`; si no, sin cuenta.
 - `estilo` es el tipo de video que pidieron («Que lo decida Claude»: el que mejor le vaya).
 
+## El portal del socio
+
+https://claude.ai/artifact/UXXjJJ2xbMd9E6y4kpYxNA: para el socio, **solo** pedidos de producto nuevo y nada de Innata
+(ni calendarios, ni videos, ni la marca). Tiene su propia base de datos (los mismos `pedidos` y `escenas` de arriba, siempre
+`tipo: "producto"`) y su propia carpeta: `portal-socio/` (`index.html` y `media/`). Sale de la misma plantilla:
+`node portal/fuente/armar-socio.cjs` (falla si se le cuela la palabra Innata). Sus avisos empiezan por «[Portal Socio]».
+- Se trabaja igual que arriba, pero con la `url` del portal del socio en `ArtifactData` y al publicar
+  (`file_path` `portal-socio/index.html`, `root` `portal-socio`, `files` `{"media/…": "media/…"}`).
+- Sus videos siguen las reglas de «Los pedidos de producto nuevo»: nada de Innata en el video, la miniatura ni las
+  descripciones.
+- Nunca se copia al portal del socio nada del portal de Innata. El portal de Innata (solo su dueño) tiene un enlace
+  «Ver el portal del socio →» (`portal/fuente/socio.json`).
+
 ## Los calendarios
 
 Hay uno por producto o combo: `portal/fuente/calendarios.json` (id, archivo en `calendario/`, nombre, producto, mes).

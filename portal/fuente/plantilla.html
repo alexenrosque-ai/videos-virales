@@ -199,6 +199,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
       <div class="cifras" id="cifras"></div>
       <div class="barra" id="barra" aria-hidden="true"></div>
       <div class="aviso" id="aviso">Cargando el estado del equipo…</div>
+      <a class="aviso" id="a-socio" hidden target="_blank" rel="noopener">Ver el portal del socio →</a>
     </div>
   </header>
 
@@ -327,6 +328,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
   // el estado compartido: lo que dice el equipo (db) o, si no hay nada, lo del calendario
   const equipo = {};
   // varios calendarios (uno por producto o combo); el de diciembre guarda sus días con las claves de siempre
+  const SOCIO = !!D.socio; // el portal del socio: solo pedidos de producto nuevo
   const CALS = D.calendarios;
   let cal = CALS[0];
   try { const g = localStorage.getItem("portal-cal"); cal = CALS.find((c) => c.id === g) || CALS[0]; } catch {}
@@ -334,6 +336,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
   const clave = (c, n) => (c.id === CALS[0].id ? "d" + n : c.id + "-d" + n);
   const estadoDe = (d, c = cal) => (equipo[clave(c, d.n)]?.estado) || (d.video ? "listo" : "por-hacer");
   function cabeza() {
+    if (SOCIO) { $("c-marca").textContent = "Portal de videos"; $("c-titulo").textContent = "Pedidos"; $("c-lema").textContent = "Pide el video de tu producto y apruébalo aquí: el guion, cada escena y el video final."; return; }
     $("c-marca").textContent = "Innata · " + cal.producto;
     $("c-titulo").replaceChildren(document.createTextNode(cal.mes + " "), el("em", {}, String(cal.anio)));
     $("c-lema").textContent = cal.lema;
@@ -520,7 +523,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
       const anchor = await c.anchorFor($("tab-pedidos"));
       const puede = await c.canSendToClaude();
       if (puede !== "available") { ultimoAviso = puede; return false; }
-      await c.sendToClaude({ anchor, text: "[Portal Innata] " + texto + " Revisa el portal (portal/PORTAL.md) y haz el paso que toque." });
+      await c.sendToClaude({ anchor, text: (SOCIO ? "[Portal Socio] " : "[Portal Innata] ") + texto + " Revisa el portal (portal/PORTAL.md) y haz el paso que toque." });
       ultimoAviso = "ok"; return true;
     } catch (e) { ultimoAviso = e?.code || "error"; return false; }
   }
@@ -605,7 +608,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     if (id) cuerpo.por = id;
     msg.textContent = "Enviando…";
     const boton = document.activeElement;
-    const resumenNuevo = `Nuevo pedido: ${d ? "día " + d.n + " del calendario «" + c.nombre + "» (" + c.id + ", «" + d.tema + "»)" : tipo === "producto" ? "producto nuevo, no de Innata («" + (idea || "").slice(0, 600) + "»)" : "idea nueva («" + (idea || "").slice(0, 300) + "»)"}${notas ? ". Indicaciones: " + notas.slice(0, 600) : ""}.`;
+    const resumenNuevo = `Nuevo pedido: ${d ? "día " + d.n + " del calendario «" + c.nombre + "» (" + c.id + ", «" + d.tema + "»)" : tipo === "producto" ? (SOCIO ? "producto nuevo («" : "producto nuevo, no de Innata («") + (idea || "").slice(0, 600) + "»)" : "idea nueva («" + (idea || "").slice(0, 300) + "»)"}${notas ? ". Indicaciones: " + notas.slice(0, 600) : ""}.`;
     const aviso = avisaClaude(boton, resumenNuevo);
     try {
       const ref = db.collection("pedidos").doc(tipo === "dia" ? (c.id === CALS[0].id ? "" : c.id + "-") + "dia-" + d.n + "-" + Date.now().toString(36) : (tipo === "producto" ? "prod-" : "idea-") + Date.now().toString(36));
@@ -815,33 +818,44 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
 
   // las dos vistas, por el #
   function vista() {
-    const ped = location.hash === "#pedidos";
+    const ped = SOCIO || location.hash === "#pedidos";
     $("vista-pedidos").hidden = !ped; $("vista-calendario").style.display = ped ? "none" : "grid";
     $("tab-pedidos").setAttribute("aria-current", ped ? "page" : "false"); $("tab-calendario").setAttribute("aria-current", ped ? "false" : "page");
   }
   window.addEventListener("hashchange", vista);
 
-  function todo() { cabeza(); cabecera(); filtros(); mes(); otros(); lista(); selectorDias(); vista(); }
+  function todo() {
+    if (SOCIO) {
+      cabeza(); for (const e of [$("cifras"), $("barra"), document.querySelector(".nav"), $("vista-calendario")]) e.style.display = "none";
+      for (const id of ["op-dia", "op-idea"]) $(id).hidden = true;
+      document.querySelector("#campo-prod .ayuda").textContent = "Claude solo dirá en el video lo que escribas aquí.";
+      $("n-notas").placeholder = "Por ejemplo: más corto, con humor, para publicar el viernes";
+      ponModo("prod"); lista(); vista(); return;
+    }
+    cabeza(); cabecera(); filtros(); mes(); otros(); lista(); selectorDias(); vista();
+  }
   todo();
 
   // ---- el estado del equipo, en vivo ----
   (async () => {
     const aviso = $("aviso");
     const cl = window.claude;
-    if (!cl?.use) { conectado = true; lista(); aviso.textContent = "Vista sin conexión: se muestra el calendario tal como está."; return; }
+    if (!cl?.use) { conectado = true; lista(); aviso.textContent = SOCIO ? "Abre esta página en Claude e inicia sesión para pedir videos." : "Vista sin conexión: se muestra el calendario tal como está."; return; }
     [db, user] = await Promise.all([cl.use("db"), cl.use("user")]); conectado = true; lista();
     if (!db) { aviso.textContent = "Inicia sesión para ver y cambiar el estado del equipo."; return; }
+    if (!SOCIO && typeof D.portalSocio === "string" && D.portalSocio.startsWith("https://claude.ai/") && user && await user.isOwner()) { $("a-socio").href = D.portalSocio; $("a-socio").hidden = false; }
     const w = user ? await user.can("data.write") : null;
     puedeEscribir = w !== false;
     let espera = setTimeout(() => { aviso.textContent = "No se pudo cargar el estado del equipo todavía; lo que ves puede no estar al día."; aviso.dataset.tono = "mal"; }, 10000);
-    db.collection("dias").onSnapshot((snap) => {
+    if (SOCIO) { clearTimeout(espera); aviso.textContent = puedeEscribir ? "Pide un video con el formulario. Aquí verás cada paso para aprobarlo." : "Solo lectura: puedes ver los pedidos y sus videos."; }
+    else db.collection("dias").onSnapshot((snap) => {
       for (const k of Object.keys(equipo)) delete equipo[k];
       for (const doc of snap.docs) if (doc.exists) equipo[doc.id] = doc.data();
       if (!snap.metadata.fromCache) { clearTimeout(espera); aviso.dataset.tono = ""; aviso.textContent = puedeEscribir ? "Toca un día para ver su video, cambiar su estado o dejar una nota." : "Solo lectura: puedes ver los videos y copiar los textos."; }
       cabecera(); mes(); if (abierto?.dia) pintaControl();
     }, () => { clearTimeout(espera); aviso.textContent = "Se perdió la conexión con el estado del equipo. Recarga la página para volver a intentarlo."; aviso.dataset.tono = "mal"; });
     db.collection("pedidos").onSnapshot((snap) => {
-      pedidos = snap.docs.filter((d) => d.exists).map((d) => ({ id: d.id, ...d.data() }));
+      pedidos = snap.docs.filter((d) => d.exists).map((d) => ({ id: d.id, ...d.data() })).filter((p) => !SOCIO || p.tipo === "producto");
       lista(); selectorDias();
       if (abiertoPedido) pintaPedido();
     }, () => { $("lista").replaceChildren(el("div", { class: "vacio-lista" }, "Se perdió la conexión con los pedidos. Recarga la página.")); });

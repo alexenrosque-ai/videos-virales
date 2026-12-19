@@ -82,6 +82,13 @@ https://claude.ai/artifact/UXXjJJ2xbMd9E6y4kpYxNA: para el socio, **solo** pedid
 - Nunca se copia al portal del socio nada del portal de Innata. El portal de Innata (solo su dueño) tiene un enlace
   «Ver el portal del socio →» (`portal/fuente/socio.json`).
 
+## Las descargas (portal del socio)
+
+El socio no tiene la carpeta `salida/`: lo descarga del portal. Al subir el final, sube también el video en alta
+calidad y la miniatura entera (`media/<id>-final-hd.mp4` y `media/<id>-flyer-hd.jpg`, copiados de `salida/`) y pon en
+`final` `hd` y `flyerHD` con esas rutas. Los botones «Descargar el video» y «Descargar la miniatura» usan esos (o la
+vista previa si faltan).
+
 ## Las fotos del producto (portal del socio)
 
 El socio puede subir fotos del producto al crear el proyecto o después («Agregar fotos del producto», en la tarjeta del

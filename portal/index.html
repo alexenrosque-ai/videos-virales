@@ -102,6 +102,8 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
 .dato p { margin: 0; }
 .fotos { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
 .fotos img { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: var(--sunk); }
+.descargas { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.descargas a.boton { text-decoration: none; display: inline-block; }
 .subir-fotos { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .subir-fotos input { display: none; }
 .fuentes { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -848,8 +850,9 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
           f.desc.forEach((s, i) => { const b = el("button", { class: "chip" }, String(s.red || "")); b.onclick = () => { k = i; pinta(); }; tabs.append(b); });
           btn.onclick = () => copiar(String(f.desc[k].texto || ""), msg); sf.append(tabs, pre, el("div", {}, ""), btn, msg); pinta();
         }
-        if (f.estado === "aprobado" || p.etapa === "entregado") sf.append(el("span", { class: "estado", "data-e": "listo" }, "Aprobado: el archivo en alta calidad está en la carpeta salida."));
+        if (f.estado === "aprobado" || p.etapa === "entregado") sf.append(el("span", { class: "estado", "data-e": "listo" }, SOCIO ? "Aprobado: descárgalo aquí abajo." : "Aprobado: el archivo en alta calidad está en la carpeta salida."));
         else if (f.estado === "cambios") sf.append(el("p", { class: "quien" }, "Cambios pedidos: «" + (f.cambios || "") + "»"));
+        sf.append(bajar(f, p));
         if (p.etapa === "final" && esperaEquipo && f.estado === "pendiente")
           sf.append(bloqueDecision("Aprobar el video", (m) => decide({ final: { ...f, estado: "aprobado", cambios: "" } }, m, "video final aprobado"), (txt2, m) => decide({ final: { ...f, estado: "cambios", cambios: txt2 } }, m, "pidieron cambios al video final"), !puede));
       }
@@ -888,6 +891,32 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
   // proyectos/<id>: { nombre, que, quien, oferta, cierre, marca, color, estilo, notas, por, creado, actualizado,
   //   ideasEstado: "pedidas"|"listas", ideas: [{titulo, gancho}], turno: "claude"|"equipo", dice, aviso }
   let proyectos = [], esDueno = false;
+
+  // descargar el video y la miniatura (en alta calidad si están: final.hd y final.flyerHD)
+  let descargas = null;
+  const nombreArchivo = (p, ext) => (String(p.titulo || "video").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "video") + ext;
+  function bajar(f, p) {
+    const w = el("div", { class: "descargas" }), m = el("span", { class: "quien" });
+    const items = [[media(f.hd) || media(f.video), "Descargar el video", ".mp4"], [media(f.flyerHD) || media(f.flyer), "Descargar la miniatura", ".jpg"]].filter((x) => x[0]);
+    for (const [url, txt, ext] of items) {
+      const a = el("a", { class: "boton", href: url, download: nombreArchivo(p, ext), target: "_blank", rel: "noopener" }, txt);
+      a.onclick = async (e) => {
+        if (!descargas) return; // sin la descarga de Claude: el enlace normal
+        e.preventDefault(); m.textContent = "Preparando…";
+        try {
+          const r = await fetch(url); if (!r.ok) throw new Error("http");
+          await descargas.save({ filename: nombreArchivo(p, ext), data: await r.blob() }); m.textContent = "Listo.";
+        } catch (err) {
+          if (err?.code === "declined") m.textContent = "";
+          else if (err?.code === "host_unavailable") m.textContent = "Aquí no se puede guardar: abre esta página en un navegador o en la computadora.";
+          else { m.textContent = "Si no se descargó, mantén presionado el botón y elige «Descargar» o «Guardar»."; window.open(url, "_blank", "noopener"); }
+        }
+      };
+      w.append(a);
+    }
+    if (items.length) w.append(m);
+    return w;
+  }
 
   // las fotos del producto: se suben con assets y en el documento queda solo su id
   let assets = null;
@@ -1055,6 +1084,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     const cl = window.claude;
     if (!cl?.use) { conectado = true; lista(); aviso.textContent = SOCIO ? "Abre esta página en Claude e inicia sesión para pedir videos." : "Vista sin conexión: se muestra el calendario tal como está."; return; }
     [db, user] = await Promise.all([cl.use("db"), cl.use("user")]); conectado = true; lista();
+    if (SOCIO) cl.use("downloads").then((d) => { descargas = d || null; }).catch(() => {});
     if (SOCIO && db) cl.use("assets").then((a) => { if (!a) return; assets = a; $("campo-fotos").hidden = false; pintaProyectos(); if (abiertoPedido) pintaPedido(); }).catch(() => {});
     if (!db) { aviso.textContent = "Inicia sesión para ver y cambiar el estado del equipo."; return; }
     if (!SOCIO && typeof D.portalSocio === "string" && D.portalSocio.startsWith("https://claude.ai/") && user && await user.isOwner()) { $("a-socio").href = D.portalSocio; $("a-socio").hidden = false; }

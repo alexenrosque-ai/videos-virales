@@ -9,7 +9,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Revisar la escena 1 v1 en el portal (pedido idea-mxur3db5).
+- Revisar la escena 2 v1 en el portal (pedido idea-mxur3db5).
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 

@@ -30,7 +30,7 @@ const cam = (() => {
     [0, c(1.05, 620, 1080)], [Tcinco, c(1.0, 600, 1080)],
     [T2 + 0.1, c(1.0, 600, 1080)], [T2 + 0.9, c(1.22, 520, 1060)], [Toler + 0.6, c(1.3, 500, 1050)],
     [T3 + 0.1, c(1.25, 470, 1050)], [T3 + 0.9, c(1.2, 120, 1030)], [Tcel + 0.4, c(1.26, 90, 1030)],
-    [T4 + 0.1, c(1.22, 80, 1030)], [T4 + 0.9, c(1.2, -300, 1050)], [Tfin, c(1.24, -320, 1050)],
+    [T4 + 0.1, c(1.22, 80, 1030)], [T4 + 0.9, c(1.2, -440, 1050)], [Tfin, c(1.24, -450, 1050)],
   ];
   const Zs = k.claves(claves.map(([t, q]) => [t, Math.log(q[0])])), X = k.claves(claves.map(([t, q]) => [t, q[1]])), Y = k.claves(claves.map(([t, q]) => [t, q[2]]));
   return (t) => [Math.exp(Zs(t)), X(t), Y(t)];
@@ -53,7 +53,7 @@ export function dibuja(g, t) {
   ella(g, t, ELLA.x, ELLA.y, ELLA.esc, { risa, pelo: 0.5, luzAl: 0.25 });
   // los globos
   const sale = (t0) => entra(tr(t, t0, t0 + 0.28));
-  globo(g, -330, 800, "¿Qué perfume es ese?", sale(Tpreg), [1, 1], 54);
+  globo(g, -330, 1330, "¿Qué perfume es ese?", sale(Tpreg), [1, 1], 54);
   sinVista(g);
   // los tres globos de la frase 1, en pantalla (uno por pregunta)
   const fuera = 1 - su(tr(t, T2 - 0.1, T2 + 0.2));

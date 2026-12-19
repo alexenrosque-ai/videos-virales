@@ -536,9 +536,9 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
   let ultimoAviso = "";
   // en el portal del socio, si el aviso por comentario no se puede (un invitado de fuera), la página se vuelve a guardar
   // a sí misma: eso le llega a Claude como señal al instante. Se guarda cuando el cambio ya está escrito (aviso "pagina").
-  let artefacto = null, senalPendiente = false, senalTimer = null;
-  if (SOCIO) (async () => { try { artefacto = await window.claude?.use?.("artifact"); } catch { artefacto = null; } })();
-  const porPagina = () => { if (!SOCIO || !artefacto || !document.getElementById("fuente-pagina")) return false; senalPendiente = true; ultimoAviso = "pagina"; return true; };
+  let artefacto = null, senalTimer = null;
+  if (SOCIO) (async () => { try { artefacto = await window.claude?.use?.("artifact"); } catch { artefacto = null; } senal(); })();
+  const porPagina = () => { if (!SOCIO || !artefacto || !document.getElementById("fuente-pagina")) return false; ultimoAviso = "pagina"; return true; };
   async function avisaClaude(_boton, texto) {
     const c = comentarios;
     if (!c) { if (porPagina()) return false; ultimoAviso = "sin-comentarios"; return false; }
@@ -553,23 +553,30 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
   const POR_QUE = { writers_only: "solo llega al instante si eres Editor del portal", no_session: "la conversación de Claude no está abierta", off: "el aviso instantáneo no está disponible aquí", consent_required: "falta tu permiso para comentar", "sin-comentarios": "el aviso instantáneo no está disponible aquí" };
   const PIEL = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>';
   function senal() {
-    // se llama desde los snapshots: cuando el cambio con aviso "pagina" ya está guardado, la página se guarda a sí misma
-    if (!senalPendiente) return;
-    const hay = [...proyectos, ...pedidos].some((x) => x.aviso === "pagina" && x.turno === "claude");
-    if (!hay) return;
-    senalPendiente = false; clearTimeout(senalTimer);
+    // Cualquier vista abierta del portal del socio: si un cambio quedó con aviso "pagina" y Claude aún no lo tomó
+    // (sin trabajando), la página se guarda a sí misma y eso despierta a Claude. Si la señal se pierde (otra vista
+    // guardó a la vez, la página se recargó), se reintenta cada 90 s, hasta 4 veces. senalEn/senalN en el doc evitan
+    // que varias vistas lo hagan a la vez.
+    if (!SOCIO || !artefacto || !db || senalTimer || !document.getElementById("fuente-pagina")) return;
+    const ahora = Date.now();
+    const toca = (x) => x.aviso === "pagina" && x.turno === "claude" && !x.trabajando && (x.senalN || 0) < 4 && (!x.senalEn || ahora - Date.parse(x.senalEn) > 90000);
+    if (![...proyectos, ...pedidos].some(toca)) return;
     senalTimer = setTimeout(async () => {
-      const f = document.getElementById("fuente-pagina");
+      const docs = [...proyectos.map((x) => ["proyectos", x]), ...pedidos.map((x) => ["pedidos", x])].filter(([, x]) => toca(x));
       try {
-        const src = JSON.parse(f.textContent);
-        const html = PIEL + "\n" + src.replace("__FUEN" + "TE__", () => f.textContent) + "<!-- aviso " + new Date().toISOString() + " -->\n</body></html>";
+        if (!docs.length) return;
+        const cuando = new Date().toISOString();
+        for (const [c, x] of docs) await db.doc(c + "/" + x.id).update({ senalEn: cuando, senalN: (x.senalN || 0) + 1 });
+        const f = document.getElementById("fuente-pagina"), src = JSON.parse(f.textContent);
+        const html = PIEL + "\n" + src.replace("__FUEN" + "TE__", () => f.textContent) + "<!-- aviso " + cuando + " -->\n</body></html>";
         await artefacto.publish(html);
       } catch (e) {
-        if (e?.code === "conflict") return; // otra vista guardó a la vez: la señal ya salió
-        for (const [c, x] of [...proyectos.map((x) => ["proyectos", x]), ...pedidos.map((x) => ["pedidos", x])]) if (x.aviso === "pagina" && x.turno === "claude") { try { await db.doc(c + "/" + x.id).update({ aviso: "sin-comentarios" }); } catch {} }
-      }
-    }, 1500);
+        if (e?.code === "not_granted" || e?.code === "not_writer")
+          for (const [c, x] of docs) { try { await db.doc(c + "/" + x.id).update({ aviso: "sin-comentarios" }); } catch {} }
+      } finally { senalTimer = null; }
+    }, 1200);
   }
+  if (SOCIO) { setInterval(() => senal(), 30000); setTimeout(() => senal(), 4000); }
   const avisoTexto = (ok) => ok || ultimoAviso === "pagina" ? " Claude ya recibió el aviso." : ` Claude lo verá en la próxima revisión (${POR_QUE[ultimoAviso] || "no se pudo avisar al instante"}).`;
 
   const media = (p) => (typeof p === "string" && /^media\/[A-Za-z0-9._-]+$/.test(p) ? p : null);
@@ -596,7 +603,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     b.onclick = async (e) => {
       e.stopPropagation(); b.disabled = true; m.textContent = "Avisando…";
       const ok = await avisaClaude(b, p.avisoTexto || `«${(p.titulo || "").slice(0, 120)}» (pedido ${p.id}): le toca a Claude.`);
-      try { await db.doc(col + "/" + p.id).update({ aviso: ok ? "ok" : ultimoAviso }); } catch {}
+      try { await db.doc(col + "/" + p.id).update({ aviso: ok ? "ok" : ultimoAviso, ...(ok ? {} : { senalN: 0, senalEn: "" }) }); } catch {}
       m.textContent = ok ? "Listo: Claude ya recibió el aviso." : `Tampoco llegó (${POR_QUE[ultimoAviso] || ultimoAviso}). Escríbele «revisa el portal» en su chat.`;
       b.disabled = false;
     };
@@ -659,7 +666,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
       await ref.set(cuerpo);
       if (d) { const prev = equipo[clave(c, d.n)] || {}; await db.doc("dias/" + clave(c, d.n)).set({ ...prev, estado: "produccion", cuando: ahora, ...(id ? { por: id } : {}) }); }
       const ok = await aviso;
-      try { await ref.update({ aviso: ok ? "ok" : ultimoAviso, avisoTexto: ok ? "" : resumenNuevo }); } catch {}
+      try { await ref.update({ aviso: ok ? "ok" : ultimoAviso, ...(ok ? {} : { senalN: 0, senalEn: "" }), avisoTexto: ok ? "" : resumenNuevo }); } catch {}
       msg.textContent = "Pedido enviado: el guion llegará aquí." + avisoTexto(ok);
       return ref.id;
     } catch (e) {
@@ -717,7 +724,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     msg.textContent = "Guardando…";
     const aviso = avisaClaude(document.activeElement, resumenDecision(p, que, cambio));
     const texto = resumenDecision(p, que, cambio);
-    try { await db.doc("pedidos/" + p.id).update({ ...cambio, turno: "claude", dice: "", actualizado: new Date().toISOString() }); const ok = await aviso; try { await db.doc("pedidos/" + p.id).update({ aviso: ok ? "ok" : ultimoAviso, avisoTexto: ok ? "" : texto }); } catch {} msg.textContent = "Guardado." + avisoTexto(ok); }
+    try { await db.doc("pedidos/" + p.id).update({ ...cambio, turno: "claude", dice: "", actualizado: new Date().toISOString() }); const ok = await aviso; try { await db.doc("pedidos/" + p.id).update({ aviso: ok ? "ok" : ultimoAviso, ...(ok ? {} : { senalN: 0, senalEn: "" }), avisoTexto: ok ? "" : texto }); } catch {} msg.textContent = "Guardado." + avisoTexto(ok); }
     catch (e) { msg.textContent = e?.code === "invalid_argument" ? "No tienes permiso para aprobar." : "No se pudo guardar. Inténtalo de nuevo."; }
   }
   async function decideEscena(esc, cambio, msg, que) {
@@ -727,7 +734,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     try {
       await db.doc(`pedidos/${p.id}/escenas/${esc.id}`).update(cambio);
       await db.doc("pedidos/" + p.id).update({ turno: "claude", dice: "", actualizado: new Date().toISOString() });
-      const ok = await aviso; try { await db.doc("pedidos/" + p.id).update({ aviso: ok ? "ok" : ultimoAviso, avisoTexto: ok ? "" : resumenDecision(p, `escena ${esc.n} ${que}`, cambio) }); } catch {}
+      const ok = await aviso; try { await db.doc("pedidos/" + p.id).update({ aviso: ok ? "ok" : ultimoAviso, ...(ok ? {} : { senalN: 0, senalEn: "" }), avisoTexto: ok ? "" : resumenDecision(p, `escena ${esc.n} ${que}`, cambio) }); } catch {}
       msg.textContent = "Guardado." + avisoTexto(ok);
     } catch (e) { msg.textContent = e?.code === "invalid_argument" ? "No tienes permiso para aprobar." : "No se pudo guardar. Inténtalo de nuevo."; }
   }
@@ -895,7 +902,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     try {
       await ref.set(cuerpo);
       const ok = await aviso;
-      try { await ref.update({ aviso: ok ? "ok" : ultimoAviso, avisoTexto: ok ? "" : texto }); } catch {}
+      try { await ref.update({ aviso: ok ? "ok" : ultimoAviso, ...(ok ? {} : { senalN: 0, senalEn: "" }), avisoTexto: ok ? "" : texto }); } catch {}
       msg.textContent = "Proyecto creado: Claude te enviará aquí 5 ideas de video." + avisoTexto(ok);
       return true;
     } catch (e) { msg.textContent = e?.code === "invalid_argument" ? "No tienes permiso para crear proyectos." : "No se pudo crear. Inténtalo de nuevo."; return false; }
@@ -907,7 +914,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     try {
       await db.doc("proyectos/" + pr.id).update({ ideasEstado: "pedidas", turno: "claude", dice: "", actualizado: new Date().toISOString() });
       const ok = await aviso;
-      try { await db.doc("proyectos/" + pr.id).update({ aviso: ok ? "ok" : ultimoAviso, avisoTexto: ok ? "" : texto }); } catch {}
+      try { await db.doc("proyectos/" + pr.id).update({ aviso: ok ? "ok" : ultimoAviso, ...(ok ? {} : { senalN: 0, senalEn: "" }), avisoTexto: ok ? "" : texto }); } catch {}
       m.textContent = "Listo: las ideas llegarán aquí." + avisoTexto(ok);
     } catch { m.textContent = "No se pudo pedir. Inténtalo de nuevo."; }
   }

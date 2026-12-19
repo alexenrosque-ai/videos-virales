@@ -22,23 +22,23 @@ const RAYAS = Array.from({ length: 140 }, () => ({ x: azA() * 1080, y: azA() * 1
 export function ascensor(g, t, piso = 1, { sube = 1, golpe = 0 } = {}) {
   const bg = g.createLinearGradient(0, 0, 1080, 0);
   bg.addColorStop(0, "#5d5552"); bg.addColorStop(0.5, "#8d837c"); bg.addColorStop(1, "#4f4845");
-  g.fillStyle = bg; g.fillRect(-700, -400, 2480, 2900);
+  g.fillStyle = bg; g.fillRect(-1500, -400, 3300, 2900);
   // los paneles y su veta
   g.strokeStyle = "rgba(30,24,22,0.55)"; g.lineWidth = 6;
-  for (const x of [-360, 0, 360, 720, 1080, 1440]) { g.beginPath(); g.moveTo(x, 640); g.lineTo(x, 1700); g.stroke(); }
+  for (const x of [-1080, -720, -360, 0, 360, 720, 1080, 1440]) { g.beginPath(); g.moveTo(x, 640); g.lineTo(x, 1700); g.stroke(); }
   for (const r of RAYAS) { g.strokeStyle = `rgba(255,255,255,${r.a})`; g.lineWidth = 2; g.beginPath(); g.moveTo(r.x, 640 + r.y * 0.7); g.lineTo(r.x, 640 + r.y * 0.7 + r.l); g.stroke(); }
   // el techo con su luz
-  g.fillStyle = "#2b2422"; g.fillRect(-700, -400, 2480, 1020);
+  g.fillStyle = "#2b2422"; g.fillRect(-1500, -400, 3300, 1020);
   const lt = g.createLinearGradient(0, 560, 0, 640); lt.addColorStop(0, "#fff3dc"); lt.addColorStop(1, "#e8c99c");
-  g.fillStyle = lt; g.fillRect(-700, 586, 2480, 40);
+  g.fillStyle = lt; g.fillRect(-1500, 586, 3300, 40);
   const cono = g.createLinearGradient(0, 620, 0, 1500); cono.addColorStop(0, "rgba(255,226,180,0.35)"); cono.addColorStop(1, "rgba(255,226,180,0)");
-  g.fillStyle = cono; g.fillRect(-700, 620, 2480, 900);
+  g.fillStyle = cono; g.fillRect(-1500, 620, 3300, 900);
   // el pasamanos
-  g.fillStyle = "#c9c0b6"; k.redondo(g, -700, 1290, 2480, 22, 11); g.fill();
-  g.fillStyle = "rgba(255,255,255,0.5)"; g.fillRect(-700, 1293, 2480, 5);
+  g.fillStyle = "#c9c0b6"; k.redondo(g, -1500, 1290, 3300, 22, 11); g.fill();
+  g.fillStyle = "rgba(255,255,255,0.5)"; g.fillRect(-1500, 1293, 3300, 5);
   // el piso
   const pg = g.createLinearGradient(0, 1700, 0, 2000); pg.addColorStop(0, "#2a2220"); pg.addColorStop(1, "#140f0e");
-  g.fillStyle = pg; g.fillRect(-700, 1700, 2480, 1000);
+  g.fillStyle = pg; g.fillRect(-1500, 1700, 3300, 1000);
   // el indicador del piso (en el techo, centrado)
   if (piso != null) indicador(g, 540, 690, piso, sube, golpe);
 }

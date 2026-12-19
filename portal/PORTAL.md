@@ -82,6 +82,20 @@ https://claude.ai/artifact/UXXjJJ2xbMd9E6y4kpYxNA: para el socio, **solo** pedid
 - Nunca se copia al portal del socio nada del portal de Innata. El portal de Innata (solo su dueño) tiene un enlace
   «Ver el portal del socio →» (`portal/fuente/socio.json`).
 
+## Las fotos del producto (portal del socio)
+
+El socio puede subir fotos del producto al crear el proyecto o después («Agregar fotos del producto», en la tarjeta del
+proyecto o en el pedido). Quedan en `fotos: [{ id }]` del proyecto (o en `producto.fotos` del pedido si no viene de un
+proyecto), y el documento lleva `fotosNuevas: true`.
+
+- En cada revisión, busca también proyectos y pedidos con `fotosNuevas: true`. Descarga cada foto con la herramienta
+  del artefacto (`read` con `path` = el id) a `proyectos/<carpeta>/video/fotos/`, recórtala con
+  `python3 portal/recortar.py <foto> <salida.png>` y míralas. Luego quita `fotosNuevas` del documento.
+- En el video, el producto es el de la foto: `#piezas/foto-producto.js` (flota, sombra, destello, brillo). Si la foto
+  no sirve (borrosa, cortada, con mucho fondo encima), dibuja uno lo más parecido y díselo al socio en `dice`.
+- Si llegan con un video a medias, rehaz con la foto real las escenas ya aprobadas donde sale el producto y súbelas
+  otra vez para que las apruebe (nueva `version` de la escena, `estado: "pendiente"`).
+
 ## Los calendarios
 
 Hay uno por producto o combo: `portal/fuente/calendarios.json` (id, archivo en `calendario/`, nombre, producto, mes).

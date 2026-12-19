@@ -100,6 +100,10 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
 .cerrar { border: 1px solid var(--line); background: var(--surface); border-radius: 99px; width: 36px; height: 36px; cursor: pointer; flex: none; }
 .dato h3 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
 .dato p { margin: 0; }
+.fotos { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
+.fotos img { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: var(--sunk); }
+.subir-fotos { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.subir-fotos input { display: none; }
 .fuentes { display: flex; flex-wrap: wrap; gap: 8px; }
 .fuentes a { color: var(--rosa); font-size: 13px; }
 .control { display: grid; gap: 10px; background: var(--sunk); border-radius: 12px; padding: 14px; }
@@ -279,6 +283,11 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
           <input type="text" id="p-marca" maxlength="120" placeholder="Por ejemplo: Nevada · @nevada.co">
           <label for="p-color">Color de la marca (opcional)</label>
           <div class="fila-color"><input type="color" id="p-color" value="#2d6cdf"><label style="font-weight:400"><input type="checkbox" id="p-concolor"> Usar este color</label></div>
+          <div id="campo-fotos" style="display:grid;gap:6px" hidden>
+            <label for="p-fotos">Fotos del producto (opcional, hasta 6)</label>
+            <input type="file" id="p-fotos" accept="image/png,image/jpeg,image/webp" multiple>
+            <p class="ayuda">Mejor sobre un fondo liso y con buena luz: Claude anima el producto real en el video.</p>
+          </div>
           <label for="p-estilo">Qué tipo de video</label>
           <select id="p-estilo">
             <option value="Que lo decida Claude">Que lo decida Claude</option>
@@ -690,7 +699,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     if ($("p-concolor").checked) pr.color = $("p-color").value;
     return pr;
   };
-  const limpiaProducto = () => { for (const id of ["p-nombre", "p-que", "p-quien", "p-oferta", "p-cierre", "p-marca"]) $(id).value = ""; $("p-concolor").checked = false; $("p-estilo").selectedIndex = 0; };
+  const limpiaProducto = () => { for (const id of ["p-nombre", "p-que", "p-quien", "p-oferta", "p-cierre", "p-marca", "p-fotos"]) $(id).value = ""; $("p-concolor").checked = false; $("p-estilo").selectedIndex = 0; };
   $("nuevo").addEventListener("submit", async (e) => {
     e.preventDefault();
     const msg = $("n-msg"), notas = $("n-notas").value.trim();
@@ -701,6 +710,8 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
       if (pr.nombre.length < 2) { msg.textContent = "Escribe el nombre del producto."; $("p-nombre").focus(); return; }
       if (pr.que.length < 10) { msg.textContent = "Cuenta qué es el producto y qué lo hace especial."; $("p-que").focus(); return; }
       $("n-enviar").disabled = true;
+      const fs = $("p-fotos").files;
+      if (assets && fs?.length) { pr.fotos = await subeFotos(fs, msg); }
       if (SOCIO) { const ok = await crearProyecto(pr, notas, msg); $("n-enviar").disabled = false; if (ok) { limpiaProducto(); $("n-notas").value = ""; } return; }
       const id = await crearPedido({ tipo: "producto", producto: pr, notas }, msg);
       $("n-enviar").disabled = false;
@@ -776,6 +787,11 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
       const pr = p.producto, n = el("div", { class: "dato" }); n.append(el("h3", {}, "El producto"));
       for (const [k, t] of [["nombre", "Producto"], ["que", "Qué es"], ["quien", "Para quién"], ["oferta", "Precio u oferta"], ["cierre", "Qué debe hacer quien lo vea"], ["marca", "Marca"], ["estilo", "Tipo de video"]])
         if (pr[k]) { const q = el("p", {}); q.append(el("b", {}, t + ": "), document.createTextNode(String(pr[k]))); n.append(q); }
+      const prj = p.deProyecto ? proyectos.find((x) => x.id === p.deProyecto) : null;
+      const fp = fotosDe(prj).length ? fotosDe(prj) : fotosDe(pr);
+      if (fp.length) { n.append(el("p", {}, "")); n.lastChild.append(el("b", {}, "Fotos:")); n.append(tiraFotos(fp)); }
+      if (assets) n.append(botonFotos((nuevas) => prj ? db.doc("proyectos/" + prj.id).update({ fotos: [...fotosDe(prj), ...nuevas].slice(0, 12), fotosNuevas: true, actualizado: new Date().toISOString() })
+        : db.doc("pedidos/" + p.id).update({ producto: { ...pr, fotos: [...fotosDe(pr), ...nuevas].slice(0, 12) }, fotosNuevas: true, actualizado: new Date().toISOString() }), !!db && puedeEscribir));
       if (typeof pr.color === "string" && /^#[0-9a-fA-F]{6}$/.test(pr.color)) { const q = el("p", {}); q.append(el("b", {}, "Color: "), el("span", { style: `display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;background:${pr.color}` }), document.createTextNode(" " + pr.color)); n.append(q); }
       c.append(n);
     }
@@ -872,6 +888,46 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
   // proyectos/<id>: { nombre, que, quien, oferta, cierre, marca, color, estilo, notas, por, creado, actualizado,
   //   ideasEstado: "pedidas"|"listas", ideas: [{titulo, gancho}], turno: "claude"|"equipo", dice, aviso }
   let proyectos = [], esDueno = false;
+
+  // las fotos del producto: se suben con assets y en el documento queda solo su id
+  let assets = null;
+  const fotosDe = (x) => Array.isArray(x?.fotos) ? x.fotos.filter((f) => f && typeof f.id === "string" && /^[A-Za-z0-9_-]{8,80}$/.test(f.id)).map((f) => ({ id: f.id })).slice(0, 12) : [];
+  async function achica(file) {
+    try {
+      const bm = await createImageBitmap(file), s = Math.min(1, 2000 / Math.max(bm.width, bm.height));
+      if (s === 1 && file.size < 6e6) return file;
+      const c = document.createElement("canvas"); c.width = Math.round(bm.width * s); c.height = Math.round(bm.height * s);
+      c.getContext("2d").drawImage(bm, 0, 0, c.width, c.height);
+      const png = file.type === "image/png";
+      return await new Promise((r) => c.toBlob((b) => r(b || file), png ? "image/png" : "image/jpeg", 0.9));
+    } catch { return file; }
+  }
+  async function subeFotos(files, msg) {
+    const out = [];
+    for (const f of [...files].slice(0, 6)) {
+      if (!/^image\/(png|jpeg|webp)$/.test(f.type)) { msg.textContent = "Solo fotos: JPG, PNG o WebP."; continue; }
+      msg.textContent = `Subiendo foto ${out.length + 1}…`;
+      try { const r = await assets.upload(await achica(f)); if (r?.id) out.push({ id: r.id }); }
+      catch (e) { msg.textContent = e?.code === "unsupported_type" ? String(e.message || "Ese archivo no se puede subir.") : "No se pudo subir una foto."; }
+    }
+    return out;
+  }
+  function tiraFotos(fotos) { const d = el("div", { class: "fotos" }); for (const f of fotos) d.append(el("img", { src: "/_blob/" + f.id, alt: "Foto del producto", loading: "lazy" })); return d; }
+  // el botón «Agregar fotos»: guardar(fotosNuevas) las guarda donde toque
+  function botonFotos(guardar, puede) {
+    const w = el("div", { class: "subir-fotos" });
+    if (!assets) return w;
+    const inp = el("input", { type: "file", accept: "image/png,image/jpeg,image/webp", multiple: "" }), b = el("button", { class: "boton claro", type: "button" }, "Agregar fotos del producto"), m = el("span", { class: "quien" });
+    b.disabled = !puede; b.onclick = () => inp.click();
+    inp.onchange = async () => {
+      if (!inp.files?.length) return;
+      b.disabled = true;
+      const nuevas = await subeFotos(inp.files, m); inp.value = "";
+      if (nuevas.length) { try { await guardar(nuevas); m.textContent = nuevas.length === 1 ? "Foto agregada: Claude la usará en el video." : "Fotos agregadas: Claude las usará en el video."; } catch { m.textContent = "No se pudieron guardar las fotos. Inténtalo de nuevo."; } }
+      b.disabled = false;
+    };
+    w.append(inp, b, m); return w;
+  }
   // el socio (invitado de fuera) no puede avisar a Claude al instante: el dueño del portal le pasa sus avisos con un toque
   function pendientesSocio() {
     senal();
@@ -918,7 +974,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
       m.textContent = "Listo: las ideas llegarán aquí." + avisoTexto(ok);
     } catch { m.textContent = "No se pudo pedir. Inténtalo de nuevo."; }
   }
-  const productoDe = (pr) => { const o = {}; for (const k of ["nombre", "que", "quien", "oferta", "cierre", "marca", "color", "estilo"]) if (typeof pr[k] === "string" && pr[k]) o[k] = pr[k]; return o; };
+  const productoDe = (pr) => { const o = {}; for (const k of ["nombre", "que", "quien", "oferta", "cierre", "marca", "color", "estilo"]) if (typeof pr[k] === "string" && pr[k]) o[k] = pr[k]; if (fotosDe(pr).length) o.fotos = fotosDe(pr); return o; };
   async function haceVideo(pr, idea, m) {
     m.textContent = "Enviando…";
     const id = await crearPedido({ tipo: "producto", producto: productoDe(pr), notas: pr.notas || "", deProyecto: pr.id, ideaVideo: idea }, m);
@@ -935,6 +991,9 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
       const c = el("article", { class: "proyecto" });
       c.append(el("span", { class: "tipo" }, "Producto"), el("h3", {}, pr.nombre || "(sin nombre)"));
       if (pr.que) c.append(el("p", { class: "que" }, String(pr.que).slice(0, 240)));
+      const fp = fotosDe(pr);
+      if (fp.length) c.append(tiraFotos(fp));
+      if (assets) c.append(botonFotos((nuevas) => db.doc("proyectos/" + pr.id).update({ fotos: [...fotosDe(proyectos.find((x) => x.id === pr.id)), ...nuevas].slice(0, 12), fotosNuevas: true, actualizado: new Date().toISOString() }), puede));
       const ideas = Array.isArray(pr.ideas) ? pr.ideas.filter((x) => x && x.titulo) : [];
       const usadas = new Set(pedidos.filter((p) => p.deProyecto === pr.id).map((p) => String(p.ideaVideo || "").split(" — ")[0]));
       if (pr.ideasEstado === "pedidas") c.append(trabaja({ ...pr, titulo: pr.nombre, dice: pr.dice || "pensando 5 ideas de video" }, "proyectos"));
@@ -996,6 +1055,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     const cl = window.claude;
     if (!cl?.use) { conectado = true; lista(); aviso.textContent = SOCIO ? "Abre esta página en Claude e inicia sesión para pedir videos." : "Vista sin conexión: se muestra el calendario tal como está."; return; }
     [db, user] = await Promise.all([cl.use("db"), cl.use("user")]); conectado = true; lista();
+    if (SOCIO && db) cl.use("assets").then((a) => { if (!a) return; assets = a; $("campo-fotos").hidden = false; pintaProyectos(); if (abiertoPedido) pintaPedido(); }).catch(() => {});
     if (!db) { aviso.textContent = "Inicia sesión para ver y cambiar el estado del equipo."; return; }
     if (!SOCIO && typeof D.portalSocio === "string" && D.portalSocio.startsWith("https://claude.ai/") && user && await user.isOwner()) { $("a-socio").href = D.portalSocio; $("a-socio").hidden = false; }
     const w = user ? await user.can("data.write") : null;

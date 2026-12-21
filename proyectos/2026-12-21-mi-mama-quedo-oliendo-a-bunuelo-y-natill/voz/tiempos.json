@@ -1,0 +1,519 @@
+{
+  "firma": "1b4d0fb6048b",
+  "duracion": 24.48,
+  "frases": [
+    {
+      "n": 1,
+      "texto": "«Mija, quedé oliendo a buñuelo y a natilla».",
+      "clave": "buñuelo",
+      "inicio": 0,
+      "fin": 2.72
+    },
+    {
+      "n": 2,
+      "texto": "Nochebuena: mi mamá se olió el pelo, horrorizada.",
+      "clave": "horrorizada",
+      "inicio": 3.28,
+      "fin": 7.04
+    },
+    {
+      "n": 3,
+      "texto": "«Ma, para eso viene el perfume para el cabello».",
+      "clave": "perfume",
+      "inicio": 7.44,
+      "fin": 10.08
+    },
+    {
+      "n": 4,
+      "texto": "«¿Y también sirve para tu tío?».",
+      "clave": "tío",
+      "inicio": 10.48,
+      "fin": 12.32
+    },
+    {
+      "n": 5,
+      "texto": "Y señaló a mi tío, dormido en el sofá con la camisa manchada.",
+      "clave": "manchada",
+      "inicio": 12.36,
+      "fin": 15.88
+    },
+    {
+      "n": 6,
+      "texto": "«Es para el pelo, ma».",
+      "clave": "pelo",
+      "inicio": 16.08,
+      "fin": 17.52
+    },
+    {
+      "n": 7,
+      "texto": "El perfume para el cabello, muy pronto en Innata.",
+      "clave": "pronto",
+      "inicio": 17.92,
+      "fin": 20.96
+    },
+    {
+      "n": 8,
+      "texto": "Envíaselo a tu mamá, o etiquétala aquí.",
+      "clave": "mamá",
+      "inicio": 21.08,
+      "fin": 23.68
+    }
+  ],
+  "palabras": [
+    {
+      "texto": "«Mija,",
+      "inicio": 0,
+      "fin": 0.64,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "quedé",
+      "inicio": 0.68,
+      "fin": 0.92,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "oliendo",
+      "inicio": 0.96,
+      "fin": 1.28,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "a",
+      "inicio": 1.32,
+      "fin": 1.36,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "buñuelo",
+      "inicio": 1.48,
+      "fin": 1.96,
+      "frase": 1,
+      "clave": true
+    },
+    {
+      "texto": "y",
+      "inicio": 2,
+      "fin": 2.08,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "a",
+      "inicio": 2.107,
+      "fin": 2.133,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "natilla».",
+      "inicio": 2.16,
+      "fin": 2.72,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "Nochebuena:",
+      "inicio": 3.28,
+      "fin": 4.32,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "mi",
+      "inicio": 4.4,
+      "fin": 4.48,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "mamá",
+      "inicio": 4.52,
+      "fin": 4.8,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 4.88,
+      "fin": 4.96,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "olió",
+      "inicio": 5.04,
+      "fin": 5.2,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 5.24,
+      "fin": 5.28,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "pelo,",
+      "inicio": 5.44,
+      "fin": 6,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "horrorizada.",
+      "inicio": 6.12,
+      "fin": 7.04,
+      "frase": 2,
+      "clave": true
+    },
+    {
+      "texto": "«Ma,",
+      "inicio": 7.44,
+      "fin": 8,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "para",
+      "inicio": 8.08,
+      "fin": 8.24,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "eso",
+      "inicio": 8.36,
+      "fin": 8.48,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "viene",
+      "inicio": 8.52,
+      "fin": 8.64,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 8.68,
+      "fin": 8.72,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "perfume",
+      "inicio": 8.8,
+      "fin": 9.12,
+      "frase": 3,
+      "clave": true
+    },
+    {
+      "texto": "para",
+      "inicio": 9.2,
+      "fin": 9.28,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 9.32,
+      "fin": 9.36,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "cabello».",
+      "inicio": 9.44,
+      "fin": 10.08,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "«¿Y",
+      "inicio": 10.48,
+      "fin": 10.56,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "también",
+      "inicio": 10.64,
+      "fin": 10.88,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "sirve",
+      "inicio": 10.96,
+      "fin": 11.2,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "para",
+      "inicio": 11.28,
+      "fin": 11.44,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "tu",
+      "inicio": 11.52,
+      "fin": 11.6,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "tío?».",
+      "inicio": 11.68,
+      "fin": 12.32,
+      "frase": 4,
+      "clave": true
+    },
+    {
+      "texto": "Y",
+      "inicio": 12.36,
+      "fin": 12.4,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "señaló",
+      "inicio": 12.48,
+      "fin": 12.8,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "a",
+      "inicio": 12.84,
+      "fin": 12.88,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "mi",
+      "inicio": 12.92,
+      "fin": 12.96,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "tío,",
+      "inicio": 13.04,
+      "fin": 13.52,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "dormido",
+      "inicio": 13.56,
+      "fin": 13.92,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 13.96,
+      "fin": 14,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 14.04,
+      "fin": 14.08,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "sofá",
+      "inicio": 14.16,
+      "fin": 14.48,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "con",
+      "inicio": 14.56,
+      "fin": 14.64,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 14.72,
+      "fin": 14.76,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "camisa",
+      "inicio": 14.8,
+      "fin": 15.12,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "manchada.",
+      "inicio": 15.2,
+      "fin": 15.88,
+      "frase": 5,
+      "clave": true
+    },
+    {
+      "texto": "«Es",
+      "inicio": 16.08,
+      "fin": 16.24,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "para",
+      "inicio": 16.32,
+      "fin": 16.48,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 16.52,
+      "fin": 16.56,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "pelo,",
+      "inicio": 16.72,
+      "fin": 17.12,
+      "frase": 6,
+      "clave": true
+    },
+    {
+      "texto": "ma».",
+      "inicio": 17.24,
+      "fin": 17.52,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "El",
+      "inicio": 17.92,
+      "fin": 18,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "perfume",
+      "inicio": 18.08,
+      "fin": 18.4,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "para",
+      "inicio": 18.48,
+      "fin": 18.64,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 18.68,
+      "fin": 18.72,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "cabello,",
+      "inicio": 18.8,
+      "fin": 19.44,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "muy",
+      "inicio": 19.52,
+      "fin": 19.68,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "pronto",
+      "inicio": 19.76,
+      "fin": 20.08,
+      "frase": 7,
+      "clave": true
+    },
+    {
+      "texto": "en",
+      "inicio": 20.12,
+      "fin": 20.16,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "Innata.",
+      "inicio": 20.24,
+      "fin": 20.96,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "Envíaselo",
+      "inicio": 21.08,
+      "fin": 21.52,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "a",
+      "inicio": 21.56,
+      "fin": 21.6,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "tu",
+      "inicio": 21.64,
+      "fin": 21.68,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "mamá,",
+      "inicio": 21.76,
+      "fin": 22.24,
+      "frase": 8,
+      "clave": true
+    },
+    {
+      "texto": "o",
+      "inicio": 22.32,
+      "fin": 22.4,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "etiquétala",
+      "inicio": 22.56,
+      "fin": 23.12,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "aquí.",
+      "inicio": 23.2,
+      "fin": 23.68,
+      "frase": 8,
+      "clave": false
+    }
+  ]
+}

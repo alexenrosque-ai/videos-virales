@@ -1,0 +1,339 @@
+{
+  "firma": "1b4d0fb6048b",
+  "proveedor": "elevenlabs",
+  "ajustes": {
+    "id": "86V9x9hrQds83qf7zaGn",
+    "modelo": "eleven_v4",
+    "estabilidad": 0.35,
+    "similitud": 0.7,
+    "estilo": 0,
+    "velocidad": 1
+  },
+  "palabras": [
+    {
+      "texto": "«Mija,",
+      "inicio": 0,
+      "fin": 0.64
+    },
+    {
+      "texto": "quedé",
+      "inicio": 0.68,
+      "fin": 0.92
+    },
+    {
+      "texto": "oliendo",
+      "inicio": 0.96,
+      "fin": 1.28
+    },
+    {
+      "texto": "a",
+      "inicio": 1.32,
+      "fin": 1.36
+    },
+    {
+      "texto": "buñuelo",
+      "inicio": 1.48,
+      "fin": 1.96
+    },
+    {
+      "texto": "y",
+      "inicio": 2,
+      "fin": 2.08
+    },
+    {
+      "texto": "a",
+      "inicio": 2.107,
+      "fin": 2.133
+    },
+    {
+      "texto": "natilla».",
+      "inicio": 2.16,
+      "fin": 2.72
+    },
+    {
+      "texto": "Nochebuena:",
+      "inicio": 3.28,
+      "fin": 4.32
+    },
+    {
+      "texto": "mi",
+      "inicio": 4.4,
+      "fin": 4.48
+    },
+    {
+      "texto": "mamá",
+      "inicio": 4.52,
+      "fin": 4.8
+    },
+    {
+      "texto": "se",
+      "inicio": 4.88,
+      "fin": 4.96
+    },
+    {
+      "texto": "olió",
+      "inicio": 5.04,
+      "fin": 5.2
+    },
+    {
+      "texto": "el",
+      "inicio": 5.24,
+      "fin": 5.28
+    },
+    {
+      "texto": "pelo,",
+      "inicio": 5.44,
+      "fin": 6
+    },
+    {
+      "texto": "horrorizada.",
+      "inicio": 6.12,
+      "fin": 7.04
+    },
+    {
+      "texto": "«Ma,",
+      "inicio": 7.44,
+      "fin": 8
+    },
+    {
+      "texto": "para",
+      "inicio": 8.08,
+      "fin": 8.24
+    },
+    {
+      "texto": "eso",
+      "inicio": 8.36,
+      "fin": 8.48
+    },
+    {
+      "texto": "viene",
+      "inicio": 8.52,
+      "fin": 8.64
+    },
+    {
+      "texto": "el",
+      "inicio": 8.68,
+      "fin": 8.72
+    },
+    {
+      "texto": "perfume",
+      "inicio": 8.8,
+      "fin": 9.12
+    },
+    {
+      "texto": "para",
+      "inicio": 9.2,
+      "fin": 9.28
+    },
+    {
+      "texto": "el",
+      "inicio": 9.32,
+      "fin": 9.36
+    },
+    {
+      "texto": "cabello».",
+      "inicio": 9.44,
+      "fin": 10.08
+    },
+    {
+      "texto": "«¿Y",
+      "inicio": 10.48,
+      "fin": 10.56
+    },
+    {
+      "texto": "también",
+      "inicio": 10.64,
+      "fin": 10.88
+    },
+    {
+      "texto": "sirve",
+      "inicio": 10.96,
+      "fin": 11.2
+    },
+    {
+      "texto": "para",
+      "inicio": 11.28,
+      "fin": 11.44
+    },
+    {
+      "texto": "tu",
+      "inicio": 11.52,
+      "fin": 11.6
+    },
+    {
+      "texto": "tío?».",
+      "inicio": 11.68,
+      "fin": 12.32
+    },
+    {
+      "texto": "Y",
+      "inicio": 12.36,
+      "fin": 12.4
+    },
+    {
+      "texto": "señaló",
+      "inicio": 12.48,
+      "fin": 12.8
+    },
+    {
+      "texto": "a",
+      "inicio": 12.84,
+      "fin": 12.88
+    },
+    {
+      "texto": "mi",
+      "inicio": 12.92,
+      "fin": 12.96
+    },
+    {
+      "texto": "tío,",
+      "inicio": 13.04,
+      "fin": 13.52
+    },
+    {
+      "texto": "dormido",
+      "inicio": 13.56,
+      "fin": 13.92
+    },
+    {
+      "texto": "en",
+      "inicio": 13.96,
+      "fin": 14
+    },
+    {
+      "texto": "el",
+      "inicio": 14.04,
+      "fin": 14.08
+    },
+    {
+      "texto": "sofá",
+      "inicio": 14.16,
+      "fin": 14.48
+    },
+    {
+      "texto": "con",
+      "inicio": 14.56,
+      "fin": 14.64
+    },
+    {
+      "texto": "la",
+      "inicio": 14.72,
+      "fin": 14.76
+    },
+    {
+      "texto": "camisa",
+      "inicio": 14.8,
+      "fin": 15.12
+    },
+    {
+      "texto": "manchada.",
+      "inicio": 15.2,
+      "fin": 15.88
+    },
+    {
+      "texto": "«Es",
+      "inicio": 16.08,
+      "fin": 16.24
+    },
+    {
+      "texto": "para",
+      "inicio": 16.32,
+      "fin": 16.48
+    },
+    {
+      "texto": "el",
+      "inicio": 16.52,
+      "fin": 16.56
+    },
+    {
+      "texto": "pelo,",
+      "inicio": 16.72,
+      "fin": 17.12
+    },
+    {
+      "texto": "ma».",
+      "inicio": 17.24,
+      "fin": 17.52
+    },
+    {
+      "texto": "El",
+      "inicio": 17.92,
+      "fin": 18
+    },
+    {
+      "texto": "perfume",
+      "inicio": 18.08,
+      "fin": 18.4
+    },
+    {
+      "texto": "para",
+      "inicio": 18.48,
+      "fin": 18.64
+    },
+    {
+      "texto": "el",
+      "inicio": 18.68,
+      "fin": 18.72
+    },
+    {
+      "texto": "cabello,",
+      "inicio": 18.8,
+      "fin": 19.44
+    },
+    {
+      "texto": "muy",
+      "inicio": 19.52,
+      "fin": 19.68
+    },
+    {
+      "texto": "pronto",
+      "inicio": 19.76,
+      "fin": 20.08
+    },
+    {
+      "texto": "en",
+      "inicio": 20.12,
+      "fin": 20.16
+    },
+    {
+      "texto": "Innata.",
+      "inicio": 20.24,
+      "fin": 20.96
+    },
+    {
+      "texto": "Envíaselo",
+      "inicio": 21.08,
+      "fin": 21.52
+    },
+    {
+      "texto": "a",
+      "inicio": 21.56,
+      "fin": 21.6
+    },
+    {
+      "texto": "tu",
+      "inicio": 21.64,
+      "fin": 21.68
+    },
+    {
+      "texto": "mamá,",
+      "inicio": 21.76,
+      "fin": 22.24
+    },
+    {
+      "texto": "o",
+      "inicio": 22.32,
+      "fin": 22.4
+    },
+    {
+      "texto": "etiquétala",
+      "inicio": 22.56,
+      "fin": 23.12
+    },
+    {
+      "texto": "aquí.",
+      "inicio": 23.2,
+      "fin": 23.68
+    }
+  ]
+}

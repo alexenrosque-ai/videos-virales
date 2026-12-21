@@ -1,0 +1,15 @@
+{
+  "titulo": "¿Sabías que el gloss se inventó para el cine?",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "voz": { "id": "86V9x9hrQds83qf7zaGn" },
+  "frases": [
+    { "texto": "¿Sabías que el gloss se inventó para el cine?", "clave": "cine", "hook": true },
+    { "texto": "Hace casi cien años, un maquillador de Hollywood lo creó para que las actrices se vieran jugosas en pantalla.", "clave": "jugosas" },
+    { "texto": "Pero solo brillaban bajo los reflectores del estudio.", "clave": "reflectores" },
+    { "texto": "Cien años después, el lip gloss de Innata trae su propia luz.", "clave": "luz" },
+    { "texto": "Lo abres, y su luz te ilumina los labios como un reflector de cine.", "clave": "reflector" },
+    { "texto": "El brillo con el que naciste.", "clave": "naciste" },
+    { "texto": "Envíaselo a tu amiga que siempre quiere salir divina en la foto.", "clave": "amiga" }
+  ]
+}

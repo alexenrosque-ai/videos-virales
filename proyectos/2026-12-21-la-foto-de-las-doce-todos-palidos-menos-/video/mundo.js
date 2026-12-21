@@ -239,3 +239,38 @@ export function fotoFamilia(g, t, pal = 0) {
 }
 // los labios de la mamá en la foto (coordenadas de la imagen)
 export const LABIOS = { x: 530, y: 1360 };
+
+// el guiño de la mamá: tapa su ojo derecho (en coordenadas de chicaFrente, x 675, y 1005) y dibuja el ojo cerrado con
+// sus pestañas. u (0..1): cuánto lo cierra
+export function guino(g, u) {
+  if (u <= 0.01) return;
+  const x = 675, y = 1005;
+  g.save(); g.globalAlpha *= Math.min(1, u * 1.5);
+  const pg = g.createRadialGradient(x, y, 10, x, y, 90); pg.addColorStop(0, "#f2c7b0"); pg.addColorStop(0.7, "#f0c2ad"); pg.addColorStop(1, "rgba(240,194,173,0)");
+  g.fillStyle = pg; g.beginPath(); g.ellipse(x, y - 2, 90, 46, 0, 0, Math.PI * 1.98); g.fill();
+  const sg = g.createRadialGradient(x, y - 20, 0, x, y - 20, 90); sg.addColorStop(0, "rgba(225,110,150,0.4)"); sg.addColorStop(1, "rgba(225,110,150,0)");
+  g.fillStyle = sg; g.fillRect(x - 100, y - 90, 200, 110);
+  g.strokeStyle = "#140805"; g.lineCap = "round"; g.lineWidth = 7;
+  g.beginPath(); g.moveTo(x - 66, y - 4); g.quadraticCurveTo(x, y + 26, x + 68, y - 6); g.stroke();
+  g.lineWidth = 3;
+  for (let i = 0; i < 6; i++) { const px = x - 50 + i * 22, py = y + 12 - Math.abs(i - 2.5) * 4; g.beginPath(); g.moveTo(px, py); g.lineTo(px + 4, py + 18); g.stroke(); }
+  g.restore();
+}
+
+import { gloss as glossInnata } from "#piezas/gloss-luz.js";
+// la mano de la mamá sosteniendo su gloss de Innata, abierto y encendido. (x, y): el centro del tubo; ang: el giro
+export function manoGloss(g, t, x, y, s = 1, ang = 0) {
+  g.save(); g.translate(x, y); g.rotate(ang);
+  glossInnata(g, 0, 0, 0.85 * s, { nombre: "innata", cara: "marca", abierto: 0.5, luz: 0.8, t });
+  // la mano que lo agarra por abajo: el brazo, la palma y los dedos cerrados alrededor del pie del tubo
+  g.scale(s, s);
+  const pg = g.createLinearGradient(-120, 0, 120, 0); pg.addColorStop(0, "#d79e80"); pg.addColorStop(0.5, "#f3c6a8"); pg.addColorStop(1, "#c98e70");
+  g.fillStyle = pg; g.strokeStyle = "rgba(140,70,50,0.35)"; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(-70, 230); g.quadraticCurveTo(-110, 600, -60, 900); g.lineTo(120, 900); g.quadraticCurveTo(110, 560, 80, 230); g.closePath(); g.fill();
+  g.beginPath(); g.ellipse(0, 225, 100, 80, 0, 0, Math.PI * 1.98); g.fill(); g.stroke();
+  for (let i = 0; i < 3; i++) { k.redondo(g, -62, 140 + i * 34, 118, 38, 19); g.fill(); g.stroke(); }
+  g.fillStyle = "#e9b2c4"; for (let i = 0; i < 3; i++) { k.redondo(g, 30, 146 + i * 34, 20, 24, 9); g.fill(); }
+  // el pulgar por delante, en diagonal
+  g.fillStyle = pg; g.save(); g.translate(-60, 150); g.rotate(-0.5); k.redondo(g, -22, -70, 44, 110, 22); g.fill(); g.stroke(); g.restore();
+  g.restore();
+}

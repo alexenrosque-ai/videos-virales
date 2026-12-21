@@ -1,0 +1,617 @@
+{
+  "firma": "c6ef38455dd0",
+  "duracion": 26.8,
+  "frases": [
+    {
+      "n": 1,
+      "texto": "¿Sabías que el gloss se inventó para el cine?",
+      "clave": "cine",
+      "inicio": 0,
+      "fin": 2.64
+    },
+    {
+      "n": 2,
+      "texto": "Hace casi cien años, un maquillador de Hollywood lo creó para que las actrices se vieran jugosas en pantalla.",
+      "clave": "jugosas",
+      "inicio": 2.68,
+      "fin": 9.12
+    },
+    {
+      "n": 3,
+      "texto": "Pero solo brillaban bajo los reflectores del estudio.",
+      "clave": "reflectores",
+      "inicio": 9.173,
+      "fin": 12.08
+    },
+    {
+      "n": 4,
+      "texto": "Cien años después, el lip gloss de Innata trae su propia luz.",
+      "clave": "luz",
+      "inicio": 12.12,
+      "fin": 16.16
+    },
+    {
+      "n": 5,
+      "texto": "Lo abres, y su luz te ilumina los labios como un reflector de cine.",
+      "clave": "reflector",
+      "inicio": 16.24,
+      "fin": 20.4
+    },
+    {
+      "n": 6,
+      "texto": "El brillo con el que naciste.",
+      "clave": "naciste",
+      "inicio": 20.48,
+      "fin": 22.32
+    },
+    {
+      "n": 7,
+      "texto": "Envíaselo a tu amiga que siempre quiere salir divina en la foto.",
+      "clave": "amiga",
+      "inicio": 22.44,
+      "fin": 26
+    }
+  ],
+  "palabras": [
+    {
+      "texto": "¿Sabías",
+      "inicio": 0,
+      "fin": 0.48,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 0.52,
+      "fin": 0.56,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 0.6,
+      "fin": 0.64,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "gloss",
+      "inicio": 0.72,
+      "fin": 1.04,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 1.08,
+      "fin": 1.12,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "inventó",
+      "inicio": 1.2,
+      "fin": 1.6,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "para",
+      "inicio": 1.68,
+      "fin": 1.76,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 1.8,
+      "fin": 1.84,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "cine?",
+      "inicio": 1.92,
+      "fin": 2.64,
+      "frase": 1,
+      "clave": true
+    },
+    {
+      "texto": "Hace",
+      "inicio": 2.68,
+      "fin": 2.88,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "casi",
+      "inicio": 2.96,
+      "fin": 3.2,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "cien",
+      "inicio": 3.28,
+      "fin": 3.52,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "años,",
+      "inicio": 3.6,
+      "fin": 4.08,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "un",
+      "inicio": 4.16,
+      "fin": 4.24,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "maquillador",
+      "inicio": 4.32,
+      "fin": 4.8,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 4.84,
+      "fin": 4.88,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "Hollywood",
+      "inicio": 4.96,
+      "fin": 5.44,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "lo",
+      "inicio": 5.52,
+      "fin": 5.6,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "creó",
+      "inicio": 5.72,
+      "fin": 5.92,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "para",
+      "inicio": 6,
+      "fin": 6.08,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 6.16,
+      "fin": 6.24,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "las",
+      "inicio": 6.32,
+      "fin": 6.4,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "actrices",
+      "inicio": 6.48,
+      "fin": 6.88,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 6.96,
+      "fin": 7.04,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "vieran",
+      "inicio": 7.12,
+      "fin": 7.36,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "jugosas",
+      "inicio": 7.44,
+      "fin": 8.08,
+      "frase": 2,
+      "clave": true
+    },
+    {
+      "texto": "en",
+      "inicio": 8.16,
+      "fin": 8.24,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "pantalla.",
+      "inicio": 8.32,
+      "fin": 9.12,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "Pero",
+      "inicio": 9.173,
+      "fin": 9.28,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "solo",
+      "inicio": 9.36,
+      "fin": 9.6,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "brillaban",
+      "inicio": 9.64,
+      "fin": 10.08,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "bajo",
+      "inicio": 10.12,
+      "fin": 10.32,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "los",
+      "inicio": 10.4,
+      "fin": 10.48,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "reflectores",
+      "inicio": 10.68,
+      "fin": 11.04,
+      "frase": 3,
+      "clave": true
+    },
+    {
+      "texto": "del",
+      "inicio": 11.12,
+      "fin": 11.2,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "estudio.",
+      "inicio": 11.32,
+      "fin": 12.08,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "Cien",
+      "inicio": 12.12,
+      "fin": 12.32,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "años",
+      "inicio": 12.4,
+      "fin": 12.56,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "después,",
+      "inicio": 12.64,
+      "fin": 13.28,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 13.36,
+      "fin": 13.44,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "lip",
+      "inicio": 13.56,
+      "fin": 13.68,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "gloss",
+      "inicio": 13.72,
+      "fin": 13.92,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 13.96,
+      "fin": 14,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "Innata",
+      "inicio": 14.08,
+      "fin": 14.48,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "trae",
+      "inicio": 14.56,
+      "fin": 14.8,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "su",
+      "inicio": 14.92,
+      "fin": 15.04,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "propia",
+      "inicio": 15.16,
+      "fin": 15.44,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "luz.",
+      "inicio": 15.48,
+      "fin": 16.16,
+      "frase": 4,
+      "clave": true
+    },
+    {
+      "texto": "Lo",
+      "inicio": 16.24,
+      "fin": 16.32,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "abres,",
+      "inicio": 16.4,
+      "fin": 16.96,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 17,
+      "fin": 17.04,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "su",
+      "inicio": 17.12,
+      "fin": 17.2,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "luz",
+      "inicio": 17.28,
+      "fin": 17.44,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "te",
+      "inicio": 17.48,
+      "fin": 17.52,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "ilumina",
+      "inicio": 17.56,
+      "fin": 17.92,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "los",
+      "inicio": 18,
+      "fin": 18.08,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "labios",
+      "inicio": 18.16,
+      "fin": 18.48,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "como",
+      "inicio": 18.56,
+      "fin": 18.8,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "un",
+      "inicio": 18.88,
+      "fin": 18.96,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "reflector",
+      "inicio": 19.08,
+      "fin": 19.52,
+      "frase": 5,
+      "clave": true
+    },
+    {
+      "texto": "de",
+      "inicio": 19.6,
+      "fin": 19.68,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "cine.",
+      "inicio": 19.76,
+      "fin": 20.4,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "El",
+      "inicio": 20.48,
+      "fin": 20.56,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "brillo",
+      "inicio": 20.64,
+      "fin": 20.96,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "con",
+      "inicio": 21.04,
+      "fin": 21.12,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 21.16,
+      "fin": 21.2,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 21.28,
+      "fin": 21.36,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "naciste.",
+      "inicio": 21.44,
+      "fin": 22.32,
+      "frase": 6,
+      "clave": true
+    },
+    {
+      "texto": "Envíaselo",
+      "inicio": 22.44,
+      "fin": 22.88,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "a",
+      "inicio": 22.92,
+      "fin": 22.96,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "tu",
+      "inicio": 23,
+      "fin": 23.04,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "amiga",
+      "inicio": 23.12,
+      "fin": 23.36,
+      "frase": 7,
+      "clave": true
+    },
+    {
+      "texto": "que",
+      "inicio": 23.44,
+      "fin": 23.6,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "siempre",
+      "inicio": 23.68,
+      "fin": 24.08,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "quiere",
+      "inicio": 24.16,
+      "fin": 24.32,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "salir",
+      "inicio": 24.4,
+      "fin": 24.72,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "divina",
+      "inicio": 24.88,
+      "fin": 25.2,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 25.24,
+      "fin": 25.28,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 25.32,
+      "fin": 25.36,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "foto.",
+      "inicio": 25.44,
+      "fin": 26,
+      "frase": 7,
+      "clave": false
+    }
+  ]
+}

@@ -1,0 +1,414 @@
+{
+  "firma": "c6ef38455dd0",
+  "proveedor": "elevenlabs",
+  "ajustes": {
+    "id": "86V9x9hrQds83qf7zaGn",
+    "modelo": "eleven_v4",
+    "estabilidad": 0.35,
+    "similitud": 0.7,
+    "estilo": 0,
+    "velocidad": 1
+  },
+  "palabras": [
+    {
+      "texto": "¿Sabías",
+      "inicio": 0,
+      "fin": 0.48
+    },
+    {
+      "texto": "que",
+      "inicio": 0.52,
+      "fin": 0.56
+    },
+    {
+      "texto": "el",
+      "inicio": 0.6,
+      "fin": 0.64
+    },
+    {
+      "texto": "gloss",
+      "inicio": 0.72,
+      "fin": 1.04
+    },
+    {
+      "texto": "se",
+      "inicio": 1.08,
+      "fin": 1.12
+    },
+    {
+      "texto": "inventó",
+      "inicio": 1.2,
+      "fin": 1.6
+    },
+    {
+      "texto": "para",
+      "inicio": 1.68,
+      "fin": 1.76
+    },
+    {
+      "texto": "el",
+      "inicio": 1.8,
+      "fin": 1.84
+    },
+    {
+      "texto": "cine?",
+      "inicio": 1.92,
+      "fin": 2.64
+    },
+    {
+      "texto": "Hace",
+      "inicio": 2.68,
+      "fin": 2.88
+    },
+    {
+      "texto": "casi",
+      "inicio": 2.96,
+      "fin": 3.2
+    },
+    {
+      "texto": "cien",
+      "inicio": 3.28,
+      "fin": 3.52
+    },
+    {
+      "texto": "años,",
+      "inicio": 3.6,
+      "fin": 4.08
+    },
+    {
+      "texto": "un",
+      "inicio": 4.16,
+      "fin": 4.24
+    },
+    {
+      "texto": "maquillador",
+      "inicio": 4.32,
+      "fin": 4.8
+    },
+    {
+      "texto": "de",
+      "inicio": 4.84,
+      "fin": 4.88
+    },
+    {
+      "texto": "Hollywood",
+      "inicio": 4.96,
+      "fin": 5.44
+    },
+    {
+      "texto": "lo",
+      "inicio": 5.52,
+      "fin": 5.6
+    },
+    {
+      "texto": "creó",
+      "inicio": 5.72,
+      "fin": 5.92
+    },
+    {
+      "texto": "para",
+      "inicio": 6,
+      "fin": 6.08
+    },
+    {
+      "texto": "que",
+      "inicio": 6.16,
+      "fin": 6.24
+    },
+    {
+      "texto": "las",
+      "inicio": 6.32,
+      "fin": 6.4
+    },
+    {
+      "texto": "actrices",
+      "inicio": 6.48,
+      "fin": 6.88
+    },
+    {
+      "texto": "se",
+      "inicio": 6.96,
+      "fin": 7.04
+    },
+    {
+      "texto": "vieran",
+      "inicio": 7.12,
+      "fin": 7.36
+    },
+    {
+      "texto": "jugosas",
+      "inicio": 7.44,
+      "fin": 8.08
+    },
+    {
+      "texto": "en",
+      "inicio": 8.16,
+      "fin": 8.24
+    },
+    {
+      "texto": "pantalla.",
+      "inicio": 8.32,
+      "fin": 9.12
+    },
+    {
+      "texto": "Pero",
+      "inicio": 9.173,
+      "fin": 9.28
+    },
+    {
+      "texto": "solo",
+      "inicio": 9.36,
+      "fin": 9.6
+    },
+    {
+      "texto": "brillaban",
+      "inicio": 9.64,
+      "fin": 10.08
+    },
+    {
+      "texto": "bajo",
+      "inicio": 10.12,
+      "fin": 10.32
+    },
+    {
+      "texto": "los",
+      "inicio": 10.4,
+      "fin": 10.48
+    },
+    {
+      "texto": "reflectores",
+      "inicio": 10.68,
+      "fin": 11.04
+    },
+    {
+      "texto": "del",
+      "inicio": 11.12,
+      "fin": 11.2
+    },
+    {
+      "texto": "estudio.",
+      "inicio": 11.32,
+      "fin": 12.08
+    },
+    {
+      "texto": "Cien",
+      "inicio": 12.12,
+      "fin": 12.32
+    },
+    {
+      "texto": "años",
+      "inicio": 12.4,
+      "fin": 12.56
+    },
+    {
+      "texto": "después,",
+      "inicio": 12.64,
+      "fin": 13.28
+    },
+    {
+      "texto": "el",
+      "inicio": 13.36,
+      "fin": 13.44
+    },
+    {
+      "texto": "lip",
+      "inicio": 13.56,
+      "fin": 13.68
+    },
+    {
+      "texto": "gloss",
+      "inicio": 13.72,
+      "fin": 13.92
+    },
+    {
+      "texto": "de",
+      "inicio": 13.96,
+      "fin": 14
+    },
+    {
+      "texto": "Innata",
+      "inicio": 14.08,
+      "fin": 14.48
+    },
+    {
+      "texto": "trae",
+      "inicio": 14.56,
+      "fin": 14.8
+    },
+    {
+      "texto": "su",
+      "inicio": 14.92,
+      "fin": 15.04
+    },
+    {
+      "texto": "propia",
+      "inicio": 15.16,
+      "fin": 15.44
+    },
+    {
+      "texto": "luz.",
+      "inicio": 15.48,
+      "fin": 16.16
+    },
+    {
+      "texto": "Lo",
+      "inicio": 16.24,
+      "fin": 16.32
+    },
+    {
+      "texto": "abres,",
+      "inicio": 16.4,
+      "fin": 16.96
+    },
+    {
+      "texto": "y",
+      "inicio": 17,
+      "fin": 17.04
+    },
+    {
+      "texto": "su",
+      "inicio": 17.12,
+      "fin": 17.2
+    },
+    {
+      "texto": "luz",
+      "inicio": 17.28,
+      "fin": 17.44
+    },
+    {
+      "texto": "te",
+      "inicio": 17.48,
+      "fin": 17.52
+    },
+    {
+      "texto": "ilumina",
+      "inicio": 17.56,
+      "fin": 17.92
+    },
+    {
+      "texto": "los",
+      "inicio": 18,
+      "fin": 18.08
+    },
+    {
+      "texto": "labios",
+      "inicio": 18.16,
+      "fin": 18.48
+    },
+    {
+      "texto": "como",
+      "inicio": 18.56,
+      "fin": 18.8
+    },
+    {
+      "texto": "un",
+      "inicio": 18.88,
+      "fin": 18.96
+    },
+    {
+      "texto": "reflector",
+      "inicio": 19.08,
+      "fin": 19.52
+    },
+    {
+      "texto": "de",
+      "inicio": 19.6,
+      "fin": 19.68
+    },
+    {
+      "texto": "cine.",
+      "inicio": 19.76,
+      "fin": 20.4
+    },
+    {
+      "texto": "El",
+      "inicio": 20.48,
+      "fin": 20.56
+    },
+    {
+      "texto": "brillo",
+      "inicio": 20.64,
+      "fin": 20.96
+    },
+    {
+      "texto": "con",
+      "inicio": 21.04,
+      "fin": 21.12
+    },
+    {
+      "texto": "el",
+      "inicio": 21.16,
+      "fin": 21.2
+    },
+    {
+      "texto": "que",
+      "inicio": 21.28,
+      "fin": 21.36
+    },
+    {
+      "texto": "naciste.",
+      "inicio": 21.44,
+      "fin": 22.32
+    },
+    {
+      "texto": "Envíaselo",
+      "inicio": 22.44,
+      "fin": 22.88
+    },
+    {
+      "texto": "a",
+      "inicio": 22.92,
+      "fin": 22.96
+    },
+    {
+      "texto": "tu",
+      "inicio": 23,
+      "fin": 23.04
+    },
+    {
+      "texto": "amiga",
+      "inicio": 23.12,
+      "fin": 23.36
+    },
+    {
+      "texto": "que",
+      "inicio": 23.44,
+      "fin": 23.6
+    },
+    {
+      "texto": "siempre",
+      "inicio": 23.68,
+      "fin": 24.08
+    },
+    {
+      "texto": "quiere",
+      "inicio": 24.16,
+      "fin": 24.32
+    },
+    {
+      "texto": "salir",
+      "inicio": 24.4,
+      "fin": 24.72
+    },
+    {
+      "texto": "divina",
+      "inicio": 24.88,
+      "fin": 25.2
+    },
+    {
+      "texto": "en",
+      "inicio": 25.24,
+      "fin": 25.28
+    },
+    {
+      "texto": "la",
+      "inicio": 25.32,
+      "fin": 25.36
+    },
+    {
+      "texto": "foto.",
+      "inicio": 25.44,
+      "fin": 26
+    }
+  ]
+}

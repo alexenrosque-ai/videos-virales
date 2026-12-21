@@ -17,13 +17,13 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 - [x] 2. El guion → guion.json, **aprobado por el creador** (v1, aprobado en el portal)
 - [x] 3. La voz (una sola vez, con el guion cerrado)
 - [x] 4. El plan → plan.md, con sus escenas
-- [ ] 5. Escena por escena (cada una, su borrador aprobado):
+- [x] 5. Escena por escena (cada una, su borrador aprobado):
   - [x] escena 1 (el hook) — v1 aprobada en el portal
   - [x] escena 2 — v1 aprobada en el portal
-  - [ ] escena 3 — v1 subida al portal, falta aprobación
-- [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
+  - [x] escena 3 — v1 aprobada en el portal
+- [x] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
-- [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
+- [ ] 7. (final v1 en el portal: salida/ ya tiene el video, flyer.jpg y descripciones.md; falta que lo aprueben) El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
       propuesto
 
 ## Para seguir en un chat nuevo

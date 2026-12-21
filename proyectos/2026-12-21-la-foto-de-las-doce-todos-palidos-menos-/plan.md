@@ -14,4 +14,4 @@ Base: «La foto de la novena» (el visor, la foto con flash, la marca y el cierr
 |---|---|---|---|---|
 | 1 (el hook) | 1-2 | 01-visor (el visor: llegan todos, «12:00», se aprietan, el arbolito chispea; la cámara se aleja al celular del tío) | 8,64 | sí |
 | 2 | 3-6 | 02-flash (flash: la foto congelada, todos pálidos y ojerosos; menos la mamá: el punto de luz en sus labios), 03-pregunta (la hija, con la foto en el celular), 04-respuesta (la mamá: el flash rebota en el gloss) | 24,16 | sí |
-| 3 | 7-9 | 04-respuesta sigue (el guiño, la mano con el gloss), 05-marca, 06-cierre (vuelve la foto: la pálida) | 35,6 | |
+| 3 | 7-9 | 04-respuesta sigue (el guiño, la mano con el gloss), 05-marca, 06-cierre (vuelve la foto: la pálida) | 35,6 | sí |

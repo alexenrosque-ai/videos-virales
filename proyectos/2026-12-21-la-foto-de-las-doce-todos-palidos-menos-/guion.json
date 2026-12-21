@@ -1,0 +1,17 @@
+{
+  "titulo": "La foto de las doce: todos pálidos, menos mi mamá",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "voz": { "id": "86V9x9hrQds83qf7zaGn" },
+  "frases": [
+    { "texto": "«¡Todos juntos para la foto de las doce!».", "clave": "doce", "hook": true },
+    { "texto": "Medianoche del 24: todos apretados frente al arbolito, y mi tío con el celular.", "clave": "arbolito", "hook": true },
+    { "texto": "Flash… y en la foto, todos salimos pálidos y ojerosos.", "clave": "ojerosos" },
+    { "texto": "Todos… menos mi mamá, con los labios brillando.", "clave": "brillando" },
+    { "texto": "«Mamá, ¿por qué todos salimos pálidos y vos salís brillando?».", "clave": "pálidos" },
+    { "texto": "«Porque el flash hace brillar el gloss, mija. Yo me preparé».", "clave": "preparé" },
+    { "texto": "Me guiñó el ojo, y en la mano, su lip gloss de Innata.", "clave": "guiñó" },
+    { "texto": "El lip gloss de Innata: el brillo con el que naciste.", "clave": "naciste" },
+    { "texto": "Envíaselo a tu amiga que siempre sale pálida en la foto de las doce.", "clave": "pálida" }
+  ]
+}

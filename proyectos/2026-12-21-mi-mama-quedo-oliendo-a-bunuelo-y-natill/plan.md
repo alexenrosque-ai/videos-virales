@@ -19,5 +19,5 @@ Lo que el creador irá aprobando, una a una (de 8 a 20 s cada una; la primera es
 
 | Escena | Frases | Planos | Acaba en (s) | Aprobada |
 |---|---|---|---|---|
-| 1 (el hook) | 1–3 | 01-olor | 10.48 | |
-| 2 | 4–8 | 02-tio, 03-pronto | 24.48 | |
+| 1 (el hook) | 1–3 | 01-olor | 10.48 | sí |
+| 2 | 4–8 | 02-pregunta, 03-tio, 04-pelo, 05-pronto | 24.48 | |

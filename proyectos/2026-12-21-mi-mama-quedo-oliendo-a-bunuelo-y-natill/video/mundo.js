@@ -240,3 +240,45 @@ export function natilla(g, x, y, s = 1, ang = 0) {
   g.fillStyle = "rgba(90,40,15,0.6)"; for (let i = 0; i < 10; i++) { g.beginPath(); g.arc(-44 + (i * 23) % 90, -34 + (i * 7) % 14, 3, 0, Math.PI * 1.98); g.fill(); }
   g.restore();
 }
+
+// las dos, como acaba la escena 1: la hija (izquierda) con el perfume en la mano y la mamá (derecha), en la sala.
+// o.ladeo: la mamá inclina la cabeza; o.risa: la mamá se ríe; o.agita: el perfume se sacude (0..1)
+export function dos(g, t, o = {}) {
+  sala(g, t, { luz: 0.9 });
+  hija(g, 290, 900, 0.62, { t, pelo: 0.6 });
+  g.save(); g.translate(680, 880); g.rotate(o.ladeo || 0); g.translate(-680, -880);
+  mama(g, 680, 880, 0.62, { t, risa: o.risa || 0 });
+  g.restore();
+  const ag = o.agita || 0;
+  perfume(g, 420 + 18 * Math.sin(t * 40) * ag, 1240 - 20 * ag, 0.7, 0.1 + 0.15 * Math.sin(t * 30) * ag);
+}
+
+// el brazo de la mamá (manga de la bata) que señala con el índice: la punta del dedo en (x, y)
+export function senala(g, x, y, s = 1) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  const bg = g.createLinearGradient(0, -60, 0, 60); bg.addColorStop(0, "#f3a7c4"); bg.addColorStop(1, "#c76f94");
+  g.fillStyle = bg; k.redondo(g, -760, -62, 560, 124, 60); g.fill();
+  g.fillStyle = "#e3a888"; g.beginPath(); g.ellipse(-190, 0, 78, 56, 0, 0, Math.PI * 2); g.fill();
+  k.redondo(g, -150, -22, 150, 40, 20); g.fill();
+  g.fillStyle = "#cf8f70"; for (let i = 0; i < 3; i++) { k.redondo(g, -200, 10 + i * 16, 70, 20, 10); g.fill(); }
+  g.restore();
+}
+
+// el tío dormido: persona "papa" con la cabeza ladeada, la boca abierta y la mancha en el suéter. (x, y): la cabeza
+export function tio(g, t, x, y, s, mancha = 1, brilloMancha = 0) {
+  g.save(); g.translate(x, y + 130 * s); g.rotate(0.22 + 0.03 * Math.sin(t * 1.6)); g.translate(-x, -y - 130 * s);
+  persona(g, x, y, s, { tipo: "papa", cierra: 1, sonrie: 0, ojeras: 0.3 });
+  // la boca abierta, roncando
+  const ab = 0.7 + 0.3 * Math.sin(t * 3.2);
+  g.fillStyle = "#3a1212"; g.beginPath(); g.ellipse(x, y + 92 * s, 22 * s, 16 * s * ab, 0, 0, Math.PI * 2); g.fill();
+  g.restore();
+  // la mancha (salsa) en el suéter
+  if (mancha > 0.01) {
+    const mx = x + 70 * s, my = y + 330 * s, r = (40 + 8 * brilloMancha) * s;
+    g.save(); g.globalAlpha *= mancha; g.fillStyle = "#6b3a14";
+    g.beginPath(); for (let i = 0; i <= 14; i++) { const a = i / 14 * Math.PI * 2, rr = r * (0.8 + 0.3 * Math.sin(i * 2.7)); i ? g.lineTo(mx + Math.cos(a) * rr * 1.3, my + Math.sin(a) * rr) : g.moveTo(mx + Math.cos(a) * rr * 1.3, my + Math.sin(a) * rr); } g.closePath(); g.fill();
+    g.beginPath(); g.arc(mx - r * 1.6, my - r * 0.6, r * 0.3, 0, Math.PI * 2); g.arc(mx + r * 1.4, my + r * 0.9, r * 0.22, 0, Math.PI * 2); g.fill();
+    if (brilloMancha > 0.01) { g.strokeStyle = `rgba(255,220,90,${brilloMancha})`; g.lineWidth = 10 * s; g.beginPath(); g.ellipse(mx, my, r * 2.4, r * 1.9, 0, 0, Math.PI * 2); g.stroke(); }
+    g.restore();
+  }
+}

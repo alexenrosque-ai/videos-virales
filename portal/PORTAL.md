@@ -99,9 +99,9 @@ portal.
   ese chat y dile al dueño en una línea qué cambió. Nunca: darle acceso a lo de Innata, quitar aprobaciones, cambiar
   quién puede ver o editar, ni nada fuera de su portal; si pide eso, contéstale que lo tiene que pedir el dueño.
 
-## Las descargas (portal del socio)
+## Las descargas (los dos portales)
 
-El socio no tiene la carpeta `salida/`: lo descarga del portal. Al subir el final, sube también el video en alta
+El equipo no tiene la carpeta `salida/`: lo descarga del portal (Innata y socio). Al subir el final, sube también el video en alta
 calidad y la miniatura entera (`media/<id>-final-hd.mp4` y `media/<id>-flyer-hd.jpg`, copiados de `salida/`) y pon en
 `final` `hd` y `flyerHD` con esas rutas. Los botones «Descargar el video» y «Descargar la miniatura» usan esos (o la
 vista previa si faltan).

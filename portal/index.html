@@ -864,7 +864,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
           f.desc.forEach((s, i) => { const b = el("button", { class: "chip" }, String(s.red || "")); b.onclick = () => { k = i; pinta(); }; tabs.append(b); });
           btn.onclick = () => copiar(String(f.desc[k].texto || ""), msg); sf.append(tabs, pre, el("div", {}, ""), btn, msg); pinta();
         }
-        if (f.estado === "aprobado" || p.etapa === "entregado") sf.append(el("span", { class: "estado", "data-e": "listo" }, SOCIO ? "Aprobado: descárgalo aquí abajo." : "Aprobado: el archivo en alta calidad está en la carpeta salida."));
+        if (f.estado === "aprobado" || p.etapa === "entregado") sf.append(el("span", { class: "estado", "data-e": "listo" }, "Aprobado: descárgalo aquí abajo."));
         else if (f.estado === "cambios") sf.append(el("p", { class: "quien" }, "Cambios pedidos: «" + (f.cambios || "") + "»"));
         sf.append(bajar(f, p));
         if (p.etapa === "final" && esperaEquipo && f.estado === "pendiente")
@@ -1195,7 +1195,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     const cl = window.claude;
     if (!cl?.use) { conectado = true; lista(); aviso.textContent = SOCIO ? "Abre esta página en Claude e inicia sesión para pedir videos." : "Vista sin conexión: se muestra el calendario tal como está."; return; }
     [db, user] = await Promise.all([cl.use("db"), cl.use("user")]); conectado = true; lista();
-    if (SOCIO) cl.use("downloads").then((d) => { descargas = d || null; }).catch(() => {});
+    cl.use("downloads").then((d) => { descargas = d || null; }).catch(() => {});
     if (SOCIO && db) cl.use("assets").then((a) => { if (!a) return; assets = a; $("campo-fotos").hidden = false; pintaProyectos(); if (abiertoPedido) pintaPedido(); }).catch(() => {});
     if (!db) { aviso.textContent = "Inicia sesión para ver y cambiar el estado del equipo."; return; }
     if (!SOCIO && typeof D.portalSocio === "string" && D.portalSocio.startsWith("https://claude.ai/") && user && await user.isOwner()) { $("a-socio").href = D.portalSocio; $("a-socio").hidden = false; }

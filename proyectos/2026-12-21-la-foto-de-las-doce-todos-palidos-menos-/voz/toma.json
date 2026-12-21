@@ -1,0 +1,509 @@
+{
+  "firma": "545464306e80",
+  "proveedor": "elevenlabs",
+  "ajustes": {
+    "id": "86V9x9hrQds83qf7zaGn",
+    "modelo": "eleven_v4",
+    "estabilidad": 0.35,
+    "similitud": 0.7,
+    "estilo": 0,
+    "velocidad": 1
+  },
+  "palabras": [
+    {
+      "texto": "«¡Todos",
+      "inicio": 0,
+      "fin": 0.32
+    },
+    {
+      "texto": "juntos",
+      "inicio": 0.4,
+      "fin": 0.72
+    },
+    {
+      "texto": "para",
+      "inicio": 0.8,
+      "fin": 0.96
+    },
+    {
+      "texto": "la",
+      "inicio": 1,
+      "fin": 1.04
+    },
+    {
+      "texto": "foto",
+      "inicio": 1.12,
+      "fin": 1.36
+    },
+    {
+      "texto": "de",
+      "inicio": 1.4,
+      "fin": 1.44
+    },
+    {
+      "texto": "las",
+      "inicio": 1.52,
+      "fin": 1.68
+    },
+    {
+      "texto": "doce!».",
+      "inicio": 1.76,
+      "fin": 2.72
+    },
+    {
+      "texto": "Medianoche",
+      "inicio": 2.8,
+      "fin": 3.36
+    },
+    {
+      "texto": "del",
+      "inicio": 3.4,
+      "fin": 3.44
+    },
+    {
+      "texto": "24:",
+      "inicio": 3.52,
+      "fin": 4.64
+    },
+    {
+      "texto": "todos",
+      "inicio": 4.8,
+      "fin": 4.96
+    },
+    {
+      "texto": "apretados",
+      "inicio": 5.04,
+      "fin": 5.6
+    },
+    {
+      "texto": "frente",
+      "inicio": 5.68,
+      "fin": 5.84
+    },
+    {
+      "texto": "al",
+      "inicio": 5.92,
+      "fin": 6
+    },
+    {
+      "texto": "arbolito,",
+      "inicio": 6.04,
+      "fin": 6.8
+    },
+    {
+      "texto": "y",
+      "inicio": 6.84,
+      "fin": 6.88
+    },
+    {
+      "texto": "mi",
+      "inicio": 6.96,
+      "fin": 7.04
+    },
+    {
+      "texto": "tío",
+      "inicio": 7.12,
+      "fin": 7.36
+    },
+    {
+      "texto": "con",
+      "inicio": 7.44,
+      "fin": 7.52
+    },
+    {
+      "texto": "el",
+      "inicio": 7.6,
+      "fin": 7.64
+    },
+    {
+      "texto": "celular.",
+      "inicio": 7.68,
+      "fin": 8.4
+    },
+    {
+      "texto": "Flash…",
+      "inicio": 8.64,
+      "fin": 9.52
+    },
+    {
+      "texto": "y",
+      "inicio": 9.56,
+      "fin": 9.6
+    },
+    {
+      "texto": "en",
+      "inicio": 9.64,
+      "fin": 9.68
+    },
+    {
+      "texto": "la",
+      "inicio": 9.76,
+      "fin": 9.84
+    },
+    {
+      "texto": "foto,",
+      "inicio": 9.92,
+      "fin": 10.4
+    },
+    {
+      "texto": "todos",
+      "inicio": 10.56,
+      "fin": 10.72
+    },
+    {
+      "texto": "salimos",
+      "inicio": 10.8,
+      "fin": 11.2
+    },
+    {
+      "texto": "pálidos",
+      "inicio": 11.28,
+      "fin": 11.68
+    },
+    {
+      "texto": "y",
+      "inicio": 11.72,
+      "fin": 11.76
+    },
+    {
+      "texto": "ojerosos.",
+      "inicio": 11.84,
+      "fin": 12.64
+    },
+    {
+      "texto": "Todos…",
+      "inicio": 12.88,
+      "fin": 13.52
+    },
+    {
+      "texto": "menos",
+      "inicio": 13.68,
+      "fin": 13.92
+    },
+    {
+      "texto": "mi",
+      "inicio": 14,
+      "fin": 14.08
+    },
+    {
+      "texto": "mamá,",
+      "inicio": 14.12,
+      "fin": 14.64
+    },
+    {
+      "texto": "con",
+      "inicio": 14.72,
+      "fin": 14.8
+    },
+    {
+      "texto": "los",
+      "inicio": 14.88,
+      "fin": 15.04
+    },
+    {
+      "texto": "labios",
+      "inicio": 15.12,
+      "fin": 15.44
+    },
+    {
+      "texto": "brillando.",
+      "inicio": 15.52,
+      "fin": 16.16
+    },
+    {
+      "texto": "«Mamá,",
+      "inicio": 16.56,
+      "fin": 17.2
+    },
+    {
+      "texto": "¿por",
+      "inicio": 17.24,
+      "fin": 17.36
+    },
+    {
+      "texto": "qué",
+      "inicio": 17.44,
+      "fin": 17.52
+    },
+    {
+      "texto": "todos",
+      "inicio": 17.6,
+      "fin": 17.84
+    },
+    {
+      "texto": "salimos",
+      "inicio": 17.92,
+      "fin": 18.24
+    },
+    {
+      "texto": "pálidos",
+      "inicio": 18.4,
+      "fin": 18.8
+    },
+    {
+      "texto": "y",
+      "inicio": 18.96,
+      "fin": 19
+    },
+    {
+      "texto": "vos",
+      "inicio": 19.04,
+      "fin": 19.2
+    },
+    {
+      "texto": "salís",
+      "inicio": 19.28,
+      "fin": 19.44
+    },
+    {
+      "texto": "brillando?».",
+      "inicio": 19.52,
+      "fin": 20.28
+    },
+    {
+      "texto": "«Porque",
+      "inicio": 20.48,
+      "fin": 20.68
+    },
+    {
+      "texto": "el",
+      "inicio": 20.72,
+      "fin": 20.8
+    },
+    {
+      "texto": "flash",
+      "inicio": 20.88,
+      "fin": 21.2
+    },
+    {
+      "texto": "hace",
+      "inicio": 21.28,
+      "fin": 21.44
+    },
+    {
+      "texto": "brillar",
+      "inicio": 21.52,
+      "fin": 21.76
+    },
+    {
+      "texto": "el",
+      "inicio": 21.84,
+      "fin": 21.92
+    },
+    {
+      "texto": "gloss,",
+      "inicio": 22,
+      "fin": 22.28
+    },
+    {
+      "texto": "mija.",
+      "inicio": 22.32,
+      "fin": 22.8
+    },
+    {
+      "texto": "Yo",
+      "inicio": 22.96,
+      "fin": 23.04
+    },
+    {
+      "texto": "me",
+      "inicio": 23.12,
+      "fin": 23.2
+    },
+    {
+      "texto": "preparé».",
+      "inicio": 23.28,
+      "fin": 23.76
+    },
+    {
+      "texto": "Me",
+      "inicio": 24.16,
+      "fin": 24.24
+    },
+    {
+      "texto": "guiñó",
+      "inicio": 24.32,
+      "fin": 24.52
+    },
+    {
+      "texto": "el",
+      "inicio": 24.56,
+      "fin": 24.64
+    },
+    {
+      "texto": "ojo,",
+      "inicio": 24.72,
+      "fin": 25.2
+    },
+    {
+      "texto": "y",
+      "inicio": 25.28,
+      "fin": 25.32
+    },
+    {
+      "texto": "en",
+      "inicio": 25.36,
+      "fin": 25.44
+    },
+    {
+      "texto": "la",
+      "inicio": 25.48,
+      "fin": 25.52
+    },
+    {
+      "texto": "mano,",
+      "inicio": 25.6,
+      "fin": 26
+    },
+    {
+      "texto": "su",
+      "inicio": 26.08,
+      "fin": 26.16
+    },
+    {
+      "texto": "lip",
+      "inicio": 26.24,
+      "fin": 26.4
+    },
+    {
+      "texto": "gloss",
+      "inicio": 26.44,
+      "fin": 26.64
+    },
+    {
+      "texto": "de",
+      "inicio": 26.68,
+      "fin": 26.72
+    },
+    {
+      "texto": "Innata.",
+      "inicio": 26.8,
+      "fin": 27.2
+    },
+    {
+      "texto": "El",
+      "inicio": 27.6,
+      "fin": 27.68
+    },
+    {
+      "texto": "lip",
+      "inicio": 27.76,
+      "fin": 27.92
+    },
+    {
+      "texto": "gloss",
+      "inicio": 27.96,
+      "fin": 28.16
+    },
+    {
+      "texto": "de",
+      "inicio": 28.2,
+      "fin": 28.24
+    },
+    {
+      "texto": "Innata:",
+      "inicio": 28.32,
+      "fin": 29.04
+    },
+    {
+      "texto": "el",
+      "inicio": 29.12,
+      "fin": 29.2
+    },
+    {
+      "texto": "brillo",
+      "inicio": 29.28,
+      "fin": 29.6
+    },
+    {
+      "texto": "con",
+      "inicio": 29.68,
+      "fin": 29.76
+    },
+    {
+      "texto": "el",
+      "inicio": 29.84,
+      "fin": 29.88
+    },
+    {
+      "texto": "que",
+      "inicio": 29.92,
+      "fin": 30
+    },
+    {
+      "texto": "naciste.",
+      "inicio": 30.04,
+      "fin": 30.64
+    },
+    {
+      "texto": "Envíaselo",
+      "inicio": 30.96,
+      "fin": 31.52
+    },
+    {
+      "texto": "a",
+      "inicio": 31.56,
+      "fin": 31.6
+    },
+    {
+      "texto": "tu",
+      "inicio": 31.64,
+      "fin": 31.68
+    },
+    {
+      "texto": "amiga",
+      "inicio": 31.76,
+      "fin": 32
+    },
+    {
+      "texto": "que",
+      "inicio": 32.08,
+      "fin": 32.24
+    },
+    {
+      "texto": "siempre",
+      "inicio": 32.32,
+      "fin": 32.64
+    },
+    {
+      "texto": "sale",
+      "inicio": 32.72,
+      "fin": 32.96
+    },
+    {
+      "texto": "pálida",
+      "inicio": 33.04,
+      "fin": 33.36
+    },
+    {
+      "texto": "en",
+      "inicio": 33.4,
+      "fin": 33.44
+    },
+    {
+      "texto": "la",
+      "inicio": 33.48,
+      "fin": 33.52
+    },
+    {
+      "texto": "foto",
+      "inicio": 33.6,
+      "fin": 33.84
+    },
+    {
+      "texto": "de",
+      "inicio": 33.92,
+      "fin": 34
+    },
+    {
+      "texto": "las",
+      "inicio": 34.08,
+      "fin": 34.16
+    },
+    {
+      "texto": "doce.",
+      "inicio": 34.24,
+      "fin": 34.8
+    }
+  ]
+}

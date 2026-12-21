@@ -1,0 +1,16 @@
+{
+  "titulo": "Mi mamá quedó oliendo a buñuelo y natilla",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "voz": { "id": "86V9x9hrQds83qf7zaGn" },
+  "frases": [
+    { "texto": "«Mija, quedé oliendo a buñuelo y a natilla».", "clave": "buñuelo", "hook": true },
+    { "texto": "Nochebuena: mi mamá se olió el pelo, horrorizada.", "clave": "horrorizada", "hook": true },
+    { "texto": "«Ma, para eso viene el perfume para el cabello».", "clave": "perfume" },
+    { "texto": "«¿Y también sirve para tu tío?».", "clave": "tío" },
+    { "texto": "Y señaló a mi tío, dormido en el sofá con la camisa manchada.", "clave": "manchada" },
+    { "texto": "«Es para el pelo, ma».", "clave": "pelo" },
+    { "texto": "El perfume para el cabello, muy pronto en Innata.", "clave": "pronto" },
+    { "texto": "Envíaselo a tu mamá, o etiquétala aquí.", "clave": "mamá" }
+  ]
+}

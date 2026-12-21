@@ -230,3 +230,12 @@ export function dedosTio(g, x, y, s = 1) {
   for (const [fx, fy, a, w, h] of [[-350, -200, 0.25, 72, 180], [352, -380, -0.1, 62, 112], [356, -270, -0.05, 64, 112], [352, -160, 0, 62, 106]]) { g.save(); g.translate(fx, fy); g.rotate(a); k.redondo(g, -w / 2, -h / 2, w, h, w / 2); g.fill(); g.stroke(); g.restore(); }
   g.restore();
 }
+
+// la foto ya tomada: la sala y la familia con la luz plana del flash. pal (0..1): todos pálidos y ojerosos menos la mamá
+export function fotoFamilia(g, t, pal = 0) {
+  sala(g, t, { luz: 0.85 });
+  familia(g, t, { palido: pal, cierra: 0, cierraMama: 0 });
+  g.save(); g.globalCompositeOperation = "screen"; g.fillStyle = "rgba(255,250,245,0.1)"; g.fillRect(-600, -600, 2280, 3120); g.restore();
+}
+// los labios de la mamá en la foto (coordenadas de la imagen)
+export const LABIOS = { x: 530, y: 1360 };

@@ -30,3 +30,4 @@ Los temas que ya tienen video, uno por línea (fecha · tema · carpeta en salid
 - La foto de las doce: todos pálidos menos mi mamá (idea pedida desde el Portal Innata) — 2026-12-21
 - ¿Sabías que el gloss se inventó para el cine? (idea pedida desde el Portal Innata) — 2026-12-22
 - Mi mamá quedó oliendo a buñuelo y natilla (idea pedida desde el Portal Innata) — 2026-12-22
+- La belleza no tiene horario (idea pedida desde el Portal Innata) — 2026-12-22

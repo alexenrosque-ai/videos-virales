@@ -11,8 +11,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Aprobar el video final en el portal.
-- Subir al pedido el video de base (el link de TikTok no se puede abrir desde aquí).
+- Nada: entregado (aprobado sin los 3 s de base; si los suben, se ponen delante).
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
@@ -25,7 +24,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
   - [x] escena 2 (frases 4–7, hasta 21.84): v1 aprobada en el portal
 - [x] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
-- [ ] 7. (final, flyer.jpg y descripciones.md en el portal, sin los 3 s de base: si los suben, `ffmpeg` concat delante y volver a subir) El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
+- [x] 7. (final aprobado y entregado en el portal, 22 dic., sin los 3 s de base) El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
       propuesto
 
 ## Para seguir en un chat nuevo

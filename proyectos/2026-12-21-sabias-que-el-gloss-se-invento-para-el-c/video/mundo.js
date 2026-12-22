@@ -145,3 +145,27 @@ export function peliculaVieja(g, t, bn = 1) {
   g.fillStyle = v; g.fillRect(0, 0, 1080, 1920);
   g.restore();
 }
+
+// los colores de la discoteca (escena 2) y los haces que barren desde el techo
+export const NEON = ["255,70,170", "170,80,255", "60,200,255", "255,120,200", "120,90,255"];
+const azH = azar(77);
+const HACES = Array.from({ length: 6 }, (_, i) => ({ x: 120 + i * 170 + azH() * 60, c: NEON[i % NEON.length], f: 0.6 + azH() * 0.8, fa: azH() * 6.28, abre: 0.12 + azH() * 0.08 }));
+export function haces(g, t, al = 1, y0 = -40) {
+  g.save(); g.globalCompositeOperation = "lighter";
+  for (const h of HACES) {
+    const a = Math.sin(t * h.f + h.fa) * 0.55, L = 2300;
+    const gr = g.createLinearGradient(h.x, y0, h.x + Math.sin(a) * L, y0 + Math.cos(a) * L);
+    gr.addColorStop(0, `rgba(${h.c},${0.32 * al})`); gr.addColorStop(0.6, `rgba(${h.c},${0.08 * al})`); gr.addColorStop(1, `rgba(${h.c},0)`);
+    g.fillStyle = gr; g.beginPath(); g.moveTo(h.x, y0); g.lineTo(h.x + Math.sin(a - h.abre) * L, y0 + Math.cos(a - h.abre) * L); g.lineTo(h.x + Math.sin(a + h.abre) * L, y0 + Math.cos(a + h.abre) * L); g.closePath(); g.fill();
+  }
+  g.restore();
+}
+// las luces desenfocadas de la pista
+const azB = azar(3030);
+const BOKEH = Array.from({ length: 26 }, (_, i) => ({ x: azB() * 1080, y: 300 + azB() * 1600, r: 30 + azB() * 80, c: NEON[i % NEON.length], f: azB() * 6 }));
+export function pista(g, t, al = 1) {
+  g.fillStyle = "#0a0410"; g.fillRect(0, 0, 1080, 1920);
+  g.save(); g.globalCompositeOperation = "lighter";
+  for (const b of BOKEH) { const gr = g.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r); gr.addColorStop(0, `rgba(${b.c},${al * (0.18 + 0.1 * Math.sin(t * 2 + b.f))})`); gr.addColorStop(1, `rgba(${b.c},0)`); g.fillStyle = gr; g.fillRect(b.x - b.r, b.y - b.r, 2 * b.r, 2 * b.r); }
+  g.restore();
+}

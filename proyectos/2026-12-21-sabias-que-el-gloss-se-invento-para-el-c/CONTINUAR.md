@@ -18,8 +18,8 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 - [x] 3. La voz (26.8 s) (una sola vez, con el guion cerrado)
 - [x] 4. El plan → plan.md, con sus escenas
 - [ ] 5. Escena por escena (cada una, su borrador aprobado):
-  - [ ] escena 1 (el hook, frases 1–3, hasta 12.12): v1 en el portal, falta aprobación
-  - [ ] escena 2 (frases 4–7, hasta 26.80): color neón, chica en la discoteca abre el lip gloss de Innata con luz, la marca y el cierre
+  - [x] escena 1 (el hook, frases 1–3, hasta 12.12): aprobada en el portal
+  - [ ] escena 2 (frases 4–7, hasta 26.80; planos 03-neon, 04-reflector, 05-marca, 06-cierre): v1 en el portal, falta aprobación
 - [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
 - [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,

@@ -13,5 +13,5 @@ Lo que el creador irá aprobando, una a una (de 8 a 20 s cada una; la primera es
 
 | Escena | Frases | Planos | Acaba en (s) | Aprobada |
 |---|---|---|---|---|
-| 1 (el hook) | 1–3 | 01-cine, 02-reflectores | 12.12 | |
-| 2 | 4–7 | (color neón: discoteca, el gloss con luz, la marca, el cierre) | 26.80 | |
+| 1 (el hook) | 1–3 | 01-cine, 02-reflectores | 12.12 | sí |
+| 2 | 4–7 | 03-neon, 04-reflector, 05-marca, 06-cierre | 26.80 | |

@@ -10,7 +10,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Aprobar el video final en el portal.
+- Nada: entregado.
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
@@ -23,7 +23,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
   - [x] escena 2 (frases 4–8, hasta 24.48): v1 aprobada en el portal
 - [x] 6. El sonido y el video entero (en el portal el final se aprueba directamente): el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
-- [ ] 7. (final, flyer.jpg y descripciones.md en el portal; falta aprobación) El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
+- [x] 7. (final aprobado y entregado en el portal, 22 dic.) El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
       propuesto
 
 ## Para seguir en un chat nuevo

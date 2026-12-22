@@ -11,7 +11,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Aprobar la escena 2 v1 en el portal.
+- Aprobar el video final en el portal.
 - Subir al pedido el video de base (el link de TikTok no se puede abrir desde aquí).
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
@@ -20,12 +20,12 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 - [x] 2. El guion → guion.json, **aprobado por el creador** (aprobado en el portal)
 - [x] 3. La voz (una sola vez, con el guion cerrado)
 - [x] 4. El plan → plan.md, con sus escenas
-- [ ] 5. Escena por escena (cada una, su borrador aprobado):
+- [x] 5. Escena por escena (cada una, su borrador aprobado):
   - [x] escena 1 (frases 1–3, hasta 7.84): v1 aprobada en el portal
-  - [ ] escena 2 (frases 4–7, hasta 21.84): v1 en el portal (03-puerta, 04-horario, 05-marca, 06-cierre), falta aprobación
-- [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
+  - [x] escena 2 (frases 4–7, hasta 21.84): v1 aprobada en el portal
+- [x] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
-- [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
+- [ ] 7. (final, flyer.jpg y descripciones.md en el portal, sin los 3 s de base: si los suben, `ffmpeg` concat delante y volver a subir) El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
       propuesto
 
 ## Para seguir en un chat nuevo

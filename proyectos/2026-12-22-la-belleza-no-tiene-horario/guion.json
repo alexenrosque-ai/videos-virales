@@ -1,0 +1,15 @@
+{
+  "titulo": "La belleza no tiene horario",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "voz": { "id": "86V9x9hrQds83qf7zaGn" },
+  "frases": [
+    { "texto": "«Ya, se acabó la novela. Todo el mundo a dormir».", "clave": "dormir", "hook": true },
+    { "texto": "Y mi mamá apagó la tele.", "clave": "apagó", "hook": true },
+    { "texto": "«Ah, pero antes, un retoquito».", "clave": "retoquito" },
+    { "texto": "«Ma, son las once de la noche».", "clave": "once" },
+    { "texto": "«La belleza no tiene horario, mija».", "clave": "horario" },
+    { "texto": "El lip gloss de Innata, con su propia luz. El brillo con el que naciste.", "clave": "luz" },
+    { "texto": "Envíaselo a tu amiga que se arregla hasta para dormir.", "clave": "amiga" }
+  ]
+}

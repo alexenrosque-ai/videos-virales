@@ -101,6 +101,8 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
 .dato h3 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
 .dato p { margin: 0; }
 .fotos { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
+.archivos { display: grid; gap: 8px; margin: 6px 0; }
+.archivos video { width: 100%; max-width: 220px; border-radius: 10px; background: #000; }
 .fotos img { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: var(--sunk); }
 .chat { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 4px; }
 .chat[open] { gap: 8px; }
@@ -168,7 +170,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
 .nuevo { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 12px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); }
 .nuevo h2 { font-family: var(--display); font-weight: 400; font-size: 28px; }
 .nuevo label { font-size: 13px; font-weight: 600; }
-.nuevo select, .nuevo textarea, .nuevo input[type="text"], .cambios textarea { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.nuevo select, .nuevo textarea, .nuevo input[type="text"], .nuevo input[type="url"], .cambios textarea { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
 .nuevo textarea { min-height: 80px; resize: vertical; }
 .nuevo [hidden] { display: none !important; }
 .nuevo .fila-color { display: flex; gap: 10px; align-items: center; }
@@ -281,6 +283,13 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
         <div id="campo-idea" style="display:grid;gap:6px" hidden>
           <label for="n-idea">La idea</label>
           <textarea id="n-idea" placeholder="Por ejemplo: ¿por qué los labios se agrietan con el frío?"></textarea>
+          <label for="n-link">Link de un video de base (opcional)</label>
+          <input type="url" id="n-link" maxlength="500" placeholder="https://… (un video que ya hiciste, de TikTok, Instagram, Drive…)">
+          <div id="campo-archivos" style="display:grid;gap:6px" hidden>
+            <label for="n-archivos">Archivos (opcional, hasta 6)</label>
+            <input type="file" id="n-archivos" accept="video/mp4,video/quicktime,video/webm,image/png,image/jpeg,image/webp" multiple>
+            <p class="ayuda">El video que ya hiciste, capturas o fotos: Claude los usa de base para el nuevo. Hasta 32 MB cada uno.</p>
+          </div>
         </div>
         <div id="campo-prod" style="display:grid;gap:6px" hidden>
           <p class="ayuda">Para cualquier producto o marca, aunque no sea de Innata. Claude solo dirá lo que escribas aquí.</p>
@@ -670,7 +679,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     if (v) s.value = v;
   }
 
-  async function crearPedido({ tipo, dia, cal: calId, idea, notas, producto, deProyecto, ideaVideo }, msg) {
+  async function crearPedido({ tipo, dia, cal: calId, idea, notas, producto, deProyecto, ideaVideo, link, archivos }, msg) {
     const c = calDe(calId);
     if (!db) return null;
     const d = tipo === "dia" ? c.dias.find((x) => x.n === dia) : null;
@@ -679,11 +688,13 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     if (tipo === "producto") idea = [producto.nombre + ": " + producto.que, producto.quien && "Para: " + producto.quien, producto.oferta && "Oferta: " + producto.oferta, producto.cierre && "Cierre: " + producto.cierre, producto.marca && "Marca: " + producto.marca, producto.estilo && "Tipo de video: " + producto.estilo, ideaVideo && "Idea del video: " + ideaVideo].filter(Boolean).join("\n");
     const cuerpo = { titulo: d ? d.tema : tipo === "producto" ? producto.nombre.slice(0, 140) : (idea || "").slice(0, 140), tipo, dia: d ? d.n : null, cal: d ? c.id : null, idea: idea || "", notas: notas || "", creado: ahora, actualizado: ahora, etapa: "guion", turno: "claude", dice: "" };
     if (tipo === "producto") cuerpo.producto = producto;
+    if (link) cuerpo.link = link;
+    if (archivos?.length) { cuerpo.archivos = archivos; cuerpo.fotosNuevas = true; }
     if (deProyecto) { cuerpo.deProyecto = deProyecto; cuerpo.ideaVideo = String(ideaVideo || "").slice(0, 600); cuerpo.titulo = String(ideaVideo || producto.nombre).split(" — ")[0].slice(0, 140); }
     if (id) cuerpo.por = id;
     msg.textContent = "Enviando…";
     const boton = document.activeElement;
-    const resumenNuevo = `Nuevo pedido: ${d ? "día " + d.n + " del calendario «" + c.nombre + "» (" + c.id + ", «" + d.tema + "»)" : tipo === "producto" ? (SOCIO ? "producto nuevo («" : "producto nuevo, no de Innata («") + (idea || "").slice(0, 600) + "»)" : "idea nueva («" + (idea || "").slice(0, 300) + "»)"}${notas ? ". Indicaciones: " + notas.slice(0, 600) : ""}.`;
+    const resumenNuevo = `Nuevo pedido: ${d ? "día " + d.n + " del calendario «" + c.nombre + "» (" + c.id + ", «" + d.tema + "»)" : tipo === "producto" ? (SOCIO ? "producto nuevo («" : "producto nuevo, no de Innata («") + (idea || "").slice(0, 600) + "»)" : "idea nueva («" + (idea || "").slice(0, 300) + "»)"}${notas ? ". Indicaciones: " + notas.slice(0, 600) : ""}${link ? ". Video de base: " + link : ""}${archivos?.length ? ". Subió " + archivos.length + (archivos.length === 1 ? " archivo de base" : " archivos de base") : ""}.`;
     const aviso = avisaClaude(boton, resumenNuevo);
     try {
       const ref = db.collection("pedidos").doc(tipo === "dia" ? (c.id === CALS[0].id ? "" : c.id + "-") + "dia-" + d.n + "-" + Date.now().toString(36) : (tipo === "producto" ? "prod-" : "idea-") + Date.now().toString(36));
@@ -735,9 +746,16 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     }
     $("n-enviar").disabled = true;
     const [calSel, diaSel] = $("n-dia").value.split("|");
-    const id = await crearPedido(modo === "dia" ? { tipo: "dia", cal: calSel, dia: Number(diaSel), notas } : { tipo: "idea", idea: $("n-idea").value.trim(), notas }, msg);
+    let link = "", archivos = [];
+    if (modo === "idea") {
+      link = $("n-link").value.trim();
+      if (link && !/^https:\/\/\S+$/.test(link)) { msg.textContent = "El link debe empezar por https://"; $("n-enviar").disabled = false; $("n-link").focus(); return; }
+      const fs = $("n-archivos").files;
+      if (assets && fs?.length) { archivos = await subeArchivos(fs, msg); if (!archivos.length) { $("n-enviar").disabled = false; return; } }
+    }
+    const id = await crearPedido(modo === "dia" ? { tipo: "dia", cal: calSel, dia: Number(diaSel), notas } : { tipo: "idea", idea: $("n-idea").value.trim(), notas, link, archivos }, msg);
     $("n-enviar").disabled = false;
-    if (id) { $("n-idea").value = ""; $("n-notas").value = ""; abrirPedido(id); }
+    if (id) { $("n-idea").value = ""; $("n-notas").value = ""; $("n-link").value = ""; $("n-archivos").value = ""; abrirPedido(id); }
   });
 
   // una decisión del equipo: guarda y le pasa el turno a Claude
@@ -799,6 +817,29 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     c.append(el("p", { class: "quien", id: "p-estado", "aria-live": "polite", style: "margin:0" }, mensajePedido));
     if (SOCIO) c.append(chatBox("pedidos", p, !!db && puedeEscribir));
     if (p.notas) { const n = el("div", { class: "dato" }); n.append(el("h3", {}, "Indicaciones del pedido"), el("p", {}, p.notas)); c.append(n); }
+    const arch = archivosDe(p), lk = typeof p.link === "string" && /^https:\/\/\S+$/.test(p.link) ? p.link : "";
+    if (arch.length || lk || (assets && p.tipo === "idea" && p.etapa !== "entregado" && p.etapa !== "cancelado")) {
+      const n = el("div", { class: "dato" }); n.append(el("h3", {}, "De base para el video"));
+      if (lk) { const q = el("p", {}); q.append(el("b", {}, "Link: "), el("a", { href: lk, target: "_blank", rel: "noopener noreferrer" }, lk.length > 60 ? lk.slice(0, 60) + "…" : lk)); n.append(q); }
+      if (arch.length) n.append(tiraArchivos(arch));
+      if (assets && p.tipo !== "producto") {
+        const inp = el("input", { type: "file", accept: "video/mp4,video/quicktime,video/webm,image/png,image/jpeg,image/webp", multiple: "", hidden: "" }), bt = el("button", { class: "boton claro", type: "button" }, "Agregar archivos (video o fotos)"), m = el("span", { class: "quien" });
+        bt.disabled = !(db && puedeEscribir); bt.onclick = () => inp.click();
+        inp.onchange = async () => {
+          if (!inp.files?.length) return;
+          bt.disabled = true;
+          const nuevos = await subeArchivos(inp.files, m); inp.value = "";
+          if (nuevos.length) {
+            const ahora = new Date().toISOString(), txt = `Archivos de base nuevos (${nuevos.length}) en «${String(p.titulo || "").slice(0, 80)}» (pedido ${p.id}).`;
+            try { await db.doc("pedidos/" + p.id).update({ archivos: [...archivosDe(pedidos.find((x) => x.id === p.id) || p), ...nuevos].slice(0, 12), fotosNuevas: true, actualizado: ahora }); m.textContent = "Listo: Claude los usará en el video."; avisaClaude(bt, txt); }
+            catch { m.textContent = "No se pudieron guardar. Inténtalo de nuevo."; }
+          }
+          bt.disabled = false;
+        };
+        n.append(el("div", { class: "subir-fotos" })); n.lastChild.append(inp, bt, m);
+      }
+      c.append(n);
+    }
     if (p.tipo === "producto" && p.producto) {
       const pr = p.producto, n = el("div", { class: "dato" }); n.append(el("h3", {}, "El producto"));
       for (const [k, t] of [["nombre", "Producto"], ["que", "Qué es"], ["quien", "Para quién"], ["oferta", "Precio u oferta"], ["cierre", "Qué debe hacer quien lo vea"], ["marca", "Marca"], ["estilo", "Tipo de video"]])
@@ -864,7 +905,7 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
           f.desc.forEach((s, i) => { const b = el("button", { class: "chip" }, String(s.red || "")); b.onclick = () => { k = i; pinta(); }; tabs.append(b); });
           btn.onclick = () => copiar(String(f.desc[k].texto || ""), msg); sf.append(tabs, pre, el("div", {}, ""), btn, msg); pinta();
         }
-        if (f.estado === "aprobado" || p.etapa === "entregado") sf.append(el("span", { class: "estado", "data-e": "listo" }, SOCIO ? "Aprobado: descárgalo aquí abajo." : "Aprobado: el archivo en alta calidad está en la carpeta salida."));
+        if (f.estado === "aprobado" || p.etapa === "entregado") sf.append(el("span", { class: "estado", "data-e": "listo" }, "Aprobado: descárgalo aquí abajo."));
         else if (f.estado === "cambios") sf.append(el("p", { class: "quien" }, "Cambios pedidos: «" + (f.cambios || "") + "»"));
         sf.append(bajar(f, p));
         if (p.etapa === "final" && esperaEquipo && f.estado === "pendiente")
@@ -1011,6 +1052,29 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
       catch (e) { msg.textContent = e?.code === "unsupported_type" ? String(e.message || "Ese archivo no se puede subir.") : "No se pudo subir una foto."; }
     }
     return out;
+  }
+  // los archivos de base de una idea nueva (videos o imágenes): [{id, tipo, nombre}]
+  const archivosDe = (x) => Array.isArray(x?.archivos) ? x.archivos.filter((f) => f && typeof f.id === "string" && /^[A-Za-z0-9_-]{8,80}$/.test(f.id)).map((f) => ({ id: f.id, tipo: f.tipo === "video" ? "video" : "imagen", nombre: String(f.nombre || "").slice(0, 120) })).slice(0, 12) : [];
+  async function subeArchivos(files, msg) {
+    const out = [];
+    for (const f of [...files].slice(0, 6)) {
+      const video = /^video\//.test(f.type), img = /^image\/(png|jpeg|webp)$/.test(f.type);
+      if (!video && !img) { msg.textContent = "Solo videos (MP4, MOV, WebM) o fotos (JPG, PNG, WebP)."; continue; }
+      if (f.size > 32 * 1024 * 1024) { msg.textContent = `«${f.name}» pesa más de 32 MB: súbelo a Drive y pega el link.`; continue; }
+      msg.textContent = `Subiendo ${video ? "video" : "foto"} ${out.length + 1}… (no cierres la página)`;
+      try { const r = await assets.upload(img ? await achica(f) : f); if (r?.id) out.push({ id: r.id, tipo: video ? "video" : "imagen", nombre: String(f.name || "").slice(0, 120) }); }
+      catch (e) { msg.textContent = e?.code === "unsupported_type" ? String(e.message || "Ese archivo no se puede subir.") : `No se pudo subir «${f.name}».`; }
+    }
+    return out;
+  }
+  function tiraArchivos(arch) {
+    const d = el("div", { class: "archivos" });
+    for (const f of arch) {
+      if (f.tipo === "video") { const v = el("video", { src: "/_blob/" + f.id, controls: "", preload: "metadata", playsinline: "" }); d.append(v); }
+      else d.append(el("img", { src: "/_blob/" + f.id, alt: f.nombre || "Archivo de base", loading: "lazy", style: "width:110px;border-radius:10px" }));
+      if (f.nombre) d.append(el("span", { class: "quien" }, f.nombre));
+    }
+    return d;
   }
   function tiraFotos(fotos, alt) { const d = el("div", { class: "fotos" }); for (const f of fotos) d.append(el("img", { src: "/_blob/" + f.id, alt: alt || "Foto del producto", loading: "lazy" })); return d; }
   // el botón «Agregar fotos»: guardar(fotosNuevas) las guarda donde toque
@@ -1195,8 +1259,8 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     const cl = window.claude;
     if (!cl?.use) { conectado = true; lista(); aviso.textContent = SOCIO ? "Abre esta página en Claude e inicia sesión para pedir videos." : "Vista sin conexión: se muestra el calendario tal como está."; return; }
     [db, user] = await Promise.all([cl.use("db"), cl.use("user")]); conectado = true; lista();
-    if (SOCIO) cl.use("downloads").then((d) => { descargas = d || null; }).catch(() => {});
-    if (SOCIO && db) cl.use("assets").then((a) => { if (!a) return; assets = a; $("campo-fotos").hidden = false; pintaProyectos(); if (abiertoPedido) pintaPedido(); }).catch(() => {});
+    cl.use("downloads").then((d) => { descargas = d || null; }).catch(() => {});
+    if (db) cl.use("assets").then((a) => { if (!a) return; assets = a; $("campo-fotos").hidden = false; $("campo-archivos").hidden = false; pintaProyectos(); if (abiertoPedido) pintaPedido(); }).catch(() => {});
     if (!db) { aviso.textContent = "Inicia sesión para ver y cambiar el estado del equipo."; return; }
     if (!SOCIO && typeof D.portalSocio === "string" && D.portalSocio.startsWith("https://claude.ai/") && user && await user.isOwner()) { $("a-socio").href = D.portalSocio; $("a-socio").hidden = false; }
     const w = user ? await user.can("data.write") : null;

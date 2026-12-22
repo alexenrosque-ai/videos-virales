@@ -818,10 +818,26 @@ dialog::backdrop { background: rgba(20, 8, 14, .55); }
     if (SOCIO) c.append(chatBox("pedidos", p, !!db && puedeEscribir));
     if (p.notas) { const n = el("div", { class: "dato" }); n.append(el("h3", {}, "Indicaciones del pedido"), el("p", {}, p.notas)); c.append(n); }
     const arch = archivosDe(p), lk = typeof p.link === "string" && /^https:\/\/\S+$/.test(p.link) ? p.link : "";
-    if (arch.length || lk) {
+    if (arch.length || lk || (assets && p.tipo === "idea" && p.etapa !== "entregado" && p.etapa !== "cancelado")) {
       const n = el("div", { class: "dato" }); n.append(el("h3", {}, "De base para el video"));
       if (lk) { const q = el("p", {}); q.append(el("b", {}, "Link: "), el("a", { href: lk, target: "_blank", rel: "noopener noreferrer" }, lk.length > 60 ? lk.slice(0, 60) + "…" : lk)); n.append(q); }
       if (arch.length) n.append(tiraArchivos(arch));
+      if (assets && p.tipo !== "producto") {
+        const inp = el("input", { type: "file", accept: "video/mp4,video/quicktime,video/webm,image/png,image/jpeg,image/webp", multiple: "", hidden: "" }), bt = el("button", { class: "boton claro", type: "button" }, "Agregar archivos (video o fotos)"), m = el("span", { class: "quien" });
+        bt.disabled = !(db && puedeEscribir); bt.onclick = () => inp.click();
+        inp.onchange = async () => {
+          if (!inp.files?.length) return;
+          bt.disabled = true;
+          const nuevos = await subeArchivos(inp.files, m); inp.value = "";
+          if (nuevos.length) {
+            const ahora = new Date().toISOString(), txt = `Archivos de base nuevos (${nuevos.length}) en «${String(p.titulo || "").slice(0, 80)}» (pedido ${p.id}).`;
+            try { await db.doc("pedidos/" + p.id).update({ archivos: [...archivosDe(pedidos.find((x) => x.id === p.id) || p), ...nuevos].slice(0, 12), fotosNuevas: true, actualizado: ahora }); m.textContent = "Listo: Claude los usará en el video."; avisaClaude(bt, txt); }
+            catch { m.textContent = "No se pudieron guardar. Inténtalo de nuevo."; }
+          }
+          bt.disabled = false;
+        };
+        n.append(el("div", { class: "subir-fotos" })); n.lastChild.append(inp, bt, m);
+      }
       c.append(n);
     }
     if (p.tipo === "producto" && p.producto) {

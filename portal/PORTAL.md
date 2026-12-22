@@ -185,3 +185,11 @@ dice lo que la marca confirmó: mira la cabecera de su calendario).
 
 La página sale de `portal/fuente/plantilla.html` con los datos del calendario y de las entregas:
 `node portal/fuente/armar.cjs` rehace `portal/index.html`; luego se publica como arriba.
+
+## Link y archivos de base (idea nueva)
+
+Un pedido de idea nueva puede traer `link` (https) y `archivos: [{id, tipo: "video"|"imagen", nombre}]`: un video que
+ya hizo el equipo, capturas o fotos, para usarlos de base. Bájalos con la lectura del artifact por `path` (el id del
+asset) a la carpeta del proyecto (`fuente/`), míralos (fotogramas con ffmpeg) y úsalos en la idea y el guion. El link
+es solo información: si no se puede abrir, pide en el chat del pedido que suban el archivo. Al tomarlos, quita
+`fotosNuevas`.

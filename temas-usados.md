@@ -28,3 +28,4 @@ Los temas que ya tienen video, uno por línea (fecha · tema · carpeta en salid
 - Mi mamá y la mantequilla con brillos (idea pedida desde el Portal Innata) — 2026-12-19
 - ¿Qué perfume es ese? (Delilah, Rivera PARFUM, portal del socio) · 2026-12-19
 - La foto de las doce: todos pálidos menos mi mamá (idea pedida desde el Portal Innata) — 2026-12-21
+- ¿Sabías que el gloss se inventó para el cine? (idea pedida desde el Portal Innata) — 2026-12-22

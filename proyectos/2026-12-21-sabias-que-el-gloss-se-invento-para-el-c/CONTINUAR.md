@@ -22,7 +22,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
   - [ ] escena 2 (frases 4–7, hasta 26.80; planos 03-neon, 04-reflector, 05-marca, 06-cierre): v1 en el portal, falta aprobación
 - [x] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
-- [ ] 7. (final, flyer.jpg y descripciones.md en el portal; falta aprobación) El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
+- [x] 7. (final aprobado y entregado en el portal, 22 dic.) El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
       propuesto
 
 ## Para seguir en un chat nuevo

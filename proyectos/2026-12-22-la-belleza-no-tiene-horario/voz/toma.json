@@ -1,0 +1,309 @@
+{
+  "firma": "96761482c7b6",
+  "proveedor": "elevenlabs",
+  "ajustes": {
+    "id": "86V9x9hrQds83qf7zaGn",
+    "modelo": "eleven_v4",
+    "estabilidad": 0.35,
+    "similitud": 0.7,
+    "estilo": 0,
+    "velocidad": 1
+  },
+  "palabras": [
+    {
+      "texto": "«Ya,",
+      "inicio": 0,
+      "fin": 0.48
+    },
+    {
+      "texto": "se",
+      "inicio": 0.52,
+      "fin": 0.56
+    },
+    {
+      "texto": "acabó",
+      "inicio": 0.64,
+      "fin": 0.96
+    },
+    {
+      "texto": "la",
+      "inicio": 1.04,
+      "fin": 1.12
+    },
+    {
+      "texto": "novela.",
+      "inicio": 1.2,
+      "fin": 1.76
+    },
+    {
+      "texto": "Todo",
+      "inicio": 1.88,
+      "fin": 2
+    },
+    {
+      "texto": "el",
+      "inicio": 2.04,
+      "fin": 2.08
+    },
+    {
+      "texto": "mundo",
+      "inicio": 2.16,
+      "fin": 2.32
+    },
+    {
+      "texto": "a",
+      "inicio": 2.36,
+      "fin": 2.4
+    },
+    {
+      "texto": "dormir».",
+      "inicio": 2.44,
+      "fin": 3.2
+    },
+    {
+      "texto": "Y",
+      "inicio": 3.24,
+      "fin": 3.28
+    },
+    {
+      "texto": "mi",
+      "inicio": 3.36,
+      "fin": 3.44
+    },
+    {
+      "texto": "mamá",
+      "inicio": 3.493,
+      "fin": 3.84
+    },
+    {
+      "texto": "apagó",
+      "inicio": 3.92,
+      "fin": 4.2
+    },
+    {
+      "texto": "la",
+      "inicio": 4.24,
+      "fin": 4.32
+    },
+    {
+      "texto": "tele.",
+      "inicio": 4.4,
+      "fin": 5.12
+    },
+    {
+      "texto": "«Ah,",
+      "inicio": 5.2,
+      "fin": 5.6
+    },
+    {
+      "texto": "pero",
+      "inicio": 5.68,
+      "fin": 5.84
+    },
+    {
+      "texto": "antes,",
+      "inicio": 5.92,
+      "fin": 6.56
+    },
+    {
+      "texto": "un",
+      "inicio": 6.64,
+      "fin": 6.72
+    },
+    {
+      "texto": "retoquito».",
+      "inicio": 6.8,
+      "fin": 7.76
+    },
+    {
+      "texto": "«Ma,",
+      "inicio": 7.84,
+      "fin": 8.4
+    },
+    {
+      "texto": "son",
+      "inicio": 8.52,
+      "fin": 8.64
+    },
+    {
+      "texto": "las",
+      "inicio": 8.76,
+      "fin": 8.88
+    },
+    {
+      "texto": "once",
+      "inicio": 8.96,
+      "fin": 9.28
+    },
+    {
+      "texto": "de",
+      "inicio": 9.36,
+      "fin": 9.44
+    },
+    {
+      "texto": "la",
+      "inicio": 9.48,
+      "fin": 9.52
+    },
+    {
+      "texto": "noche».",
+      "inicio": 9.68,
+      "fin": 10.48
+    },
+    {
+      "texto": "«La",
+      "inicio": 10.533,
+      "fin": 10.64
+    },
+    {
+      "texto": "belleza",
+      "inicio": 10.72,
+      "fin": 11.12
+    },
+    {
+      "texto": "no",
+      "inicio": 11.2,
+      "fin": 11.28
+    },
+    {
+      "texto": "tiene",
+      "inicio": 11.36,
+      "fin": 11.52
+    },
+    {
+      "texto": "horario,",
+      "inicio": 11.6,
+      "fin": 11.96
+    },
+    {
+      "texto": "mija».",
+      "inicio": 12,
+      "fin": 12.8
+    },
+    {
+      "texto": "El",
+      "inicio": 12.88,
+      "fin": 12.96
+    },
+    {
+      "texto": "lip",
+      "inicio": 13.08,
+      "fin": 13.2
+    },
+    {
+      "texto": "gloss",
+      "inicio": 13.24,
+      "fin": 13.44
+    },
+    {
+      "texto": "de",
+      "inicio": 13.48,
+      "fin": 13.52
+    },
+    {
+      "texto": "Innata,",
+      "inicio": 13.6,
+      "fin": 14.32
+    },
+    {
+      "texto": "con",
+      "inicio": 14.4,
+      "fin": 14.56
+    },
+    {
+      "texto": "su",
+      "inicio": 14.68,
+      "fin": 14.8
+    },
+    {
+      "texto": "propia",
+      "inicio": 14.92,
+      "fin": 15.12
+    },
+    {
+      "texto": "luz.",
+      "inicio": 15.2,
+      "fin": 15.92
+    },
+    {
+      "texto": "El",
+      "inicio": 16,
+      "fin": 16.08
+    },
+    {
+      "texto": "brillo",
+      "inicio": 16.16,
+      "fin": 16.48
+    },
+    {
+      "texto": "con",
+      "inicio": 16.52,
+      "fin": 16.56
+    },
+    {
+      "texto": "el",
+      "inicio": 16.64,
+      "fin": 16.72
+    },
+    {
+      "texto": "que",
+      "inicio": 16.76,
+      "fin": 16.8
+    },
+    {
+      "texto": "naciste.",
+      "inicio": 16.88,
+      "fin": 17.84
+    },
+    {
+      "texto": "Envíaselo",
+      "inicio": 17.96,
+      "fin": 18.4
+    },
+    {
+      "texto": "a",
+      "inicio": 18.44,
+      "fin": 18.48
+    },
+    {
+      "texto": "tu",
+      "inicio": 18.52,
+      "fin": 18.56
+    },
+    {
+      "texto": "amiga",
+      "inicio": 18.64,
+      "fin": 18.88
+    },
+    {
+      "texto": "que",
+      "inicio": 18.96,
+      "fin": 19.04
+    },
+    {
+      "texto": "se",
+      "inicio": 19.08,
+      "fin": 19.12
+    },
+    {
+      "texto": "arregla",
+      "inicio": 19.2,
+      "fin": 19.68
+    },
+    {
+      "texto": "hasta",
+      "inicio": 19.72,
+      "fin": 20.08
+    },
+    {
+      "texto": "para",
+      "inicio": 20.2,
+      "fin": 20.32
+    },
+    {
+      "texto": "dormir.",
+      "inicio": 20.36,
+      "fin": 21.04
+    }
+  ]
+}

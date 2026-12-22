@@ -1,0 +1,470 @@
+{
+  "firma": "96761482c7b6",
+  "duracion": 21.84,
+  "frases": [
+    {
+      "n": 1,
+      "texto": "«Ya, se acabó la novela. Todo el mundo a dormir».",
+      "clave": "dormir",
+      "inicio": 0,
+      "fin": 3.2
+    },
+    {
+      "n": 2,
+      "texto": "Y mi mamá apagó la tele.",
+      "clave": "apagó",
+      "inicio": 3.24,
+      "fin": 5.12
+    },
+    {
+      "n": 3,
+      "texto": "«Ah, pero antes, un retoquito».",
+      "clave": "retoquito",
+      "inicio": 5.2,
+      "fin": 7.76
+    },
+    {
+      "n": 4,
+      "texto": "«Ma, son las once de la noche».",
+      "clave": "once",
+      "inicio": 7.84,
+      "fin": 10.48
+    },
+    {
+      "n": 5,
+      "texto": "«La belleza no tiene horario, mija».",
+      "clave": "horario",
+      "inicio": 10.533,
+      "fin": 12.8
+    },
+    {
+      "n": 6,
+      "texto": "El lip gloss de Innata, con su propia luz. El brillo con el que naciste.",
+      "clave": "luz",
+      "inicio": 12.88,
+      "fin": 17.84
+    },
+    {
+      "n": 7,
+      "texto": "Envíaselo a tu amiga que se arregla hasta para dormir.",
+      "clave": "amiga",
+      "inicio": 17.96,
+      "fin": 21.04
+    }
+  ],
+  "palabras": [
+    {
+      "texto": "«Ya,",
+      "inicio": 0,
+      "fin": 0.48,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 0.52,
+      "fin": 0.56,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "acabó",
+      "inicio": 0.64,
+      "fin": 0.96,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 1.04,
+      "fin": 1.12,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "novela.",
+      "inicio": 1.2,
+      "fin": 1.76,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "Todo",
+      "inicio": 1.88,
+      "fin": 2,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 2.04,
+      "fin": 2.08,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "mundo",
+      "inicio": 2.16,
+      "fin": 2.32,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "a",
+      "inicio": 2.36,
+      "fin": 2.4,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "dormir».",
+      "inicio": 2.44,
+      "fin": 3.2,
+      "frase": 1,
+      "clave": true
+    },
+    {
+      "texto": "Y",
+      "inicio": 3.24,
+      "fin": 3.28,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "mi",
+      "inicio": 3.36,
+      "fin": 3.44,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "mamá",
+      "inicio": 3.493,
+      "fin": 3.84,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "apagó",
+      "inicio": 3.92,
+      "fin": 4.2,
+      "frase": 2,
+      "clave": true
+    },
+    {
+      "texto": "la",
+      "inicio": 4.24,
+      "fin": 4.32,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "tele.",
+      "inicio": 4.4,
+      "fin": 5.12,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "«Ah,",
+      "inicio": 5.2,
+      "fin": 5.6,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "pero",
+      "inicio": 5.68,
+      "fin": 5.84,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "antes,",
+      "inicio": 5.92,
+      "fin": 6.56,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "un",
+      "inicio": 6.64,
+      "fin": 6.72,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "retoquito».",
+      "inicio": 6.8,
+      "fin": 7.76,
+      "frase": 3,
+      "clave": true
+    },
+    {
+      "texto": "«Ma,",
+      "inicio": 7.84,
+      "fin": 8.4,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "son",
+      "inicio": 8.52,
+      "fin": 8.64,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "las",
+      "inicio": 8.76,
+      "fin": 8.88,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "once",
+      "inicio": 8.96,
+      "fin": 9.28,
+      "frase": 4,
+      "clave": true
+    },
+    {
+      "texto": "de",
+      "inicio": 9.36,
+      "fin": 9.44,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 9.48,
+      "fin": 9.52,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "noche».",
+      "inicio": 9.68,
+      "fin": 10.48,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "«La",
+      "inicio": 10.533,
+      "fin": 10.64,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "belleza",
+      "inicio": 10.72,
+      "fin": 11.12,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "no",
+      "inicio": 11.2,
+      "fin": 11.28,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "tiene",
+      "inicio": 11.36,
+      "fin": 11.52,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "horario,",
+      "inicio": 11.6,
+      "fin": 11.96,
+      "frase": 5,
+      "clave": true
+    },
+    {
+      "texto": "mija».",
+      "inicio": 12,
+      "fin": 12.8,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "El",
+      "inicio": 12.88,
+      "fin": 12.96,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "lip",
+      "inicio": 13.08,
+      "fin": 13.2,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "gloss",
+      "inicio": 13.24,
+      "fin": 13.44,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 13.48,
+      "fin": 13.52,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "Innata,",
+      "inicio": 13.6,
+      "fin": 14.32,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "con",
+      "inicio": 14.4,
+      "fin": 14.56,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "su",
+      "inicio": 14.68,
+      "fin": 14.8,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "propia",
+      "inicio": 14.92,
+      "fin": 15.12,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "luz.",
+      "inicio": 15.2,
+      "fin": 15.92,
+      "frase": 6,
+      "clave": true
+    },
+    {
+      "texto": "El",
+      "inicio": 16,
+      "fin": 16.08,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "brillo",
+      "inicio": 16.16,
+      "fin": 16.48,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "con",
+      "inicio": 16.52,
+      "fin": 16.56,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 16.64,
+      "fin": 16.72,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 16.76,
+      "fin": 16.8,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "naciste.",
+      "inicio": 16.88,
+      "fin": 17.84,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "Envíaselo",
+      "inicio": 17.96,
+      "fin": 18.4,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "a",
+      "inicio": 18.44,
+      "fin": 18.48,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "tu",
+      "inicio": 18.52,
+      "fin": 18.56,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "amiga",
+      "inicio": 18.64,
+      "fin": 18.88,
+      "frase": 7,
+      "clave": true
+    },
+    {
+      "texto": "que",
+      "inicio": 18.96,
+      "fin": 19.04,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 19.08,
+      "fin": 19.12,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "arregla",
+      "inicio": 19.2,
+      "fin": 19.68,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "hasta",
+      "inicio": 19.72,
+      "fin": 20.08,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "para",
+      "inicio": 20.2,
+      "fin": 20.32,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "dormir.",
+      "inicio": 20.36,
+      "fin": 21.04,
+      "frase": 7,
+      "clave": false
+    }
+  ]
+}

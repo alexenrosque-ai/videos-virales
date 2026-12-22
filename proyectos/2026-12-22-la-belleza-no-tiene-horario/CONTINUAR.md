@@ -11,7 +11,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Aprobar la escena 1 v1 en el portal.
+- Aprobar la escena 2 v1 en el portal.
 - Subir al pedido el video de base (el link de TikTok no se puede abrir desde aquí).
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
@@ -21,8 +21,8 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 - [x] 3. La voz (una sola vez, con el guion cerrado)
 - [x] 4. El plan → plan.md, con sus escenas
 - [ ] 5. Escena por escena (cada una, su borrador aprobado):
-  - [ ] escena 1 (frases 1–3, hasta 7.84): v1 en el portal (01-tele, 02-retoque), falta aprobación
-  - [ ] escena 2 (frases 4–7, hasta 21.84)
+  - [x] escena 1 (frases 1–3, hasta 7.84): v1 aprobada en el portal
+  - [ ] escena 2 (frases 4–7, hasta 21.84): v1 en el portal (03-puerta, 04-horario, 05-marca, 06-cierre), falta aprobación
 - [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
 - [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,

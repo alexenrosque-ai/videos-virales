@@ -10,7 +10,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Aprobar el guion v1 en el portal.
+- Aprobar el video final en el portal.
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
@@ -18,12 +18,12 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 - [x] 2. El guion → guion.json, **aprobado por el creador** (aprobado en el portal)
 - [x] 3. La voz (una sola vez, con el guion cerrado)
 - [x] 4. El plan → plan.md, con sus escenas
-- [ ] 5. Escena por escena (cada una, su borrador aprobado):
+- [x] 5. Escena por escena (cada una, su borrador aprobado):
   - [x] escena 1 (el hook): v1 aprobada en el portal
-  - [ ] escena 2 (frases 4–8, hasta 24.48): v1 en el portal (02-pregunta, 03-tio, 04-pelo, 05-pronto), falta aprobación
-- [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
+  - [x] escena 2 (frases 4–8, hasta 24.48): v1 aprobada en el portal
+- [x] 6. El sonido y el video entero (en el portal el final se aprueba directamente): el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
-- [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
+- [ ] 7. (final, flyer.jpg y descripciones.md en el portal; falta aprobación) El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
       propuesto
 
 ## Para seguir en un chat nuevo

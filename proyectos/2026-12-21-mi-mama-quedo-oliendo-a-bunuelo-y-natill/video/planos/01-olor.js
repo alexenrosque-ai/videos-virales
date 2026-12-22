@@ -25,7 +25,7 @@ export function dibuja(g, t) {
   const atras = su(tr(t, Thorror - 0.2, Thorror + 0.2)) * (1 - su(tr(t, T3 + 0.3, T3 + 0.8)));
   const inclina = 1 - atras;
   hija(g, mez(-320, 290, entra(tr(t, T3 - 0.2, T3 + 0.5))), 900, 0.62, { t, pelo: 0.6 });
-  g.save(); g.translate(680, 880); g.rotate(mez(-0.12, 0.08, atras) * (t < T3 + 0.8 ? 1 : mez(1, 0, su(tr(t, T3 + 0.3, T3 + 0.8))))); g.translate(-680, -880);
+  g.save(); g.translate(680, 880); g.rotate(mez(-0.12, 0.08, atras) * (1 - su(tr(t, T3 + 0.3, T3 + 0.8)))); g.translate(-680, -880);
   mama(g, mez(680, 720, atras), 880, 0.62, { t, risa: 0.55 * atras });
   g.restore();
   // el olor, del pelo hacia arriba
